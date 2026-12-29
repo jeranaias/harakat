@@ -18,7 +18,7 @@ A small network does the work. It runs on the processor, in a web page or in Nod
 
 Harakat is a prototype. The numbers below come from the result files in [bench/results/](bench/results/). How every test was made, run and checked is in [RESULTS.md](RESULTS.md).
 
-**Demo:** <https://jeranaias.github.io/harakat/>. That page still shows the earlier version of this project. It will be updated to run this engine in the browser.
+**Demo:** <https://jeranaias.github.io/harakat/> runs this engine in the browser.
 
 ## Results
 
