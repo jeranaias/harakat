@@ -1,0 +1,29 @@
+test              model                   strict    real     (95% range)  no endings  words wrong  no endings
+sadeed-classic-cleanb8q-packed               1.85%   1.82%     (1.59-2.07)       1.47%         4.7%        2.8%
+sadeed-classic-cleanb8q-packed+j             1.99%   1.82%     (1.58-2.06)       1.46%         4.7%        2.8%
+sadeed-classic-cleanb8nbq-packed             2.93%   2.99%     (2.67-3.34)       2.35%         7.7%        4.6%
+sadeed-classic-cleanb8nbq-packed+j           3.00%   2.98%     (2.67-3.33)       2.34%         7.6%        4.6%
+sadeed-classic-cleanb8sq-packed              2.76%   2.88%     (2.60-3.20)       2.36%         7.4%        4.5%
+sadeed-classic-cleanb8sq-packed+j            2.86%   2.87%     (2.60-3.20)       2.34%         7.3%        4.5%
+sadeed-classic-cleant2                       1.54%   1.49%     (1.25-1.74)       1.18%         3.8%        2.3%
+sadeed-classic-cleant2+j                     1.70%   1.48%     (1.24-1.73)       1.17%         3.8%        2.2%
+sadeed-classic-cleanrawi-ensemble            3.00%   3.33%     (3.06-3.61)       2.87%         8.7%        5.8%
+sadeed-classic-cleanrawi-v3-int8             3.25%   3.33%     (3.06-3.62)       2.87%         8.7%        5.8%
+sadeed-classic-cleanlibtashkeel              7.52%   8.35%     (7.87-8.91)       6.23%        20.9%       11.9%
+sadeed-classic-cleancatt-ed                  1.35%   1.52%     (1.33-1.69)       1.54%         4.6%        3.6%
+sadeed-classic-cleancatt-eo                  1.17%   1.30%     (1.16-1.46)       1.30%         4.1%        3.2%
+sadeed-classic-cleanv3                       1.42%   1.20%     (1.01-1.41)       1.08%         2.9%        2.0%
+sadeed-classic    b8q-packed               1.65%   1.60%     (1.48-1.75)       1.26%         4.1%        2.4%
+sadeed-classic    b8q-packed+j             1.82%   1.60%     (1.48-1.75)       1.26%         4.1%        2.4%
+sadeed-classic    b8nbq-packed             2.63%   2.60%     (2.46-2.78)       2.03%         6.6%        3.9%
+sadeed-classic    b8nbq-packed+j           2.70%   2.60%     (2.45-2.77)       2.03%         6.6%        3.9%
+sadeed-classic    b8sq-packed              2.56%   2.57%     (2.41-2.76)       2.03%         6.5%        3.8%
+sadeed-classic    b8sq-packed+j            2.65%   2.57%     (2.40-2.75)       2.03%         6.5%        3.8%
+sadeed-classic    t2                       1.39%   1.32%     (1.21-1.45)       1.03%         3.4%        2.0%
+sadeed-classic    t2+j                     1.58%   1.32%     (1.21-1.45)       1.03%         3.4%        2.0%
+sadeed-classic    rawi-ensemble            2.84%   3.14%     (2.98-3.33)       2.74%         8.4%        5.7%
+sadeed-classic    rawi-v3-int8             3.04%   3.15%     (2.98-3.32)       2.73%         8.5%        5.7%
+sadeed-classic    libtashkeel              6.85%   7.60%     (7.31-7.92)       5.84%        18.9%       11.0%
+sadeed-classic    catt-ed                  1.46%   1.64%     (1.52-1.78)       1.62%         4.8%        3.7%
+sadeed-classic    catt-eo                  1.33%   1.48%     (1.36-1.61)       1.46%         4.6%        3.5%
+sadeed-classic    v3                       1.32%   1.07%     (0.96-1.18)       0.93%         2.7%        1.7%

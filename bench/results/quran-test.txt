@@ -1,0 +1,20 @@
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+In the name of Allah, the Most Gracious, the Most Merciful.
+
+الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
+Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
+
+Output of: node engine/test_quran.mjs engine/quran-simple.txt   (run 29 Dec 2026 on the rig, Node 22, engine/quran.js of this branch)
+The two verses on the 'elsewhere' lines are listed by the command; they are not copied here.
+
+6236 verses: 6234 exactly, 2 as the same letters stand in another verse, 0 wrong
+    elsewhere: (verse text not copied)
+    elsewhere: (verse text not copied)
+4 words in a row from 78245 places: 77787 exactly, 458 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece
+5 words in a row from 78244 places: 78007 exactly, 237 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece
+6 words in a row from 78243 places: 78107 exactly, 136 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece
+8 words in a row from 78241 places: 78191 exactly, 50 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece
+PASSED: nothing wrong
+
+سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
