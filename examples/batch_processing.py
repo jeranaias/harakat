@@ -6,7 +6,7 @@ Demonstrates how to process multiple texts efficiently.
 
 import sys
 import time
-sys.path.insert(0, '..')
+sys.path.insert(0, '../legacy')
 
 from harakat import diacritize
 

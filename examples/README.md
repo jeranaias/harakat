@@ -1,5 +1,7 @@
 # Harakat Examples
 
+> **Earlier version.** These examples use version 3.5.1, the Python package whose files are now in [legacy/](../legacy/); the figures below are that version's (see [Earlier versions](../README.md#earlier-versions) in the README). This folder stays at this path because pages outside this repository link to `harakat_demo.ipynb`. The current engine is in [engine/](../engine/).
+
 This directory contains example files demonstrating Harakat's capabilities.
 
 ## Files

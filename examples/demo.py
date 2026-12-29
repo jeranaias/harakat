@@ -12,8 +12,8 @@ import sys
 import time
 import os
 
-# Add parent directory to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Add the legacy/ folder, which holds the old package, to the path
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'legacy'))
 
 from harakat import diacritize
 
