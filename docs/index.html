@@ -1,28 +1,38 @@
 <!DOCTYPE html>
+<!--
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+In the name of Allah, the Most Gracious, the Most Merciful.
+الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
+Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
+-->
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harakat - Arabic Diacritization | حَرَكَات - التشكيل العربي</title>
-    <meta name="description" content="High-accuracy Arabic diacritization achieving 2.29% DER with 99.997% Quran accuracy. Try it live - paste any Arabic text and see instant results.">
+    <meta name="theme-color" content="#0f172a">
+    <script>
+        // light or dark: the visitor's last choice, else the system setting; set before the page paints so it never flashes
+        try { document.documentElement.dataset.theme = localStorage.getItem('harakat-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+        catch { document.documentElement.dataset.theme = 'dark'; }
+    </script>
+    <title>Harakat: Arabic diacritization in your browser | حَرَكَات</title>
+    <meta name="description" content="Harakat writes the vowel marks onto Arabic text. A 2.5 MB model that runs in your browser, so your text never leaves the page. Quran quotations are written from Tanzil's verified text.">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jeranaias.github.io/harakat/">
-    <meta property="og:title" content="Harakat - Arabic Diacritization | حَرَكَات">
-    <meta property="og:description" content="High-accuracy Arabic diacritization. 2.29% DER, 99.997% Quran accuracy, 62x smaller than SOTA. Try it live!">
-    <meta property="og:image" content="https://raw.githubusercontent.com/jeranaias/harakat/main/docs/demo.gif">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Harakat - Arabic Diacritization">
-    <meta name="twitter:description" content="High-accuracy Arabic diacritization. 2.29% DER, 99.997% Quran accuracy.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/jeranaias/harakat/main/docs/demo.gif">
+    <meta property="og:title" content="Harakat: Arabic diacritization in your browser | حَرَكَات">
+    <meta property="og:description" content="Paste Arabic without vowel marks and Harakat writes them in. A 2.5 MB model that runs on your device; Quran quotations are written from Tanzil's verified text.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Harakat: Arabic diacritization in your browser">
+    <meta name="twitter:description" content="A 2.5 MB Arabic diacritization model that runs in the browser.">
 
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>حـ</text></svg>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;500;600;700&family=Lateef:wght@400;500;600;700&family=Rakkas&family=Lalezar&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lateef:wght@600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #0ea5e9;
@@ -40,6 +50,11 @@
             --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
             --glass: rgba(255, 255, 255, 0.1);
             --glass-border: rgba(255, 255, 255, 0.2);
+            /* the two inks of marked text, and the Quran's */
+            --letter: #f1f5f9;
+            --mark: #34d399;
+            --quran: #fbbf24;
+            --arabic: 'Noto Naskh Arabic', 'Tajawal', serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -60,6 +75,8 @@
 
         .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
+        :focus-visible { outline: 2px solid var(--primary-light); outline-offset: 3px; }
+
         /* Language Toggle */
         .lang-toggle {
             position: fixed;
@@ -67,8 +84,9 @@
             right: 20px;
             z-index: 1000;
             display: flex;
-            background: var(--glass);
+            background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 50px;
             padding: 4px;
@@ -82,8 +100,7 @@
             border: none;
             background: transparent;
             color: white;
-            font-size: 14px;
-            font-weight: 600;
+            font: 600 14px 'Inter', 'Tajawal', sans-serif;
             cursor: pointer;
             border-radius: 50px;
             transition: all 0.3s;
@@ -104,8 +121,34 @@
         .hero-content {
             position: relative;
             z-index: 10;
-            padding: 0 0 80px 0;
+            padding: 84px 0 80px 0;
             width: 100%;
+        }
+
+        /* the opening words, before anything that deals with the Quran */
+        .opening {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 8px;
+            color: rgba(241, 245, 249, 0.86);
+        }
+
+        .opening .ar-line {
+            font-family: var(--arabic);
+            font-size: 21px;
+            line-height: 1.9;
+            direction: rtl;
+        }
+
+        .opening .ar-line.small { font-size: 16px; }
+
+        .opening .en-line {
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--gray-light);
+            direction: ltr;
+            margin-bottom: 6px;
         }
 
         .hero-header {
@@ -136,8 +179,9 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--glass);
+            background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             padding: 8px 16px;
             border-radius: 50px;
@@ -154,10 +198,13 @@
         .hero-badge .dot {
             width: 8px;
             height: 8px;
-            background: var(--secondary);
+            background: var(--accent);
             border-radius: 50%;
-            animation: pulse 2s infinite;
+            animation: pulse 1s infinite;
         }
+
+        .hero-badge.ready .dot { background: var(--secondary); animation: pulse 2s infinite; }
+        .hero-badge.error .dot { background: #ef4444; animation: none; }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; }
@@ -169,34 +216,38 @@
             font-weight: 800;
             color: white;
             margin-bottom: 20px;
+            line-height: 1.3;
         }
 
         .hero h1 .highlight {
             background: var(--gradient-3);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero-subtitle {
             font-size: 20px;
             color: var(--gray-light);
-            max-width: 600px;
+            max-width: 640px;
             margin: 0 auto 40px;
         }
 
         .hero-stats {
             display: flex;
             justify-content: center;
-            gap: 40px;
+            gap: 32px;
             margin-bottom: 60px;
+            flex-wrap: wrap;
         }
 
         .stat-card {
             text-align: center;
-            padding: 10px 30px;
+            padding: 12px 28px;
             background: var(--glass);
             border: 1px solid var(--glass-border);
             border-radius: 12px;
+            min-width: 180px;
         }
 
         .stat-value {
@@ -204,6 +255,7 @@
             font-weight: 800;
             background: var(--gradient-3);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
@@ -214,13 +266,21 @@
             letter-spacing: 1px;
         }
 
+        body.rtl .stat-label { letter-spacing: 0; font-size: 13px; }
+
+        .stat-vs {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
         /* Main Demo */
         .demo-section {
             background: var(--glass);
             border: 1px solid var(--glass-border);
             border-radius: 24px;
             overflow: hidden;
-            max-width: 900px;
+            max-width: 980px;
             margin: 0 auto;
         }
 
@@ -230,12 +290,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 16px;
             border-bottom: 1px solid var(--glass-border);
         }
 
         .demo-dots {
             display: flex;
             gap: 8px;
+            flex: none;
         }
 
         .demo-dot {
@@ -254,6 +316,7 @@
             gap: 8px;
             color: var(--gray-light);
             font-size: 13px;
+            min-width: 0;
         }
 
         .status-indicator {
@@ -261,11 +324,27 @@
             height: 8px;
             border-radius: 50%;
             background: var(--accent);
+            flex: none;
         }
 
         .status-indicator.ready { background: var(--secondary); }
         .status-indicator.loading { background: var(--accent); animation: pulse 1s infinite; }
         .status-indicator.error { background: #ef4444; }
+
+        .progress {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .progress i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--gradient-3);
+            transition: width 0.2s;
+        }
+
+        .progress.gone { visibility: hidden; }
 
         .demo-body {
             padding: 32px;
@@ -285,37 +364,31 @@
             margin-bottom: 12px;
         }
 
+        body.rtl .demo-col h3 { letter-spacing: 0; font-size: 14px; }
+
         .demo-input, .demo-output {
             width: 100%;
-            min-height: 200px;
+            min-height: 220px;
             padding: 20px;
             border-radius: 12px;
-            font-size: 22px;
-            font-family: 'Amiri', serif;
+            font-size: 24px;
+            font-family: var(--arabic);
             direction: rtl;
             text-align: right;
-            line-height: 2;
-            resize: vertical;
-        }
-
-        .demo-output.loading {
-            font-family: 'Inter', sans-serif;
-            font-style: italic;
-            font-weight: 400;
-            color: var(--gray-light);
-            direction: ltr;
-            text-align: center;
+            line-height: 2.1;
         }
 
         .demo-input {
             background: rgba(0, 0, 0, 0.3);
             border: 1px solid var(--glass-border);
             color: white;
+            resize: vertical;
         }
 
         .demo-input:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
         }
 
         .demo-input::placeholder { color: var(--gray); }
@@ -323,9 +396,30 @@
         .demo-output {
             background: rgba(16, 185, 129, 0.1);
             border: 1px solid rgba(16, 185, 129, 0.3);
-            color: var(--secondary);
-            font-weight: 600;
+            color: var(--letter);
+            font-weight: 500;
         }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin-top: 10px;
+            color: var(--gray-light);
+            font-size: 13px;
+        }
+
+        .legend i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-inline-end: 6px;
+            vertical-align: -1px;
+        }
+
+        .legend .k-mark { background: var(--mark); }
+        .legend .k-quran { background: var(--quran); }
 
         .demo-actions {
             margin-top: 20px;
@@ -337,8 +431,7 @@
         .btn {
             padding: 14px 28px;
             border-radius: 10px;
-            font-weight: 600;
-            font-size: 15px;
+            font: 600 15px 'Inter', 'Tajawal', sans-serif;
             cursor: pointer;
             transition: all 0.3s;
             border: none;
@@ -355,12 +448,6 @@
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
-        }
-
-        .btn-primary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
         }
 
         .btn-secondary {
@@ -388,6 +475,8 @@
             text-align: center;
         }
 
+        body.rtl .demo-examples h4 { letter-spacing: 0; font-size: 14px; }
+
         .example-chips {
             display: flex;
             flex-wrap: wrap;
@@ -396,23 +485,51 @@
         }
 
         .example-chip {
-            padding: 8px 16px;
+            padding: 6px 16px;
             background: rgba(0, 0, 0, 0.2);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             color: var(--gray-light);
-            font-size: 14px;
-            font-family: 'Amiri', serif;
+            font-size: 16px;
+            font-family: var(--arabic);
             cursor: pointer;
             transition: all 0.2s;
             direction: rtl;
         }
 
-        .example-chip:hover {
+        .example-chip:hover, .example-chip[aria-pressed="true"] {
             background: var(--primary);
             border-color: var(--primary);
             color: white;
         }
+
+        /* Marked text: letters in one ink, the marks Harakat wrote in another. Each word is drawn twice, the marked word
+           in the mark ink and, exactly over it, the bare word in the letter ink, so only the marks show in the mark ink. */
+        .marked p { min-height: 1em; }
+        .ink { position: relative; display: inline-block; color: var(--mark); }
+        .ink .m { white-space: nowrap; }
+        .ink .b { position: absolute; inset: 0; color: var(--letter); pointer-events: none; user-select: none; -webkit-user-select: none; white-space: nowrap; }
+        .ink.drop .m { animation: drop 0.8s cubic-bezier(0.2, 0.75, 0.25, 1) both; animation-delay: var(--d); }
+        @keyframes drop { from { opacity: 0; filter: blur(4px); } }
+        .q { color: var(--quran); }
+        .q.drop { animation: gold 1.1s ease both; animation-delay: var(--d); }
+        @keyframes gold { from { color: var(--letter); } }
+
+        .ref {
+            display: inline-block;
+            direction: ltr;
+            font: 600 12px/1.5 'Inter', sans-serif;
+            color: var(--quran);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 999px;
+            padding: 1px 8px;
+            margin-inline: 6px 2px;
+            vertical-align: middle;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .ref:hover { background: rgba(251, 191, 36, 0.14); }
 
         /* Sections */
         section {
@@ -438,16 +555,19 @@
             margin-bottom: 16px;
         }
 
+        body.rtl .section-badge { letter-spacing: 0; font-size: 14px; }
+
         .section-header h2 {
             font-size: 40px;
             font-weight: 800;
             margin-bottom: 16px;
+            line-height: 1.3;
         }
 
         .section-header p {
             font-size: 18px;
             color: var(--gray);
-            max-width: 600px;
+            max-width: 680px;
             margin: 0 auto;
         }
 
@@ -469,18 +589,6 @@
             overflow: hidden;
             transition: all 0.3s;
             position: relative;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: cardEntrance 0.6s ease-out forwards;
-        }
-
-        .showcase-card:nth-child(1) { animation-delay: 0.1s; }
-        .showcase-card:nth-child(2) { animation-delay: 0.2s; }
-        .showcase-card:nth-child(3) { animation-delay: 0.3s; }
-        .showcase-card:nth-child(4) { animation-delay: 0.4s; }
-
-        @keyframes cardEntrance {
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .showcase-card::before {
@@ -516,6 +624,7 @@
         .showcase-icon {
             width: 56px;
             height: 56px;
+            flex: none;
             background: var(--gradient-3);
             border-radius: 14px;
             display: flex;
@@ -552,7 +661,7 @@
         }
 
         .showcase-demo-header {
-            padding: 12px 16px;
+            padding: 10px 16px;
             background: rgba(255, 255, 255, 0.05);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
@@ -563,7 +672,7 @@
         .showcase-demo-title {
             color: var(--gray-light);
             font-size: 12px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono', 'Tajawal', monospace;
         }
 
         .showcase-demo-btn {
@@ -572,20 +681,17 @@
             border: none;
             border-radius: 6px;
             color: white;
-            font-size: 12px;
-            font-weight: 600;
+            font: 600 12px 'Inter', 'Tajawal', sans-serif;
             cursor: pointer;
             transition: all 0.2s;
+            min-width: 64px;
         }
 
         .showcase-demo-btn:hover {
             background: var(--primary-dark);
         }
 
-        .showcase-demo-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
+        .showcase-demo-btn.copied { background: var(--secondary); }
 
         .showcase-demo-content {
             padding: 20px;
@@ -596,26 +702,27 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
-            padding: 16px;
+            padding: 14px 16px;
             color: white;
-            font-size: 18px;
-            font-family: 'Amiri', serif;
+            font-size: 19px;
+            font-family: var(--arabic);
             direction: rtl;
             text-align: right;
-            line-height: 1.8;
+            line-height: 1.9;
             resize: none;
-            margin-bottom: 12px;
+            margin-bottom: 4px;
         }
 
         .showcase-input:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
         }
 
         .showcase-arrow {
             text-align: center;
             color: var(--primary);
-            padding: 8px;
+            padding: 4px;
             font-size: 18px;
             animation: arrowPulse 1.5s ease-in-out infinite;
         }
@@ -625,55 +732,19 @@
             50% { transform: translateY(3px); opacity: 1; }
         }
 
-        .showcase-output-wrapper {
-            position: relative;
-        }
-
-        .showcase-copy-btn {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: var(--gray-light);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 11px;
-            cursor: pointer;
-            opacity: 0;
-            transition: all 0.2s;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .showcase-output-wrapper:hover .showcase-copy-btn {
-            opacity: 1;
-        }
-
-        .showcase-copy-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-
-        .showcase-copy-btn.copied {
-            background: var(--secondary);
-            border-color: var(--secondary);
-            color: white;
-        }
-
         .showcase-output {
             background: rgba(16, 185, 129, 0.1);
             border: 1px solid rgba(16, 185, 129, 0.2);
             border-radius: 8px;
-            padding: 16px;
-            color: var(--secondary);
-            font-size: 18px;
-            font-family: 'Amiri', serif;
+            padding: 14px 16px;
+            color: var(--letter);
+            font-size: 21px;
+            font-family: var(--arabic);
+            font-weight: 500;
             direction: rtl;
             text-align: right;
-            line-height: 1.8;
-            min-height: 60px;
-            font-weight: 600;
+            line-height: 2.1;
+            min-height: 64px;
             transition: all 0.3s ease;
         }
 
@@ -682,20 +753,159 @@
         }
 
         @keyframes outputGlow {
-            0% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); }
-            50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); transform: scale(1.01); }
-            100% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); }
+            0% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+            50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+            100% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
         }
 
-        .showcase-output.placeholder,
         .showcase-output.loading {
-            font-family: 'Inter', sans-serif;
-            font-style: italic;
-            font-weight: 400;
+            font: italic 400 14px/64px 'Inter', 'Tajawal', sans-serif;
             color: var(--gray);
-            direction: ltr;
             text-align: center;
+            padding-block: 0;
         }
+
+        /* Results */
+        .results {
+            background: var(--light);
+            border-top: 1px solid var(--border);
+        }
+
+        .res-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 12px 32px 20px;
+        }
+
+        .res-key {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px 24px;
+            padding: 14px 0 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .res-key span i {
+            display: inline-block;
+            width: 22px;
+            height: 10px;
+            border-radius: 5px;
+            margin-inline-end: 8px;
+            vertical-align: 0;
+        }
+
+        .res-key .k-us { background: var(--gradient-3); }
+        .res-key .k-them { background: #cbd5e1; }
+
+        .res-row {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 28px;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .res-row:last-child { border-bottom: none; }
+
+        .res-name b {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .res-name small {
+            display: block;
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+
+        .res-bars { display: grid; gap: 6px; }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .bar i {
+            display: block;
+            height: 12px;
+            border-radius: 6px;
+            width: calc(var(--v) * 3.6%);
+            flex: none;
+        }
+
+        .bar.us i { background: var(--gradient-3); }
+        .bar.us span { color: var(--primary-dark); }
+        .bar.them i { background: #cbd5e1; }
+        .bar.them span { color: var(--gray); font-weight: 500; }
+
+        .notes {
+            max-width: 1000px;
+            margin: 32px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .note {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+        }
+
+        .note h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .note p { font-size: 14.5px; color: var(--gray); line-height: 1.65; }
+        .note .ar-word { font-family: var(--arabic); font-size: 17px; color: var(--dark); }
+
+        /* How it works */
+        .how { background: white; }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .step .num {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--gradient-3);
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .step h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+        .step p { font-size: 15px; color: var(--gray); line-height: 1.7; }
+        .step .ar-word { font-family: var(--arabic); font-size: 18px; color: var(--dark); white-space: nowrap; }
 
         /* Code Integration Section */
         .integration {
@@ -723,8 +933,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 8px;
             color: var(--gray-light);
-            font-size: 14px;
-            font-weight: 600;
+            font: 600 14px 'Inter', 'Tajawal', sans-serif;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -739,9 +948,13 @@
             background: rgba(0, 0, 0, 0.4);
             border-radius: 16px;
             overflow: hidden;
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
+            direction: ltr;
+            text-align: left;
         }
+
+        .code-block[hidden] { display: none; }
 
         .code-block-header {
             padding: 16px 24px;
@@ -764,9 +977,10 @@
             border: 1px solid var(--glass-border);
             border-radius: 6px;
             color: white;
-            font-size: 12px;
+            font: 500 12px 'Inter', 'Tajawal', sans-serif;
             cursor: pointer;
             transition: all 0.2s;
+            min-width: 64px;
         }
 
         .code-block-copy:hover {
@@ -776,7 +990,7 @@
         .code-block pre {
             padding: 24px;
             overflow-x: auto;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono', 'Noto Naskh Arabic', monospace;
             font-size: 14px;
             line-height: 1.8;
             color: #e2e8f0;
@@ -787,17 +1001,37 @@
         .code-block .string { color: #10b981; }
         .code-block .function { color: #fbbf24; }
 
+        .files {
+            max-width: 820px;
+            margin: 28px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .file {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .file code { font: 500 13px 'JetBrains Mono', monospace; color: var(--primary-light); }
+        .file p { font-size: 13px; color: var(--gray-light); line-height: 1.55; margin-top: 4px; }
+
         /* Footer */
         footer {
             background: var(--dark);
             color: white;
-            padding: 60px 0 30px;
+            padding: 60px 0 36px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .footer-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 24px;
         }
 
         .footer-brand h3 {
@@ -805,6 +1039,7 @@
             font-weight: 800;
             background: var(--gradient-3);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
         }
@@ -816,7 +1051,8 @@
 
         .footer-links {
             display: flex;
-            gap: 32px;
+            flex-wrap: wrap;
+            gap: 12px 28px;
         }
 
         .footer-links a {
@@ -828,19 +1064,43 @@
 
         .footer-links a:hover { color: white; }
 
+        .credit {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .credit a { color: var(--gray-light); }
+
+        /* the closing words */
+        .closing {
+            margin-top: 28px;
+            text-align: center;
+            color: rgba(241, 245, 249, 0.8);
+        }
+
+        .closing .ar-line { font-family: var(--arabic); font-size: 19px; line-height: 2; direction: rtl; }
+        .closing .en-line { font-size: 12.5px; color: var(--gray); direction: ltr; }
+
         /* Responsive - Tablet */
         @media (max-width: 900px) {
             .hero h1 { font-size: 36px; }
             .hero-subtitle { font-size: 17px; padding: 0 16px; }
             .demo-row { grid-template-columns: 1fr; }
             .showcase-grid { grid-template-columns: 1fr; }
-            .hero-stats { flex-wrap: wrap; gap: 16px; }
-            .stat-card { padding: 16px 24px; }
-            .stat-value { font-size: 28px; }
+            .hero-stats { gap: 16px; }
+            .stat-card { padding: 14px 20px; }
             .footer-content { flex-direction: column; gap: 24px; text-align: center; }
-            .footer-links { flex-wrap: wrap; justify-content: center; gap: 16px; }
+            .footer-links { justify-content: center; gap: 12px 20px; }
             .section-header h2 { font-size: 32px; }
             section { padding: 60px 0; }
+            .steps { grid-template-columns: 1fr; }
+            .notes { grid-template-columns: 1fr; }
+            .res-row { grid-template-columns: 1fr; gap: 10px; }
+            .files { grid-template-columns: 1fr; }
         }
 
         /* Responsive - Mobile */
@@ -860,20 +1120,26 @@
             }
 
             /* Hero */
-            .hero { min-height: auto; padding: 80px 0 40px; }
-            .hero-content { padding: 40px 0; }
+            .hero { min-height: auto; padding: 0 0 40px; }
+            .hero-content { padding: 72px 0 40px; }
+            .opening .ar-line { font-size: 18px; }
+            .opening .ar-line.small { font-size: 14.5px; }
+            .opening .en-line { font-size: 11.5px; }
             .hero-header { margin-bottom: 32px; }
             .hero-badge {
+                top: 12px;
+                left: 12px;
                 font-size: 12px;
                 padding: 6px 12px;
-                margin-bottom: 16px;
             }
+            body.rtl .hero-badge { left: auto; right: 12px; }
             .arabic-title {
                 font-size: 120px;
+                margin-top: -10px;
+                margin-bottom: 24px;
             }
             .hero h1 {
                 font-size: 28px;
-                line-height: 1.3;
                 padding: 0 8px;
             }
             .hero-subtitle {
@@ -882,30 +1148,31 @@
                 line-height: 1.6;
             }
             .hero-stats {
-                gap: 12px;
+                gap: 10px;
                 margin-bottom: 32px;
-                padding: 0 8px;
+                padding: 0 4px;
             }
             .stat-card {
-                padding: 12px 16px;
-                flex: 1;
-                min-width: 90px;
+                padding: 12px 10px;
+                flex: 1 1 40%;
+                min-width: 0;
             }
             .stat-value { font-size: 22px; }
             .stat-label { font-size: 10px; }
+            .stat-vs { font-size: 11px; }
 
             /* Demo section */
-            .demo-section { border-radius: 16px; margin: 0 8px; }
+            .demo-section { border-radius: 16px; }
             .demo-header { padding: 12px 16px; }
             .demo-dot { width: 10px; height: 10px; }
             .demo-status { font-size: 11px; }
             .demo-body { padding: 16px; }
             .demo-col h3 { font-size: 11px; margin-bottom: 8px; }
             .demo-input, .demo-output {
-                min-height: 140px;
+                min-height: 150px;
                 padding: 14px;
-                font-size: 18px;
-                line-height: 1.8;
+                font-size: 20px;
+                line-height: 2;
                 border-radius: 10px;
             }
             .demo-actions {
@@ -925,8 +1192,8 @@
             .demo-examples h4 { font-size: 11px; margin-bottom: 10px; }
             .example-chips { gap: 6px; }
             .example-chip {
-                padding: 6px 12px;
-                font-size: 13px;
+                padding: 5px 12px;
+                font-size: 15px;
                 border-radius: 16px;
             }
 
@@ -956,66 +1223,42 @@
             .showcase-card-header p { font-size: 13px; }
             .showcase-card-body { padding: 16px; }
             .showcase-demo { border-radius: 10px; }
-            .showcase-demo-header { padding: 10px 12px; }
+            .showcase-demo-header { padding: 8px 12px; }
             .showcase-demo-title { font-size: 11px; }
-            .showcase-demo-btn { padding: 6px 14px; font-size: 12px; }
             .showcase-demo-content { padding: 14px; }
-            .showcase-input {
-                padding: 12px;
-                font-size: 16px;
-                border-radius: 6px;
-            }
-            .showcase-output {
-                padding: 12px;
-                font-size: 16px;
-                min-height: 50px;
-                border-radius: 6px;
-            }
-            .showcase-arrow { padding: 4px; font-size: 14px; }
+            .showcase-input { padding: 12px; font-size: 17px; border-radius: 6px; }
+            .showcase-output { padding: 12px; font-size: 19px; min-height: 56px; border-radius: 6px; }
+            .showcase-arrow { padding: 2px; font-size: 14px; }
+
+            /* Results */
+            .res-table { padding: 6px 16px 12px; border-radius: 16px; }
+            .res-key { font-size: 12.5px; }
+            .note, .step { padding: 20px; }
 
             /* Code section */
-            .code-tabs {
-                gap: 6px;
-                flex-wrap: wrap;
-                padding: 0 8px;
-            }
-            .code-tab {
-                padding: 8px 16px;
-                font-size: 13px;
-                flex: 1;
-                text-align: center;
-                min-width: 80px;
-            }
-            .code-block {
-                border-radius: 12px;
-                margin: 0 8px;
-            }
+            .code-tabs { gap: 6px; padding: 0 8px; }
+            .code-tab { padding: 8px 16px; font-size: 13px; flex: 1; text-align: center; min-width: 80px; }
+            .code-block { border-radius: 12px; }
             .code-block-header { padding: 12px 16px; }
             .code-block-title { font-size: 11px; }
-            .code-block-copy { padding: 5px 10px; font-size: 11px; }
-            .code-block pre {
-                padding: 16px;
-                font-size: 12px;
-                line-height: 1.6;
-            }
+            .code-block pre { padding: 16px; font-size: 12px; line-height: 1.6; }
 
             /* Footer */
             footer { padding: 40px 0 24px; }
             .footer-brand h3 { font-size: 20px; }
             .footer-brand p { font-size: 13px; }
-            .footer-links { gap: 12px 20px; }
             .footer-links a { font-size: 13px; }
+            .closing .ar-line { font-size: 16px; }
         }
 
         /* Extra small screens */
         @media (max-width: 380px) {
-            .arabic-title { font-size: 80px; }
+            .arabic-title { font-size: 84px; }
             .hero h1 { font-size: 24px; }
-            .stat-card { min-width: 80px; padding: 10px 12px; }
             .stat-value { font-size: 18px; }
             .stat-label { font-size: 9px; }
-            .demo-input, .demo-output { font-size: 16px; min-height: 120px; }
-            .example-chip { font-size: 12px; padding: 5px 10px; }
+            .demo-input, .demo-output { font-size: 18px; min-height: 130px; }
+            .example-chip { font-size: 14px; padding: 4px 10px; }
         }
 
         /* Touch-friendly active states */
@@ -1024,142 +1267,270 @@
             .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
             .btn-secondary:active { background: rgba(255, 255, 255, 0.25); }
             .example-chip:hover { background: rgba(0, 0, 0, 0.2); border-color: var(--glass-border); color: var(--gray-light); }
-            .example-chip:active { background: var(--primary); border-color: var(--primary); color: white; }
+            .example-chip:active, .example-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: white; }
             .showcase-card:hover { transform: none; box-shadow: none; }
             .code-tab:active { background: var(--primary); border-color: var(--primary); color: white; }
         }
 
         /* Prevent iOS zoom on input focus */
         @media (max-width: 600px) {
-            input, textarea, select { font-size: 16px !important; }
+            input, textarea, select { font-size: 16px; }
+            .demo-input { font-size: 20px; }
+            .showcase-input { font-size: 17px; }
         }
 
-        /* Language visibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+            .showcase-card:hover, .btn-primary:hover { transform: none; }
+        }
+
+        /* Light and dark mode. Dark keeps the old dark sections and darkens the white ones; light keeps the old white
+           sections and lightens the dark ones, so every section of one mode matches. Code blocks stay dark in both. */
+        .lang-toggle { align-items: center; }
+        .lang-group { display: flex; }
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            margin-inline-start: 4px;
+            display: grid;
+            place-items: center;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .theme-btn:hover { background: rgba(255, 255, 255, 0.14); }
+        .theme-btn svg { width: 19px; height: 19px; }
+        .theme-btn .sun, html[data-theme="light"] .theme-btn .moon { display: block; }
+        .theme-btn .moon, html[data-theme="light"] .theme-btn .sun { display: none; }
+        @media (max-width: 600px) { .theme-btn { width: 34px; height: 34px; } .theme-btn svg { width: 17px; height: 17px; } }
+
+        html[data-theme="dark"] { color-scheme: dark; --border: rgba(148, 163, 184, 0.16); }
+        html[data-theme="dark"] body { background: var(--dark); color: #e2e8f0; }
+        html[data-theme="dark"] .section-header p,
+        html[data-theme="dark"] .showcase-card-header p,
+        html[data-theme="dark"] .showcase-output.loading,
+        html[data-theme="dark"] .res-key,
+        html[data-theme="dark"] .res-name small,
+        html[data-theme="dark"] .note p,
+        html[data-theme="dark"] .step p { color: var(--gray-light); }
+        html[data-theme="dark"] .showcase { background: var(--dark); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        html[data-theme="dark"] .showcase-card { background: var(--dark-soft); }
+        html[data-theme="dark"] .results { background: #0b1220; }
+        html[data-theme="dark"] .res-table,
+        html[data-theme="dark"] .note { background: var(--dark); }
+        html[data-theme="dark"] .res-key .k-them,
+        html[data-theme="dark"] .bar.them i { background: #475569; }
+        html[data-theme="dark"] .bar.us span { color: var(--primary-light); }
+        html[data-theme="dark"] .bar.them span { color: var(--gray-light); }
+        html[data-theme="dark"] .note .ar-word,
+        html[data-theme="dark"] .step .ar-word { color: var(--letter); }
+        html[data-theme="dark"] .how { background: var(--dark); }
+        html[data-theme="dark"] .step { background: var(--dark-soft); }
+        html[data-theme="dark"] .integration { background: #0b1220; }
+
+        html[data-theme="light"] { color-scheme: light; --letter: #0f172a; --mark: #047857; --quran: #b45309; }
+        html[data-theme="light"] .lang-toggle,
+        html[data-theme="light"] .hero-badge { background: rgba(255, 255, 255, 0.88); border-color: var(--border); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1); }
+        html[data-theme="light"] .lang-btn,
+        html[data-theme="light"] .theme-btn { color: var(--dark); }
+        html[data-theme="light"] .lang-btn.active { background: var(--dark); color: white; }
+        html[data-theme="light"] .theme-btn:hover { background: rgba(15, 23, 42, 0.07); }
+        html[data-theme="light"] .hero-badge { color: var(--primary-dark); }
+        html[data-theme="light"] .hero { background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #f8fafc 100%); }
+        html[data-theme="light"] .opening,
+        html[data-theme="light"] .closing { color: #334155; }
+        html[data-theme="light"] .opening .en-line,
+        html[data-theme="light"] .closing .en-line { color: var(--gray); }
+        html[data-theme="light"] .arabic-title { color: var(--dark); text-shadow: 0 0 60px rgba(14, 165, 233, 0.35), 0 0 24px rgba(14, 165, 233, 0.2); }
+        html[data-theme="light"] .hero h1 { color: var(--dark); }
+        html[data-theme="light"] .hero h1 .highlight,
+        html[data-theme="light"] .stat-value,
+        html[data-theme="light"] .footer-brand h3 { background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%); -webkit-background-clip: text; background-clip: text; }
+        html[data-theme="light"] .hero-subtitle,
+        html[data-theme="light"] .stat-label,
+        html[data-theme="light"] .demo-status,
+        html[data-theme="light"] .demo-col h3,
+        html[data-theme="light"] .legend,
+        html[data-theme="light"] .demo-examples h4,
+        html[data-theme="light"] .showcase-demo-title,
+        html[data-theme="light"] .integration .section-header p,
+        html[data-theme="light"] .file p,
+        html[data-theme="light"] .footer-brand p,
+        html[data-theme="light"] .footer-links a,
+        html[data-theme="light"] .credit a { color: #475569; }
+        html[data-theme="light"] .stat-card { background: white; border-color: var(--border); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
+        html[data-theme="light"] .demo-section { background: white; border-color: var(--border); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08); }
+        html[data-theme="light"] .demo-header { background: #f1f5f9; border-color: var(--border); }
+        html[data-theme="light"] .demo-examples { border-top-color: var(--border); }
+        html[data-theme="light"] .progress { background: var(--border); }
+        html[data-theme="light"] .demo-input { background: var(--light); color: var(--dark); border-color: #cbd5e1; }
+        html[data-theme="light"] .demo-output { background: rgba(16, 185, 129, 0.06); border-color: rgba(4, 120, 87, 0.25); }
+        html[data-theme="light"] .btn-secondary { background: #e2e8f0; color: var(--dark); border-color: #cbd5e1; }
+        html[data-theme="light"] .btn-secondary:hover { background: #cbd5e1; }
+        html[data-theme="light"] .example-chip { background: white; border-color: #cbd5e1; color: #334155; }
+        html[data-theme="light"] .example-chip:hover,
+        html[data-theme="light"] .example-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: white; }
+        html[data-theme="light"] .ref { border-color: rgba(180, 83, 9, 0.35); }
+        html[data-theme="light"] .ref:hover { background: rgba(180, 83, 9, 0.08); }
+        html[data-theme="light"] .showcase-demo { background: white; border: 1px solid var(--border); }
+        html[data-theme="light"] .showcase-demo-header { background: #f1f5f9; border-bottom-color: var(--border); }
+        html[data-theme="light"] .showcase-input { background: var(--light); border-color: #cbd5e1; color: var(--dark); }
+        html[data-theme="light"] .showcase-output { background: rgba(16, 185, 129, 0.06); border-color: rgba(4, 120, 87, 0.22); }
+        html[data-theme="light"] .integration { background: var(--light); color: var(--dark); border-top: 1px solid var(--border); }
+        html[data-theme="light"] .integration .section-header h2 { color: var(--dark); }
+        html[data-theme="light"] .integration .section-badge { background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1)); border-color: rgba(14, 165, 233, 0.2); }
+        html[data-theme="light"] .code-tab { background: white; border-color: #cbd5e1; color: #334155; }
+        html[data-theme="light"] .code-tab.active { background: var(--primary); border-color: var(--primary); color: white; }
+        html[data-theme="light"] .code-block { background: var(--dark); }
+        html[data-theme="light"] .file { background: white; border-color: var(--border); }
+        html[data-theme="light"] .file code { color: var(--primary-dark); }
+        html[data-theme="light"] footer { background: #eef2f7; color: var(--dark); border-top-color: var(--border); }
+        html[data-theme="light"] .footer-links a:hover { color: var(--dark); }
+        html[data-theme="light"] .credit { color: var(--gray); border-top-color: var(--border); }
+        @media (hover: none) {
+            html[data-theme="light"] .example-chip:hover { background: white; border-color: #cbd5e1; color: #334155; }
+            html[data-theme="light"] .example-chip:active,
+            html[data-theme="light"] .example-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: white; }
+            html[data-theme="light"] .btn-secondary:active { background: #cbd5e1; }
+        }
+
+        /* Language visibility: hiding the other language always wins over any layout rule */
         .en { display: block; }
-        .ar { display: none; }
-        body.rtl .en { display: none; }
         body.rtl .ar { display: block; }
         .en-inline { display: inline; }
-        .ar-inline { display: none; }
-        body.rtl .en-inline { display: none; }
         body.rtl .ar-inline { display: inline; }
-
-        /* Loading spinner */
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2px solid transparent;
-            border-top-color: currentColor;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+        body:not(.rtl) .ar, body:not(.rtl) .ar-inline, body.rtl .en, body.rtl .en-inline { display: none !important; }
     </style>
 </head>
 <body>
     <!-- Language Toggle -->
     <div class="lang-toggle">
-        <button class="lang-btn active" onclick="setLanguage('en')">English</button>
-        <button class="lang-btn" onclick="setLanguage('ar')">العربية</button>
+        <span class="lang-group" role="group" aria-label="Language">
+            <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">English</button>
+            <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+        </span>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
     </div>
 
     <!-- Hero with Main Demo -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <!-- Floating badge top left -->
-                <div class="hero-badge">
+                <!-- Floating badge: the state of the model on this device -->
+                <div class="hero-badge" id="badge">
                     <span class="dot"></span>
-                    <span class="en-inline">Live Diacritization Engine</span>
-                    <span class="ar-inline">محرك التشكيل المباشر</span>
+                    <span id="badge-text">Loading the model</span>
+                </div>
+
+                <div class="opening">
+                    <div class="ar-line" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                    <div class="en-line">In the name of Allah, the Most Gracious, the Most Merciful.</div>
+                    <div class="ar-line small" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</div>
+                    <div class="en-line">Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.</div>
                 </div>
 
                 <div class="hero-header">
-                    <!-- Beautiful Arabic Title -->
-                    <div class="arabic-title">حَرَكَاتْ</div>
-                    <h1 class="en">Arabic Diacritization <span class="highlight">That Actually Works</span></h1>
-                    <h1 class="ar">التشكيل العربي <span class="highlight">الذي يعمل فعلاً</span></h1>
-                    <p class="hero-subtitle en">Paste any Arabic text below. No limits, no signup, no fake demos. Real neural network diacritization running live.</p>
-                    <p class="hero-subtitle ar">الصق أي نص عربي أدناه. بدون قيود، بدون تسجيل، بدون عروض وهمية. تشكيل حقيقي بالشبكات العصبية يعمل مباشرة.</p>
+                    <div class="arabic-title" lang="ar">حَرَكَاتْ</div>
+                    <h1 class="en">Arabic Diacritization <span class="highlight">in Your Browser</span></h1>
+                    <h1 class="ar">التشكيل العربي <span class="highlight">في متصفحك</span></h1>
+                    <p class="hero-subtitle en">Paste Arabic without vowel marks and Harakat writes them in. The 2.5 MB model runs on your device: no server, no sign-up, and your text never leaves this page.</p>
+                    <p class="hero-subtitle ar">الصق نصًّا عربيًّا بلا تشكيل، ويضع حَرَكَات علامات التشكيل عليه. النموذج بحجم ٢٫٥ ميغابايت ويعمل على جهازك: لا خادم ولا تسجيل، ونصّك لا يغادر هذه الصفحة.</p>
 
                     <div class="hero-stats">
                         <div class="stat-card">
-                            <div class="stat-value">2.29%</div>
-                            <div class="stat-label en">Error Rate</div>
-                            <div class="stat-label ar">نسبة الخطأ</div>
+                            <div class="stat-value n">5.1%</div>
+                            <div class="stat-label en">Words wrong, 2026 text</div>
+                            <div class="stat-label ar">نسبة الكلمات الخاطئة في نصوص ٢٠٢٦</div>
+                            <div class="stat-vs en">5 MB rival: 9.0%</div>
+                            <div class="stat-vs ar">المنافس (٥ ميغابايت): ٩٫٠٪</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value">6.7 MB</div>
-                            <div class="stat-label en">Model Size</div>
+                            <div class="stat-value"><span class="n">2.5</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></div>
+                            <div class="stat-label en">Model size</div>
                             <div class="stat-label ar">حجم النموذج</div>
+                            <div class="stat-vs en">rival: 4.9 MB</div>
+                            <div class="stat-vs ar">المنافس: ٤٫٩ ميغابايت</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value">62x</div>
-                            <div class="stat-label en">Smaller than SOTA</div>
-                            <div class="stat-label ar">أصغر من أفضل النماذج</div>
+                            <div class="stat-value n">9 / 9</div>
+                            <div class="stat-label en">Tests where it beats the rival</div>
+                            <div class="stat-label ar">اختبارات تفوّق فيها على المنافس</div>
+                            <div class="stat-vs en">same text, same scorer</div>
+                            <div class="stat-vs ar">النصوص نفسها والمقياس نفسه</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value">99.997%</div>
-                            <div class="stat-label en">Quran Accuracy</div>
-                            <div class="stat-label ar">دقة القرآن</div>
+                            <div class="stat-value n">6,236</div>
+                            <div class="stat-label en">Quran verses, every one exact</div>
+                            <div class="stat-label ar">آية قرآنية، جميعها مطابقة</div>
+                            <div class="stat-vs en">from Tanzil's verified text</div>
+                            <div class="stat-vs ar">من نص تنزيل الموثّق</div>
                         </div>
                     </div>
-
                 </div>
 
                 <!-- Main Demo -->
                 <div class="demo-section">
                     <div class="demo-header">
-                        <div class="demo-dots">
+                        <div class="demo-dots" aria-hidden="true">
                             <div class="demo-dot red"></div>
                             <div class="demo-dot yellow"></div>
                             <div class="demo-dot green"></div>
                         </div>
                         <div class="demo-status">
-                            <span class="status-indicator" id="status-indicator"></span>
-                            <span id="status-text">Initializing...</span>
+                            <span class="status-indicator loading" id="status-indicator"></span>
+                            <span id="status-text" aria-live="polite">Loading the model</span>
                         </div>
                     </div>
+                    <div class="progress" id="progress"><i id="progress-fill"></i></div>
                     <div class="demo-body">
                         <div class="demo-row">
                             <div class="demo-col">
-                                <h3 class="en">Input (Undiacritized)</h3>
-                                <h3 class="ar">المدخل (بدون تشكيل)</h3>
-                                <textarea class="demo-input" id="main-input" placeholder="الصق أو اكتب نصاً عربياً هنا...">ذهب الطالب إلى المدرسة ليتعلم العلوم المفيدة</textarea>
+                                <h3 class="en"><label for="main-input">Input (without marks)</label></h3>
+                                <h3 class="ar"><label for="main-input">المدخل (بلا تشكيل)</label></h3>
+                                <textarea class="demo-input" id="main-input" lang="ar" dir="rtl" spellcheck="false" placeholder="الصق أو اكتب نصًّا عربيًّا هنا…"></textarea>
                             </div>
                             <div class="demo-col">
-                                <h3 class="en">Output (Diacritized)</h3>
+                                <h3 class="en">Output (with marks)</h3>
                                 <h3 class="ar">المخرج (مُشَكَّل)</h3>
-                                <div class="demo-output" id="main-output"></div>
+                                <div class="demo-output marked" id="main-output" lang="ar" dir="rtl"></div>
+                                <div class="legend">
+                                    <span><i class="k-mark"></i><span class="en-inline">marks Harakat added</span><span class="ar-inline">علامات أضافها حَرَكَات</span></span>
+                                    <span><i class="k-quran"></i><span class="en-inline">Quran, written from Tanzil with sura and verse</span><span class="ar-inline">القرآن، مكتوبًا من نص تنزيل مع رقم السورة والآية</span></span>
+                                </div>
                             </div>
                         </div>
                         <div class="demo-actions">
-                            <button class="btn btn-primary" id="diacritize-btn" onclick="diacritizeMain()">
-                                <span class="en-inline">Diacritize</span>
-                                <span class="ar-inline">شَكِّل</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <button class="btn btn-primary" type="button" id="copy-main">
+                                <span class="en-inline">Copy with marks</span>
+                                <span class="ar-inline">انسخ النص المشكول</span>
                             </button>
-                            <button class="btn btn-secondary" onclick="clearMain()">
+                            <button class="btn btn-secondary" type="button" id="clear-main">
                                 <span class="en-inline">Clear</span>
-                                <span class="ar-inline">مسح</span>
-                            </button>
-                            <button class="btn btn-secondary" onclick="copyOutput()">
-                                <span class="en-inline">Copy Result</span>
-                                <span class="ar-inline">نسخ النتيجة</span>
+                                <span class="ar-inline">امسح</span>
                             </button>
                         </div>
                         <div class="demo-examples">
-                            <h4 class="en">Try These Examples</h4>
-                            <h4 class="ar">جرب هذه الأمثلة</h4>
-                            <div class="example-chips">
-                                <span class="example-chip" onclick="setExample('بسم الله الرحمن الرحيم')">بسم الله الرحمن الرحيم</span>
-                                <span class="example-chip" onclick="setExample('الحمد لله رب العالمين الرحمن الرحيم مالك يوم الدين')">الفاتحة</span>
-                                <span class="example-chip" onclick="setExample('العلم نور والجهل ظلام')">العلم نور والجهل ظلام</span>
-                                <span class="example-chip" onclick="setExample('من جد وجد ومن زرع حصد')">من جد وجد ومن زرع حصد</span>
-                                <span class="example-chip" onclick="setExample('ذهب الطالب الى المدرسة ليتعلم العلوم المفيدة')">ذهب الطالب الى المدرسة</span>
+                            <h4 class="en">Try these examples</h4>
+                            <h4 class="ar">جرّب هذه الأمثلة</h4>
+                            <div class="example-chips" id="chips" lang="ar">
+                                <button class="example-chip" type="button" aria-pressed="false" data-text="بسم الله الرحمن الرحيم">بسم الله الرحمن الرحيم</button>
+                                <button class="example-chip" type="button" aria-pressed="false" data-text="الحمد لله رب العالمين الرحمن الرحيم مالك يوم الدين">الفاتحة</button>
+                                <button class="example-chip" type="button" aria-pressed="false" data-text="كان أبي يردد دائما قوله تعالى: وقل رب زدني علما، ويشجعنا على القراءة كل مساء.">كان أبي يردد دائما…</button>
+                                <button class="example-chip" type="button" aria-pressed="false" data-text="العلم نور والجهل ظلام.">العلم نور والجهل ظلام</button>
+                                <button class="example-chip" type="button" aria-pressed="false" data-text="من جد وجد ومن زرع حصد.">من جد وجد ومن زرع حصد</button>
+                                <button class="example-chip" type="button" aria-pressed="false" data-text="ذهب الطالب إلى المدرسة ليتعلم العلوم المفيدة">ذهب الطالب إلى المدرسة</button>
                             </div>
                         </div>
                     </div>
@@ -1172,70 +1543,61 @@
     <section class="showcase" id="showcase">
         <div class="container">
             <div class="section-header">
-                <div class="section-badge en">Live Implementations</div>
-                <div class="section-badge ar">تطبيقات مباشرة</div>
-                <h2 class="en">Real Use Cases, Real Results</h2>
-                <h2 class="ar">حالات استخدام حقيقية، نتائج حقيقية</h2>
-                <p class="en">Each demo below runs the actual Harakat engine. Edit the text and click to see live diacritization.</p>
-                <p class="ar">كل عرض أدناه يشغل محرك حَرَكَات الفعلي. عدل النص وانقر لترى التشكيل المباشر.</p>
+                <div class="section-badge"><span class="en-inline">Use cases</span><span class="ar-inline">الاستخدامات</span></div>
+                <h2 class="en">Where Marks Matter</h2>
+                <h2 class="ar">حيث يلزم التشكيل</h2>
+                <p class="en">Each box runs the same engine, on this device. Edit the text and the marks follow.</p>
+                <p class="ar">كل صندوق يشغّل المحرك نفسه على جهازك. عدّل النص وسيتبعه التشكيل.</p>
             </div>
 
             <div class="showcase-grid">
                 <!-- Education -->
                 <div class="showcase-card">
                     <div class="showcase-card-header">
-                        <div class="showcase-icon">📚</div>
+                        <div class="showcase-icon" aria-hidden="true">📚</div>
                         <div>
-                            <h3 class="en">Education & E-Learning</h3>
-                            <h3 class="ar">التعليم الإلكتروني</h3>
-                            <p class="en">Perfect for textbooks, worksheets & learning apps</p>
-                            <p class="ar">مثالي للكتب المدرسية وتطبيقات التعلم</p>
+                            <h3 class="en">Education &amp; E-Learning</h3>
+                            <h3 class="ar">التعليم والتعلم الإلكتروني</h3>
+                            <p class="en">A learner needs the vowels to read a new word right</p>
+                            <p class="ar">يحتاج المتعلم إلى الحركات ليقرأ الكلمة الجديدة قراءة صحيحة</p>
                         </div>
                     </div>
                     <div class="showcase-card-body">
                         <div class="showcase-demo">
                             <div class="showcase-demo-header">
-                                <span class="showcase-demo-title en-inline">textbook_processor.py</span>
-                                <span class="showcase-demo-title ar-inline">معالج_الكتب.py</span>
-                                <button class="showcase-demo-btn" onclick="runShowcase('edu')"><span class="en-inline">Run</span><span class="ar-inline">تشغيل</span></button>
+                                <span class="showcase-demo-title"><span class="en-inline">a proverb</span><span class="ar-inline">مَثَل</span></span>
+                                <button class="showcase-demo-btn" type="button" data-copy="edu"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
                             </div>
                             <div class="showcase-demo-content">
-                                <textarea class="showcase-input" id="edu-input" rows="2">العلم نور والجهل ظلام فاطلبوا العلم من المهد الى اللحد</textarea>
-                                <div class="showcase-arrow">⬇</div>
-                                <div class="showcase-output-wrapper">
-                                    <div class="showcase-output placeholder" id="edu-output"><span class="en-inline">Click "Run" to diacritize</span><span class="ar-inline">اضغط "تشغيل" للتشكيل</span></div>
-                                    <button class="showcase-copy-btn" onclick="copyShowcase('edu')">Copy</button>
-                                </div>
+                                <textarea class="showcase-input" id="edu-input" rows="2" lang="ar" dir="rtl" spellcheck="false" aria-label="Text to mark">العلم نور والجهل ظلام فاطلبوا العلم من المهد إلى اللحد</textarea>
+                                <div class="showcase-arrow" aria-hidden="true">⬇</div>
+                                <div class="showcase-output marked loading" id="edu-output" lang="ar" dir="rtl"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Religious Texts -->
+                <!-- Quran -->
                 <div class="showcase-card">
                     <div class="showcase-card-header">
-                        <div class="showcase-icon">🕌</div>
+                        <div class="showcase-icon" aria-hidden="true">🕌</div>
                         <div>
-                            <h3 class="en">Quran & Islamic Texts</h3>
+                            <h3 class="en">Quran &amp; Islamic Texts</h3>
                             <h3 class="ar">القرآن والنصوص الإسلامية</h3>
-                            <p class="en">99.997% Quran accuracy with auto-detection</p>
-                            <p class="ar">دقة 99.997% مع الكشف التلقائي</p>
+                            <p class="en">Quotations are found and written from Tanzil's verified text, with sura and verse</p>
+                            <p class="ar">تُعرف الآيات وتُكتب من نص تنزيل الموثّق مع رقم السورة والآية</p>
                         </div>
                     </div>
                     <div class="showcase-card-body">
                         <div class="showcase-demo">
                             <div class="showcase-demo-header">
-                                <span class="showcase-demo-title en-inline">quran_reader.py</span>
-                                <span class="showcase-demo-title ar-inline">قارئ_القرآن.py</span>
-                                <button class="showcase-demo-btn" onclick="runShowcase('religious')"><span class="en-inline">Run</span><span class="ar-inline">تشغيل</span></button>
+                                <span class="showcase-demo-title"><span class="en-inline">Surat al-Qadr</span><span class="ar-inline">سورة القدر</span></span>
+                                <button class="showcase-demo-btn" type="button" data-copy="religious"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
                             </div>
                             <div class="showcase-demo-content">
-                                <textarea class="showcase-input" id="religious-input" rows="2">انا انزلناه في ليلة القدر وما ادراك ما ليلة القدر</textarea>
-                                <div class="showcase-arrow">⬇</div>
-                                <div class="showcase-output-wrapper">
-                                    <div class="showcase-output placeholder" id="religious-output"><span class="en-inline">Click "Run" to diacritize</span><span class="ar-inline">اضغط "تشغيل" للتشكيل</span></div>
-                                    <button class="showcase-copy-btn" onclick="copyShowcase('religious')">Copy</button>
-                                </div>
+                                <textarea class="showcase-input" id="religious-input" rows="2" lang="ar" dir="rtl" spellcheck="false" aria-label="Text to mark">انا انزلناه في ليلة القدر وما ادراك ما ليلة القدر</textarea>
+                                <div class="showcase-arrow" aria-hidden="true">⬇</div>
+                                <div class="showcase-output marked loading" id="religious-output" lang="ar" dir="rtl"></div>
                             </div>
                         </div>
                     </div>
@@ -1244,28 +1606,24 @@
                 <!-- Text-to-Speech -->
                 <div class="showcase-card">
                     <div class="showcase-card-header">
-                        <div class="showcase-icon">🎙️</div>
+                        <div class="showcase-icon" aria-hidden="true">🎙️</div>
                         <div>
                             <h3 class="en">Speech Synthesis</h3>
-                            <h3 class="ar">التركيب الصوتي</h3>
-                            <p class="en">Essential preprocessing for Arabic TTS engines</p>
-                            <p class="ar">معالجة أساسية لمحركات النطق العربي</p>
+                            <h3 class="ar">تحويل النص إلى كلام</h3>
+                            <p class="en">A voice can only say a word right when it knows the vowels</p>
+                            <p class="ar">لا ينطق محرك الكلام الكلمة صحيحة إلا إذا عرف حركاتها</p>
                         </div>
                     </div>
                     <div class="showcase-card-body">
                         <div class="showcase-demo">
                             <div class="showcase-demo-header">
-                                <span class="showcase-demo-title en-inline">tts_pipeline.py</span>
-                                <span class="showcase-demo-title ar-inline">خط_الصوت.py</span>
-                                <button class="showcase-demo-btn" onclick="runShowcase('tts')"><span class="en-inline">Run</span><span class="ar-inline">تشغيل</span></button>
+                                <span class="showcase-demo-title"><span class="en-inline">news, read aloud</span><span class="ar-inline">خبر يُقرأ بصوت عالٍ</span></span>
+                                <button class="showcase-demo-btn" type="button" data-copy="tts"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
                             </div>
                             <div class="showcase-demo-content">
-                                <textarea class="showcase-input" id="tts-input" rows="2">من جد وجد ومن زرع حصد ومن سار على الدرب وصل</textarea>
-                                <div class="showcase-arrow">⬇</div>
-                                <div class="showcase-output-wrapper">
-                                    <div class="showcase-output placeholder" id="tts-output"><span class="en-inline">Click "Run" to diacritize</span><span class="ar-inline">اضغط "تشغيل" للتشكيل</span></div>
-                                    <button class="showcase-copy-btn" onclick="copyShowcase('tts')">Copy</button>
-                                </div>
+                                <textarea class="showcase-input" id="tts-input" rows="3" lang="ar" dir="rtl" spellcheck="false" aria-label="Text to mark">وصل الوفد إلى العاصمة صباح الثلاثاء لبحث سبل التعاون بين البلدين في مجالي الطاقة والمياه.</textarea>
+                                <div class="showcase-arrow" aria-hidden="true">⬇</div>
+                                <div class="showcase-output marked loading" id="tts-output" lang="ar" dir="rtl"></div>
                             </div>
                         </div>
                     </div>
@@ -1274,31 +1632,208 @@
                 <!-- Publishing -->
                 <div class="showcase-card">
                     <div class="showcase-card-header">
-                        <div class="showcase-icon">📰</div>
+                        <div class="showcase-icon" aria-hidden="true">📰</div>
                         <div>
                             <h3 class="en">Digital Publishing</h3>
                             <h3 class="ar">النشر الرقمي</h3>
-                            <p class="en">News, books, articles & content at scale</p>
-                            <p class="ar">الأخبار والكتب والمقالات بكميات كبيرة</p>
+                            <p class="en">News, books and articles, marked where readers need it</p>
+                            <p class="ar">الأخبار والكتب والمقالات، مشكولة حيث يحتاج القارئ</p>
                         </div>
                     </div>
                     <div class="showcase-card-body">
                         <div class="showcase-demo">
                             <div class="showcase-demo-header">
-                                <span class="showcase-demo-title en-inline">content_processor.py</span>
-                                <span class="showcase-demo-title ar-inline">معالج_المحتوى.py</span>
-                                <button class="showcase-demo-btn" onclick="runShowcase('pub')"><span class="en-inline">Run</span><span class="ar-inline">تشغيل</span></button>
+                                <span class="showcase-demo-title"><span class="en-inline">technology news</span><span class="ar-inline">خبر تقني</span></span>
+                                <button class="showcase-demo-btn" type="button" data-copy="pub"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
                             </div>
                             <div class="showcase-demo-content">
-                                <textarea class="showcase-input" id="pub-input" rows="2">اطلقت الشركة منتجها الجديد الذي يعتمد على الذكاء الاصطناعي</textarea>
-                                <div class="showcase-arrow">⬇</div>
-                                <div class="showcase-output-wrapper">
-                                    <div class="showcase-output placeholder" id="pub-output"><span class="en-inline">Click "Run" to diacritize</span><span class="ar-inline">اضغط "تشغيل" للتشكيل</span></div>
-                                    <button class="showcase-copy-btn" onclick="copyShowcase('pub')">Copy</button>
-                                </div>
+                                <textarea class="showcase-input" id="pub-input" rows="3" lang="ar" dir="rtl" spellcheck="false" aria-label="Text to mark">يستطيع الذكاء الاصطناعي اليوم أن يكتب ويترجم، لكنه ما زال يخطئ في أمور بسيطة.</textarea>
+                                <div class="showcase-arrow" aria-hidden="true">⬇</div>
+                                <div class="showcase-output marked loading" id="pub-output" lang="ar" dir="rtl"></div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="results">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><span class="en-inline">Measured</span><span class="ar-inline">القياس</span></div>
+                <h2 class="en">Tested Against a Model Twice Its Size</h2>
+                <h2 class="ar">مقارنة بنموذج ضعف حجمه</h2>
+                <p class="en">Percent of words with a wrong mark; lower is better. Harakat and rawi-ensemble, the strongest small model we found, get the same plain text, and one scorer judges both.</p>
+                <p class="ar">نسبة الكلمات التي فيها علامة خاطئة، والأقل أفضل. يُعطى حَرَكَات و rawi-ensemble، أقوى نموذج صغير وجدناه، النصَّ نفسه بلا تشكيل، ويحكم عليهما مقياس واحد.</p>
+            </div>
+
+            <div class="res-table">
+                <div class="res-key">
+                    <span><i class="k-us"></i><b><span class="en-inline">Harakat</span><span class="ar-inline">حَرَكَات</span></b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n">2,494,439</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
+                    <span><i class="k-them"></i><b>rawi-ensemble</b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n">4,943,114</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
+                </div>
+
+                <div class="res-row">
+                    <div class="res-name">
+                        <b class="en">New text from 2026</b><b class="ar">نصوص جديدة من ٢٠٢٦</b>
+                        <small class="en">332 lines published in 2026, after both models were trained. The answer key was locked before any model ran.</small>
+                        <small class="ar">٣٣٢ سطرًا نُشرت في ٢٠٢٦ بعد تدريب النموذجين، وأُقفل مفتاح الإجابة قبل تشغيل أي نموذج.</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:5.1"><i></i><span class="n">5.1%</span></div>
+                        <div class="bar them" style="--v:9.0"><i></i><span class="n">9.0%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b>Wild2Max</b>
+                        <small class="en">3,000 hard words from chatbot answers, children's books, news, novels, poetry and UN text</small>
+                        <small class="ar">٣٠٠٠ كلمة صعبة من إجابات روبوتات المحادثة وكتب الأطفال والأخبار والروايات والشعر ونصوص الأمم المتحدة</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:12.0"><i></i><span class="n">12.0%</span></div>
+                        <div class="bar them" style="--v:24.3"><i></i><span class="n">24.3%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b class="en">WikiNews, corrected key</b><b class="ar">ويكي الأخبار، بالمفتاح المصحَّح</b>
+                        <small class="en">393 news lines, scored against the corrected WikiNewsMax key</small>
+                        <small class="ar">٣٩٣ سطرًا إخباريًا، بمفتاح WikiNewsMax المصحَّح</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:6.9"><i></i><span class="n">6.9%</span></div>
+                        <div class="bar them" style="--v:14.3"><i></i><span class="n">14.3%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b class="en">WikiNews 2024</b><b class="ar">ويكي الأخبار ٢٠٢٤</b>
+                        <small class="en">356 news lines</small>
+                        <small class="ar">٣٥٦ سطرًا إخباريًا</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:6.1"><i></i><span class="n">6.1%</span></div>
+                        <div class="bar them" style="--v:12.4"><i></i><span class="n">12.4%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b>PADT</b>
+                        <small class="en">Prague Arabic Dependency Treebank, 1,493 news lines</small>
+                        <small class="ar">بنك براغ للأشجار النحوية العربية، ١٤٩٣ سطرًا إخباريًا</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:6.6"><i></i><span class="n">6.6%</span></div>
+                        <div class="bar them" style="--v:9.0"><i></i><span class="n">9.0%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b>CATT</b>
+                        <small class="en">The CATT benchmark's test set, 742 lines</small>
+                        <small class="ar">مجموعة الاختبار في معيار CATT، ‏٧٤٢ سطرًا</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:10.2"><i></i><span class="n">10.2%</span></div>
+                        <div class="bar them" style="--v:15.8"><i></i><span class="n">15.8%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b class="en">Sadeed, modern</b><b class="ar">سديد، الفصحى المعاصرة</b>
+                        <small class="en">454 lines of modern standard Arabic</small>
+                        <small class="ar">٤٥٤ سطرًا من العربية الفصحى المعاصرة</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:6.8"><i></i><span class="n">6.8%</span></div>
+                        <div class="bar them" style="--v:13.7"><i></i><span class="n">13.7%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b class="en">Everyday web text</b><b class="ar">نصوص الويب اليومية</b>
+                        <small class="en">227 sentences: ads, advice, sport, stories, technology, travel and news</small>
+                        <small class="ar">٢٢٧ جملة: إعلانات ونصائح ورياضة وقصص وتقنية وسفر وأخبار</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:3.6"><i></i><span class="n">3.6%</span></div>
+                        <div class="bar them" style="--v:7.8"><i></i><span class="n">7.8%</span></div>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="res-name">
+                        <b class="en">Classical Arabic</b><b class="ar">العربية التراثية</b>
+                        <small class="en">Sadeed's classical test, the 338 lines found in no training text</small>
+                        <small class="ar">اختبار سديد التراثي، الأسطر الـ٣٣٨ التي لا ترد في أي نص تدريب</small>
+                    </div>
+                    <div class="res-bars">
+                        <div class="bar us" style="--v:7.4"><i></i><span class="n">7.4%</span></div>
+                        <div class="bar them" style="--v:8.7"><i></i><span class="n">8.7%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes">
+                <div class="note">
+                    <h3 class="en">How a word is judged</h3>
+                    <h3 class="ar">كيف تُحكم الكلمة</h3>
+                    <p class="en">A word is wrong if any mark the answer key gives it is wrong, case endings included. Letters the key leaves bare are not judged, nor is the sukun. Where a key lists more than one right writing, any of them counts.</p>
+                    <p class="ar">تُعدّ الكلمة خاطئة إذا أخطأت أي علامة وضعها مفتاح الإجابة عليها، بما في ذلك علامات الإعراب. ولا تُحتسب الحروف التي تركها المفتاح بلا علامة، ولا السكون. وإذا ذكر المفتاح أكثر من كتابة صحيحة قُبلت أيٌّ منها.</p>
+                </div>
+                <div class="note">
+                    <h3 class="en">The 2026 answer key</h3>
+                    <h3 class="ar">مفتاح إجابة ٢٠٢٦</h3>
+                    <p class="en">The key was locked before any model ran on the text. Later, every word where a model disagreed with it was reviewed without knowing which model wrote it, and the key changed only where two review rounds agreed. Locked key: 5.1% against 9.0%. Reviewed key: 4.5% against 8.5%. A person's check of 100 random words is still to come.</p>
+                    <p class="ar">أُقفل المفتاح قبل أن يعمل أي نموذج على النص. ثم رُوجعت كل كلمة خالف فيها نموذجٌ المفتاحَ دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: ٥٫١٪ مقابل ٩٫٠٪. المفتاح بعد المراجعة: ٤٫٥٪ مقابل ٨٫٥٪. ولم يراجع شخصٌ بعدُ عيّنة عشوائية من ١٠٠ كلمة.</p>
+                </div>
+                <div class="note">
+                    <h3 class="en">No test text in training</h3>
+                    <h3 class="ar">لا نصوص اختبار في التدريب</h3>
+                    <p class="en">Lines of a public test that also appear in training text were taken out of the classical test and checked apart in Wild2Max, where 316 lines were touched. The lead holds without them.</p>
+                    <p class="ar">الأسطر من الاختبارات العامة التي ترد أيضًا في نصوص التدريب حُذفت من الاختبار التراثي، وفُحصت على حدة في Wild2Max حيث مسّت ٣١٦ سطرًا. ويبقى التفوق قائمًا من دونها.</p>
+                </div>
+                <div class="note">
+                    <h3 class="en">The closest race: classical text</h3>
+                    <h3 class="ar">أقرب السباقات: النص التراثي</h3>
+                    <p class="en">A sister model that also learned from Tashkeela's classical books gets 4.7% there. Tashkeela's GPL licence would bind the model, so the one on this page is trained without it.</p>
+                    <p class="ar">نموذج شقيق تعلّم أيضًا من كتب «تشكيلة» التراثية يخطئ في ٤٫٧٪ فقط هناك، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذج، فدُرّب النموذج الذي في هذه الصفحة من دونها.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="how">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge"><span class="en-inline">How it works</span><span class="ar-inline">كيف يعمل</span></div>
+                <h2 class="en">Three Steps, All on Your Device</h2>
+                <h2 class="ar">ثلاث خطوات، كلها على جهازك</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">1</div>
+                    <h3 class="en">Read each letter in its sentence</h3>
+                    <h3 class="ar">قراءة كل حرف في جملته</h3>
+                    <p class="en">A small network of 4.86 million values, stored at 4 bits each, reads up to 400 letters at a time and gives every letter one of 15 mark patterns.</p>
+                    <p class="ar">شبكة صغيرة من ٤٫٨٦ مليون قيمة، تُخزَّن كل قيمة منها في ٤ بتات، تقرأ حتى ٤٠٠ حرف في المرة الواحدة وتعطي كل حرف واحدًا من ١٥ نمطًا للتشكيل.</p>
+                </div>
+                <div class="step">
+                    <div class="num">2</div>
+                    <h3 class="en">Keep the rules Arabic always keeps</h3>
+                    <h3 class="ar">التزام القواعد التي لا تخالفها العربية</h3>
+                    <p class="en">Two silent letters never meet, so a short vowel joins them across words: <span class="ar-word" lang="ar">مِنَ الْبَيْتِ</span>. A guard stops marks Arabic never writes, such as a silent first letter: <span class="ar-word" lang="ar">وْفِي</span> becomes <span class="ar-word" lang="ar">وَفِي</span>.</p>
+                    <p class="ar">لا يلتقي ساكنان، فتصلهما حركة قصيرة بين الكلمتين: <span class="ar-word">مِنَ الْبَيْتِ</span>. ويمنع حارسٌ العلاماتِ التي لا تكتبها العربية، كالسكون على أول الكلمة: <span class="ar-word">وْفِي</span> تصبح <span class="ar-word">وَفِي</span>.</p>
+                </div>
+                <div class="step">
+                    <div class="num">3</div>
+                    <h3 class="en">Write the Quran from Tanzil</h3>
+                    <h3 class="ar">كتابة القرآن من نص تنزيل</h3>
+                    <p class="en">Four or more words in a row, or a whole short verse, that match the Quran are written exactly as Tanzil's verified text writes them, with sura and verse. All 6,236 verses come back exact.</p>
+                    <p class="ar">إذا طابقت أربع كلمات متتالية أو أكثر، أو آية قصيرة كاملة، نصَّ القرآن، كُتبت كما في نص تنزيل الموثّق تمامًا مع رقم السورة والآية. والآيات الـ٦٢٣٦ كلها تعود مطابقة.</p>
                 </div>
             </div>
         </div>
@@ -1308,87 +1843,63 @@
     <section class="integration" id="integration">
         <div class="container">
             <div class="section-header">
-                <div class="section-badge en">Integration</div>
-                <div class="section-badge ar">التكامل</div>
-                <h2 class="en">Add to Your Project</h2>
-                <h2 class="ar">أضفه لمشروعك</h2>
-                <p class="en">Three lines of code to add Arabic diacritization to any Python project.</p>
-                <p class="ar">ثلاثة أسطر لإضافة التشكيل العربي لأي مشروع Python.</p>
+                <div class="section-badge"><span class="en-inline">Integration</span><span class="ar-inline">التكامل</span></div>
+                <h2 class="en">Add It to Your Project</h2>
+                <h2 class="ar">أضفه إلى مشروعك</h2>
+                <p class="en">Plain JavaScript with no dependencies, for browsers and Node. Add Tanzil's Quran text and quotations are written exactly.</p>
+                <p class="ar">JavaScript خالصة بلا اعتماديات، للمتصفحات و Node. أضف نص القرآن من تنزيل لتُكتب الآيات كما هي.</p>
             </div>
 
-            <!-- Demo GIF showing real workflow -->
-            <div style="text-align: center; margin-bottom: 40px;">
-                <img src="demo.gif" alt="Harakat Python REPL Demo" style="max-width: 800px; width: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15);">
-                <p style="color: var(--gray-light); font-size: 13px; margin-top: 12px;">
-                    <span class="en-inline">Live Python REPL demonstration</span>
-                    <span class="ar-inline">عرض مباشر في Python REPL</span>
-                </p>
+            <div class="code-tabs" role="tablist">
+                <button class="code-tab active" type="button" role="tab" aria-selected="true" data-tab="browser"><span class="en-inline">Browser</span><span class="ar-inline">المتصفح</span></button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-tab="node">Node</button>
             </div>
 
-            <div class="code-tabs">
-                <button class="code-tab active" onclick="showCodeTab('python')">Python</button>
-                <button class="code-tab" onclick="showCodeTab('cli')">CLI</button>
-                <button class="code-tab" onclick="showCodeTab('api')">API</button>
-            </div>
-
-            <div class="code-block" id="code-python">
+            <div class="code-block" id="code-browser" role="tabpanel">
                 <div class="code-block-header">
-                    <span class="code-block-title">diacritize.py</span>
-                    <button class="code-block-copy" onclick="copyCode('python')"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
+                    <span class="code-block-title">index.html</span>
+                    <button class="code-block-copy" type="button" data-code="browser"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
                 </div>
-                <pre><span class="keyword">from</span> harakat <span class="keyword">import</span> diacritize
+                <pre><span class="keyword">&lt;script</span> type=<span class="string">"module"</span><span class="keyword">&gt;</span>
+  <span class="keyword">import</span> { Harakat } <span class="keyword">from</span> <span class="string">'./harakat.js'</span>;
 
-<span class="comment"># Single text</span>
-text = <span class="string">"ذهب الولد الى المدرسة"</span>
-result = <span class="function">diacritize</span>(text)
-<span class="keyword">print</span>(result)
-<span class="comment"># Output: ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ</span>
+  <span class="keyword">const</span> [model, quran] = <span class="keyword">await</span> Promise.<span class="function">all</span>([
+    <span class="function">fetch</span>(<span class="string">'harakat.bin'</span>).<span class="function">then</span>((r) =&gt; r.<span class="function">arrayBuffer</span>()),
+    <span class="function">fetch</span>(<span class="string">'quran-simple.txt'</span>).<span class="function">then</span>((r) =&gt; r.<span class="function">text</span>()),
+  ]);
+  <span class="keyword">const</span> h = Harakat.<span class="function">from</span>(model).<span class="function">useQuran</span>(quran);
 
-<span class="comment"># Batch processing</span>
-texts = [<span class="string">"السلام عليكم"</span>, <span class="string">"كيف حالك"</span>, <span class="string">"الحمد لله"</span>]
-results = [<span class="function">diacritize</span>(t) <span class="keyword">for</span> t <span class="keyword">in</span> texts]</pre>
+  h.<span class="function">mark</span>(<span class="string">'ذهب الطالب إلى المدرسة'</span>);
+  <span class="comment">// ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ</span>
+<span class="keyword">&lt;/script&gt;</span></pre>
             </div>
 
-            <div class="code-block" id="code-cli" style="display: none;">
+            <div class="code-block" id="code-node" role="tabpanel" hidden>
                 <div class="code-block-header">
-                    <span class="code-block-title en-inline">terminal</span>
-                    <span class="code-block-title ar-inline">الطرفية</span>
-                    <button class="code-block-copy" onclick="copyCode('cli')"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
+                    <span class="code-block-title">mark.mjs</span>
+                    <button class="code-block-copy" type="button" data-code="node"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
                 </div>
-                <pre><span class="comment"># Install</span>
-$ git clone https://github.com/jeranaias/harakat.git
-$ cd harakat
-$ pip install -r requirements.txt
+                <pre><span class="keyword">import</span> { readFileSync } <span class="keyword">from</span> <span class="string">'node:fs'</span>;
+<span class="keyword">import</span> { Harakat } <span class="keyword">from</span> <span class="string">'./harakat.js'</span>;
 
-<span class="comment"># Run on text</span>
-$ python harakat.py <span class="string">"مرحبا بالعالم"</span>
-<span class="string">مَرْحَبًا بِالْعَالَمِ</span>
+<span class="keyword">const</span> h = Harakat.<span class="function">from</span>(<span class="function">readFileSync</span>(<span class="string">'harakat.bin'</span>))
+  .<span class="function">useQuran</span>(<span class="function">readFileSync</span>(<span class="string">'quran-simple.txt'</span>, <span class="string">'utf8'</span>));
 
-<span class="comment"># Run on file</span>
-$ python harakat.py --file input.txt --output diacritized.txt</pre>
+<span class="keyword">const</span> r = h.<span class="function">mark</span>(<span class="string">'كان أبي يردد دائما قوله تعالى: وقل رب زدني علما'</span>, { details: <span class="keyword">true</span> });
+r.text;   <span class="comment">// كَانَ أَبِي يُرَدِّدُ دَائِمًا قَوْلَهُ تَعَالَى: وَقُل رَّبِّ زِدْنِي عِلْمًا</span>
+r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  the quotation: word 6 on, 4 words, Quran 20:114</span></pre>
             </div>
 
-            <div class="code-block" id="code-api" style="display: none;">
-                <div class="code-block-header">
-                    <span class="code-block-title en-inline">api_example.js</span>
-                    <span class="code-block-title ar-inline">مثال_api.js</span>
-                    <button class="code-block-copy" onclick="copyCode('api')"><span class="en-inline">Copy</span><span class="ar-inline">نسخ</span></button>
-                </div>
-                <pre><span class="comment">// Call the Harakat API (Gradio format)</span>
-<span class="keyword">const</span> API = <span class="string">'https://jcmguy-harakat.hf.space'</span>;
-
-<span class="comment">// Step 1: Submit request</span>
-<span class="keyword">const</span> call = <span class="keyword">await</span> <span class="function">fetch</span>(API + <span class="string">'/call/predict'</span>, {
-    method: <span class="string">'POST'</span>,
-    headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
-    body: JSON.<span class="function">stringify</span>({ data: [<span class="string">'مرحبا بالعالم'</span>] })
-});
-<span class="keyword">const</span> { event_id } = <span class="keyword">await</span> call.<span class="function">json</span>();
-
-<span class="comment">// Step 2: Get result</span>
-<span class="keyword">const</span> result = <span class="keyword">await</span> <span class="function">fetch</span>(API + <span class="string">'/call/predict/'</span> + event_id);
-<span class="keyword">const</span> text = <span class="keyword">await</span> result.<span class="function">text</span>();
-<span class="comment">// Parse SSE: data: ["مَرْحَبًا بِالْعَالَمِ"]</span></pre>
+            <div class="files">
+                <div class="file"><code>harakat.js</code><code style="color:var(--gray-light)"> + quran.js</code>
+                    <p class="en">The engine: reads the model and writes the marks.</p>
+                    <p class="ar">المحرك: يقرأ النموذج ويكتب العلامات.</p></div>
+                <div class="file"><code>harakat.bin</code>
+                    <p class="en">The model, 2,494,439 bytes.</p>
+                    <p class="ar">النموذج، ٢٬٤٩٤٬٤٣٩ بايت.</p></div>
+                <div class="file"><code>quran-simple.txt</code>
+                    <p class="en">Tanzil's Quran text, used unchanged. Optional.</p>
+                    <p class="ar">نص القرآن من تنزيل، دون أي تغيير. اختياري.</p></div>
             </div>
         </div>
     </section>
@@ -1399,254 +1910,265 @@ $ python harakat.py --file input.txt --output diacritized.txt</pre>
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>Harakat</h3>
-                    <p class="en">High-accuracy Arabic diacritization. Built by Jesse Morgan.</p>
-                    <p class="ar">تشكيل عربي عالي الدقة. بناء جيسي مورغان.</p>
+                    <p class="en">Arabic diacritization that runs in your browser. Built by Jesse Morgan.</p>
+                    <p class="ar">تشكيل عربي يعمل في متصفحك. من إعداد جيسي مورغان.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="https://github.com/jeranaias/harakat" target="_blank"><span class="en-inline">GitHub</span><span class="ar-inline">المصدر</span></a>
-                    <a href="https://huggingface.co/spaces/jcmguy/harakat" target="_blank"><span class="en-inline">HF Space</span><span class="ar-inline">التطبيق</span></a>
-                    <a href="https://github.com/jeranaias/harakat#installation" target="_blank"><span class="en-inline">Documentation</span><span class="ar-inline">التوثيق</span></a>
-                    <a href="https://github.com/jeranaias/harakat/issues" target="_blank"><span class="en-inline">Issues</span><span class="ar-inline">المشاكل</span></a>
-                    <a href="https://github.com/jeranaias/harakat/blob/main/LICENSE" target="_blank"><span class="en-inline">MIT License</span><span class="ar-inline">الرخصة</span></a>
+                    <a href="https://github.com/jeranaias/harakat" target="_blank" rel="noopener"><span class="en-inline">GitHub</span><span class="ar-inline">المصدر</span></a>
+                    <a href="https://github.com/jeranaias/harakat#readme" target="_blank" rel="noopener"><span class="en-inline">Documentation</span><span class="ar-inline">التوثيق</span></a>
+                    <a href="https://github.com/jeranaias/harakat/issues" target="_blank" rel="noopener"><span class="en-inline">Issues</span><span class="ar-inline">الملاحظات</span></a>
+                    <a href="https://github.com/jeranaias/harakat/blob/main/LICENSE" target="_blank" rel="noopener"><span class="en-inline">MIT License</span><span class="ar-inline">الرخصة</span></a>
+                    <a href="https://tanzil.net/" target="_blank" rel="noopener"><span class="en-inline">Tanzil</span><span class="ar-inline">تنزيل</span></a>
                 </div>
+            </div>
+            <p class="credit en">Quran text: Tanzil Quran Text (Simple, version 1.1), copyright 2007-2026 Tanzil Project, used unchanged under the Creative Commons Attribution 3.0 licence. Check for updates at <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>. Public test sets are used only to measure, never to train.</p>
+            <p class="credit ar">نص القرآن: نص تنزيل للقرآن (البسيط، الإصدار ١٫١)، حقوق النشر ٢٠٠٧-٢٠٢٦ لمشروع تنزيل، مستخدم دون تغيير وفق رخصة المشاع الإبداعي (نسب المصنف ٣٫٠). تابع التحديثات على <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>. تُستخدم مجموعات الاختبار العامة للقياس فقط، ولا تُستخدم للتدريب أبدًا.</p>
+
+            <div class="closing">
+                <div class="ar-line" lang="ar">سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
+                <div class="en-line">Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)</div>
             </div>
         </div>
     </footer>
 
-    <script>
-        // API endpoint (Gradio-based HF Space)
-        const API_BASE = 'https://jcmguy-harakat.hf.space';
-        let isApiReady = false;
-        let currentLang = 'en';
+    <script type="module">
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        const MARKS = /[\u064B-\u0652\u0670]/g, AR = /[\u0621-\u064A\u0671]/;
+        const bare = (s) => s.replace(MARKS, '');
+        const BYTES = 3832529;                       // harakat.bin + quran-simple.txt
+        let lang = 'en';
+        // Arabic mode writes numbers in Arabic-Indic digits, with the Arabic decimal, thousands and percent signs
+        const arNum = (x) => String(x).replace(/(\d),(?=\d)/g, '$1\u066C').replace(/(\d)\.(?=\d)/g, '$1\u066B')
+            .replace(/\d/g, (d) => String.fromCharCode(0x0660 + +d)).replace(/%/g, '\u066A');
 
-        // Translations
-        const i18n = {
+        const T = {
             en: {
-                connecting: 'Connecting to Harakat API...',
-                ready: 'Harakat API Ready',
-                waking: 'Waking up Harakat API...',
-                warmup: 'API is warming up (first request may take ~30s).<br>Click "Diacritize" to start.',
-                processing: 'Processing...',
-                diacritizing: 'Diacritizing...',
-                error: 'Error',
-                copied: 'Copied to clipboard!',
-                copiedBtn: 'Copied!',
-                copyBtn: 'Copy'
+                loading: (a, b) => `Loading the model: ${a} of ${b} MB`,
+                badgeLoading: 'Loading the model',
+                badgeReady: 'Model ready on this device',
+                badgeError: 'The model could not load',
+                ready: 'Ready. Type or paste Arabic; the marks come when you pause.',
+                marking: 'Marking…',
+                done: (n, s) => `Marked ${n} characters in ${s} s on this device`,
+                failed: (m) => `The model could not load (${m}). Reload the page to try again.`,
+                copied: 'Copied', select: 'Selected: press Ctrl+C', wait: 'Loading the model…',
+                ref: (at) => `Quran ${at}, written from Tanzil's verified text`,
             },
             ar: {
-                connecting: 'جاري الاتصال بالخادم...',
-                ready: 'الخادم جاهز',
-                waking: 'جاري تشغيل الخادم...',
-                warmup: 'الخادم يستيقظ (قد يستغرق ٣٠ ثانية).<br>اضغط "شَكِّل" للبدء.',
-                processing: 'جاري المعالجة...',
-                diacritizing: 'جاري التشكيل...',
-                error: 'خطأ',
-                copied: 'تم النسخ!',
-                copiedBtn: 'تم!',
-                copyBtn: 'نسخ'
-            }
+                loading: (a, b) => `جارٍ تحميل النموذج: ${arNum(a)} من ${arNum(b)} ميغابايت`,
+                badgeLoading: 'جارٍ تحميل النموذج',
+                badgeReady: 'النموذج جاهز على جهازك',
+                badgeError: 'تعذّر تحميل النموذج',
+                ready: 'جاهز. اكتب أو الصق نصًّا عربيًّا، ويأتي التشكيل حين تتوقف.',
+                marking: 'جارٍ التشكيل…',
+                done: (n, s) => `شُكِّل النص في ${arNum(s)} ث على جهازك`,
+                failed: (m) => `تعذّر تحميل النموذج (${m}). أعد تحميل الصفحة للمحاولة مجددًا.`,
+                copied: 'نُسخ', select: 'حُدّد النص: اضغط Ctrl+C', wait: 'جارٍ تحميل النموذج…',
+                ref: (at) => `القرآن ${arNum(at)}، مكتوبًا من نص تنزيل الموثّق`,
+            },
         };
+        const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
 
-        function t(key) { return i18n[currentLang][key] || i18n.en[key]; }
+        // ---- the engine, in a worker beside the page ----
+        const engine = { worker: null, ready: false, failed: false, post(m) { this.worker.postMessage(m); } };
+        const panes = new Map();
+        let status = { kind: 'loading', text: () => t('badgeLoading') };
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', async () => {
-            const savedLang = localStorage.getItem('harakat-lang');
-            if (savedLang) currentLang = savedLang;
+        function setStatus(kind, text) {
+            status = { kind, text };
+            $('status-indicator').className = 'status-indicator ' + (kind === 'ready' ? 'ready' : kind === 'error' ? 'error' : 'loading');
+            $('status-text').textContent = text();
+            const badge = $('badge');
+            badge.className = 'hero-badge' + (engine.ready ? ' ready' : engine.failed ? ' error' : '');
+            $('badge-text').textContent = t(engine.ready ? 'badgeReady' : engine.failed ? 'badgeError' : 'badgeLoading');
+        }
 
-            updateStatus('loading', t('connecting'));
-
-            try {
-                // Test if space is responding
-                const response = await fetch(API_BASE + '/', {
-                    method: 'GET',
-                    mode: 'cors'
-                });
-
-                if (response.ok) {
-                    isApiReady = true;
-                    updateStatus('ready', t('ready'));
-                    diacritizeMain();
-                } else {
-                    throw new Error('API not available');
-                }
-            } catch (e) {
-                // HF Spaces might be sleeping, try anyway
-                updateStatus('loading', t('waking'));
-                isApiReady = true;  // Let user try - HF will wake on first request
-                document.getElementById('main-output').innerHTML =
-                    '<span style="color: var(--gray-light); font-size: 16px;">' + t('warmup') + '</span>';
+        // One box of marked text. Words show at once as typed, keeping the marks of words that did not change; the rest is
+        // marked when typing pauses. Marked words are drawn in two inks; Quran quotations in gold, with sura:verse.
+        class Pane {
+            constructor(key, input, out, { main = false } = {}) {
+                Object.assign(this, { key, input, out, main, rows: [], id: 0, timer: 0 });
+                input.addEventListener('input', () => this.typed());
+                panes.set(key, this);
             }
+            draw(k, toks, q, before) {
+                const fresh = (j, w) => before && before[j] !== w;
+                const count = toks.filter((w, j) => j % 2 === 0 && w && fresh(j, w)).length, step = Math.min(55, 1400 / Math.max(1, count));
+                let html = '', n = 0;
+                toks.forEach((w, j) => {
+                    if (j % 2) { html += esc(w); return; }
+                    if (!w) return;
+                    const f = q && q.get(j >> 1), a = fresh(j, w), d = a ? ` style="--d:${Math.round(step * n++)}ms"` : '';
+                    if (f) {
+                        html += `<span class="q${a ? ' drop' : ''}"${d}>${esc(w)}</span>`;
+                        if (f.last) html += `<a class="ref" dir="ltr" href="https://tanzil.net/#${esc(f.at.split('-')[0])}" target="_blank" rel="noopener" title="${esc(t('ref', f.at))}"><span class="en-inline">${esc(f.at)}</span><span class="ar-inline">${esc(arNum(f.at))}</span></a>`;
+                        return;
+                    }
+                    const b = bare(w);
+                    if (!AR.test(w) || b === w) { html += esc(w); return; }
+                    html += `<span class="ink${a ? ' drop' : ''}"${d}><span class="m">${esc(w)}</span><span class="b" aria-hidden="true">${esc(b)}</span></span>`;
+                });
+                let p = this.out.children[k];
+                if (!p) { p = document.createElement('p'); this.out.appendChild(p); }
+                p.innerHTML = html || '&nbsp;';
+            }
+            typed() {
+                if (!engine.ready && !this.main) return;
+                const lines = this.input.value.split('\n');
+                lines.forEach((line, k) => {
+                    const r = this.rows[k];
+                    if (r && r.plain === line) return;
+                    const toks = line.split(/(\s+)/), q = new Map();
+                    toks.forEach((w, j) => {
+                        if (j % 2) return;
+                        const o = r && r.toks[j];
+                        if (o && bare(o) === bare(w)) { toks[j] = o; if (r.q && r.q.has(j >> 1)) q.set(j >> 1, r.q.get(j >> 1)); } else toks[j] = bare(w);
+                    });
+                    this.rows[k] = { plain: line, toks, q };
+                    this.draw(k, toks, q, null);
+                });
+                while (this.out.children.length > lines.length) this.out.lastChild.remove();
+                this.rows.length = lines.length;
+                if (this.main) for (const c of $('chips').children) c.setAttribute('aria-pressed', String(c.dataset.text === this.input.value));
+                if (!engine.ready) return;
+                clearTimeout(this.timer);
+                this.timer = setTimeout(() => this.send(), 280);
+            }
+            send() {
+                this.id++;
+                if (this.main) setStatus('marking', () => t('marking'));
+                engine.post({ type: 'mark', key: this.key, id: this.id, text: this.input.value });
+            }
+            line(m) {
+                const r = this.rows[m.k]; if (!r) return;
+                const toks = m.text.split(/(\s+)/), q = new Map();
+                for (const f of m.quran) for (let w = 0; w < f.words; w++) q.set(f.from + w, { last: w === f.words - 1, at: f.at });
+                if (r.toks.join('') === m.text && JSON.stringify([...(r.q || new Map())]) === JSON.stringify([...q])) return;
+                this.draw(m.k, toks, q, r.toks.length === toks.length ? r.toks : []);
+                this.rows[m.k] = { plain: r.plain, toks, q };
+            }
+            done(m) {
+                if (this.main) {
+                    const n = m.letters, s = (m.ms / 1000).toFixed(2);
+                    setStatus('ready', () => (n ? t('done', n.toLocaleString('en'), s) : t('ready')));
+                } else {
+                    this.out.classList.remove('success'); void this.out.offsetWidth; this.out.classList.add('success');
+                }
+            }
+            start() {
+                if (!this.main) { this.out.classList.remove('loading'); this.out.textContent = ''; this.rows = []; }
+                this.typed();
+            }
+            text() { return this.rows.map((r) => (r ? r.toks.join('') : '')).join('\n'); }
+        }
 
-            if (savedLang) setLanguage(savedLang);
+        function on(m) {
+            if (m.type === 'progress') {
+                const got = Math.min(m.got, BYTES);
+                $('progress-fill').style.width = `${(100 * got / BYTES).toFixed(1)}%`;
+                setStatus('loading', () => t('loading', (got / 1e6).toFixed(1), (BYTES / 1e6).toFixed(1)));
+            } else if (m.type === 'ready') {
+                engine.ready = true;
+                $('progress').classList.add('gone');
+                setStatus('ready', () => t('ready'));
+                for (const p of panes.values()) p.start();
+            } else if (m.type === 'error') {
+                engine.failed = true;
+                setStatus('error', () => t('failed', m.message));
+                for (const p of panes.values()) if (!p.main) p.out.textContent = '';
+            } else {
+                const p = panes.get(m.key);
+                if (!p || m.id !== p.id) return;
+                if (m.type === 'line') p.line(m); else if (m.type === 'done') p.done(m);
+            }
+        }
+
+        // Where module workers are missing, the engine runs in the page itself.
+        async function local() {
+            try {
+                const { Harakat } = await import('./harakat.js');
+                const [bin, quran] = await Promise.all(['harakat.bin', 'quran-simple.txt'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); })));
+                const h = Harakat.from(bin).useQuran(new TextDecoder().decode(quran));
+                engine.worker = { postMessage({ key, id, text }) {
+                    const t0 = performance.now();
+                    text.split('\n').forEach((line, k) => { const r = line.trim() ? h.mark(line, { details: true }) : { text: line, quran: [] }; on({ type: 'line', key, id, k, text: r.text, quran: r.quran }); });
+                    on({ type: 'done', key, id, ms: performance.now() - t0, letters: text.length });
+                } };
+                on({ type: 'ready' });
+            } catch (e) { on({ type: 'error', message: String((e && e.message) || e) }); }
+        }
+
+        new Pane('main', $('main-input'), $('main-output'), { main: true });
+        for (const k of ['edu', 'religious', 'tts', 'pub']) new Pane(k, $(k + '-input'), $(k + '-output'));
+        for (const p of panes.values()) if (!p.main) p.out.textContent = t('wait');
+        $('main-input').value = 'ذهب الطالب إلى المدرسة ليتعلم العلوم المفيدة\nكان أبي يردد دائما قوله تعالى: وقل رب زدني علما، ويشجعنا على القراءة كل مساء.';
+        panes.get('main').typed();
+
+        try {
+            engine.worker = new Worker('worker.js', { type: 'module' });
+            engine.worker.onmessage = (e) => on(e.data);
+            engine.worker.onerror = (e) => { e.preventDefault(); if (!engine.ready) { engine.worker = null; local(); } };
+        } catch { local(); }
+
+        // ---- buttons ----
+        async function copy(text, button, label) {
+            const restore = button.innerHTML;
+            try { await navigator.clipboard.writeText(text); button.textContent = t('copied'); }
+            catch { const s = getSelection(), g = document.createRange(); g.selectNodeContents(label); s.removeAllRanges(); s.addRange(g); button.textContent = t('select'); }
+            button.classList.add('copied');
+            setTimeout(() => { button.innerHTML = restore; button.classList.remove('copied'); }, 1800);
+        }
+
+        $('chips').addEventListener('click', (e) => {
+            const b = e.target.closest('button'); if (!b) return;
+            $('main-input').value = b.dataset.text; panes.get('main').typed();
+        });
+        $('clear-main').addEventListener('click', () => { $('main-input').value = ''; panes.get('main').typed(); $('main-input').focus(); });
+        $('copy-main').addEventListener('click', (e) => copy(panes.get('main').text(), e.currentTarget, $('main-output')));
+        document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => { const p = panes.get(b.dataset.copy); if (engine.ready) copy(p.text(), b, p.out); }));
+
+        document.querySelectorAll('.code-tab').forEach((tab) => tab.addEventListener('click', () => {
+            document.querySelectorAll('.code-tab').forEach((x) => { x.classList.toggle('active', x === tab); x.setAttribute('aria-selected', String(x === tab)); });
+            document.querySelectorAll('.code-block').forEach((b) => { b.hidden = b.id !== 'code-' + tab.dataset.tab; });
+        }));
+        document.querySelectorAll('[data-code]').forEach((b) => b.addEventListener('click', () => copy($('code-' + b.dataset.code).querySelector('pre').textContent, b, $('code-' + b.dataset.code).querySelector('pre'))));
+
+        // ---- light and dark ----
+        const THEME = { en: { light: 'Switch to light mode', dark: 'Switch to dark mode' }, ar: { light: 'التبديل إلى الوضع الفاتح', dark: 'التبديل إلى الوضع الداكن' } };
+        function setTheme(t, keep) {
+            document.documentElement.dataset.theme = t;
+            const next = t === 'dark' ? 'light' : 'dark', b = $('theme-btn'), label = THEME[lang === 'ar' ? 'ar' : 'en'][next];
+            b.setAttribute('aria-label', label); b.title = label;
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0f172a' : '#f8fafc');
+            if (keep) try { localStorage.setItem('harakat-theme', t); } catch {}
+        }
+        $('theme-btn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+        matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+            let mine = null; try { mine = localStorage.getItem('harakat-theme'); } catch {}
+            if (!mine) setTheme(e.matches ? 'light' : 'dark');
         });
 
-        function updateStatus(state, text) {
-            const indicator = document.getElementById('status-indicator');
-            const statusText = document.getElementById('status-text');
-            indicator.className = 'status-indicator ' + state;
-            statusText.textContent = text;
-        }
-
-        async function diacritizeMain() {
-            const input = document.getElementById('main-input').value.trim();
-            const output = document.getElementById('main-output');
-            const btn = document.getElementById('diacritize-btn');
-
-            if (!input) { output.textContent = ''; output.classList.remove('loading'); return; }
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="spinner"></span> ' + t('processing');
-            output.textContent = t('diacritizing');
-            output.classList.add('loading');
-
-            try {
-                const result = await callAPI(input);
-                output.textContent = result;
-                output.classList.remove('loading');
-            } catch (e) {
-                output.innerHTML = '<span style="color: #ef4444;">' + t('error') + ': ' + e.message + '</span>';
-                output.classList.remove('loading');
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = '<span class="en-inline">Diacritize</span><span class="ar-inline">شَكِّل</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-        }
-
-        async function runShowcase(id) {
-            const input = document.getElementById(id + '-input').value.trim();
-            const output = document.getElementById(id + '-output');
-            const btn = output.closest('.showcase-demo').querySelector('.showcase-demo-btn');
-            const originalBtnText = btn.innerHTML;
-
-            if (!input) return;
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;"></span>';
-            output.textContent = t('diacritizing');
-            output.classList.remove('placeholder', 'success');
-            output.classList.add('loading');
-
-            try {
-                const result = await callAPI(input);
-                output.textContent = result;
-                output.classList.remove('loading');
-                output.classList.add('success');
-            } catch (e) {
-                output.innerHTML = '<span style="color: #ef4444;">' + t('error') + ': ' + e.message + '</span>';
-                output.classList.remove('loading');
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = originalBtnText;
-        }
-
-        async function callAPI(text) {
-            if (!isApiReady) {
-                throw new Error('API not connected. Run locally or deploy the API.');
-            }
-
-            // Step 1: Call Gradio's predict endpoint to get event_id
-            const callResponse = await fetch(API_BASE + '/call/predict', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ data: [text] })
-            });
-
-            if (!callResponse.ok) throw new Error('API request failed');
-
-            const { event_id } = await callResponse.json();
-
-            // Step 2: Get result from event stream
-            const resultResponse = await fetch(API_BASE + '/call/predict/' + event_id);
-            const resultText = await resultResponse.text();
-
-            // Parse Server-Sent Events format
-            for (const line of resultText.split('\n')) {
-                if (line.startsWith('data:')) {
-                    const dataStr = line.substring(5).trim();
-                    if (dataStr) {
-                        const parsed = JSON.parse(dataStr);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            return parsed[0];
-                        }
-                    }
-                }
-            }
-
-            throw new Error('No result received');
-        }
-
-        function setExample(text) {
-            document.getElementById('main-input').value = text;
-            diacritizeMain();
-        }
-
-        function clearMain() {
-            document.getElementById('main-input').value = '';
-            const output = document.getElementById('main-output');
-            output.textContent = '';
-            output.classList.remove('loading');
-        }
-
-        function copyOutput() {
-            const output = document.getElementById('main-output').textContent;
-            if (output && !output.includes(t('error'))) {
-                navigator.clipboard.writeText(output);
-                alert(t('copied'));
-            }
-        }
-
-        function copyShowcase(id) {
-            const output = document.getElementById(id + '-output');
-            const text = output.textContent;
-            const btn = output.parentElement.querySelector('.showcase-copy-btn');
-
-            if (text && !text.includes(t('error')) && !output.classList.contains('placeholder')) {
-                navigator.clipboard.writeText(text);
-                btn.textContent = t('copiedBtn');
-                btn.classList.add('copied');
-                setTimeout(() => {
-                    btn.textContent = t('copyBtn');
-                    btn.classList.remove('copied');
-                }, 2000);
-            }
-        }
-
-        function setLanguage(lang) {
-            currentLang = lang;
+        // ---- language ----
+        function setLanguage(l) {
+            lang = l === 'ar' ? 'ar' : 'en';
             document.body.classList.toggle('rtl', lang === 'ar');
             document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
             document.documentElement.lang = lang;
-
-            document.querySelectorAll('.lang-btn').forEach((btn, i) => {
-                btn.classList.toggle('active', (lang === 'en' && i === 0) || (lang === 'ar' && i === 1));
-            });
-
-            // Update status text if API is ready
-            if (isApiReady) {
-                updateStatus('ready', t('ready'));
-            }
-
-            localStorage.setItem('harakat-lang', lang);
+            document.querySelectorAll('.lang-btn').forEach((b) => { const on = b.dataset.lang === lang; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+            for (const el of document.querySelectorAll('.n')) { el.dataset.en ??= el.textContent; el.textContent = lang === 'ar' ? arNum(el.dataset.en) : el.dataset.en; }
+            setStatus(status.kind, status.text);
+            if (!engine.ready && !engine.failed) for (const p of panes.values()) if (!p.main) p.out.textContent = t('wait');
+            try { localStorage.setItem('harakat-lang', lang); } catch {}
+            setTheme(document.documentElement.dataset.theme || 'dark');
         }
-
-        function showCodeTab(tab) {
-            document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.code-block').forEach(b => b.style.display = 'none');
-            event.target.classList.add('active');
-            document.getElementById('code-' + tab).style.display = 'block';
-        }
-
-        function copyCode(tab) {
-            const code = document.querySelector('#code-' + tab + ' pre').textContent;
-            navigator.clipboard.writeText(code);
-            const btn = event.target;
-            btn.innerHTML = '<span class="en-inline">' + i18n.en.copiedBtn + '</span><span class="ar-inline">' + i18n.ar.copiedBtn + '</span>';
-            setTimeout(() => {
-                btn.innerHTML = '<span class="en-inline">' + i18n.en.copyBtn + '</span><span class="ar-inline">' + i18n.ar.copyBtn + '</span>';
-            }, 2000);
-        }
+        document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
+        let saved = null; try { saved = localStorage.getItem('harakat-lang'); } catch {}
+        setLanguage(saved || 'en');
     </script>
 </body>
+<!--
+سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
+-->
 </html>
