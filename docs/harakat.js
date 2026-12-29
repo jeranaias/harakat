@@ -26,6 +26,7 @@ const SUK = '\u0652', SHA = '\u0651', FAT = '\u064e', DAM = '\u064f', KAS = '\u0
 const MARK = ['', SUK, FAT, DAM, KAS, '\u064b', '\u064c', '\u064d'];
 MARK.push(SHA, ...MARK.slice(2).map((m) => SHA + m));
 const MN = /\p{Mn}/u, DIGIT = /\p{Nd}/u, ALPHA = /\p{L}/u, SPACE = /\s/;
+const AMARKS = /(?=\p{Mn})[\u0600-\u06ff\u0870-\u08ff]/gu;     // the marks of the Arabic blocks; other scripts keep theirs
 
 function f16(h) {
   const e = (h >> 10) & 31, f = h & 1023;
@@ -335,17 +336,18 @@ export class Harakat {
   probs(text) {
     const { X, at } = letters(text), P = new Float32Array(X.length * 15);
     for (const [a, b, ka, kb] of windows(X.length)) {
-      const y = this.net.probs([...X.slice(a, b), 0]);
-      P.set(y.subarray((ka - a) * 15, (kb - a) * 15), ka * 15);
+      const s = a === 0 ? 1 : 0;                                  // a line's start: one empty sign before it, as between pieces in training
+      const y = this.net.probs([...(s ? [0] : []), ...X.slice(a, b), 0]);
+      P.set(y.subarray((ka - a + s) * 15, (kb - a + s) * 15), ka * 15);
     }
     return { X, at, P };
   }
 
-  // marks for a text; marks already in it are dropped first. rules: false gives the network alone.
+  // marks for a text; Arabic marks already in it are dropped first. rules: false gives the network alone.
   // guard: false lets the network write marks Arabic never writes (see allowed()).
   // details: true gives { text, quran: [{ from, words, at, places }] }, where each quotation stands (word number, sura:verse)
   mark(text, { rules = true, guard = true, details = false } = {}) {
-    const plain = text.normalize('NFC').replace(/\p{Mn}/gu, ''), { X, at, P } = this.probs(plain);
+    const plain = text.normalize('NFC').replace(AMARKS, ''), { X, at, P } = this.probs(plain);
     if (!X.length) return details ? { text: plain, quran: [] } : plain;
     const codes = new Array(X.length), p = (t, j) => (j ? P[t * 15 + j] : P[t * 15] + P[t * 15 + 1]);
     for (let t = 0; t < X.length; t++) {                         // nothing and sukun are one class here; write() decides the sukun
