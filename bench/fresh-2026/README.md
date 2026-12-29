@@ -17,7 +17,7 @@ The paths are those of the lab's test folder, so the freeze files below can chec
 
 | File | What it is |
 |---|---|
-| `CONVENTIONS.md` | the marking rules of key v1.0, frozen with it |
+| `CONVENTIONS.md` | the marking rules of key v1.0, frozen with it. Its words "two people mark it independently" were written before the marking: both markings were made by an AI (see RESULTS.md) |
 | `exam/fresh-2026.txt` | key v1.0 with the first writing of every word; take the marks off to get the input |
 | `exam/fresh-2026-any.txt` | key v1.0 with every accepted writing, written form1/form2 |
 | `exam/fresh-2026.lines` | for every test line, its line in the collected text |

@@ -31,8 +31,8 @@ The table gives the share of words with at least one wrong mark, the ending incl
 |---|---|--:|--:|---|
 | 2026 test, key v1.0, every writing | news, official statements and encyclopedia articles published in 2026 | 5.1 | 9.0 | exam-b9h.txt |
 | 2026 test, key v1.0, first writing | same | 7.7 | 10.7 | exam-b9h.txt |
-| 2026 test, key v1.1, every writing | same | pending | 8.5 | exam-fresh-2026v11.txt |
-| 2026 test, key v1.1, first writing | same | pending | 10.7 | exam-fresh-2026v11.txt |
+| 2026 test, key v1.1, every writing | same | 4.5 | 8.5 | exam-fresh-2026v11-b9.txt |
+| 2026 test, key v1.1, first writing | same | 7.7 | 10.7 | exam-fresh-2026v11-b9.txt |
 | Wild2MaxDiacs | chatbot text, children's books, news, novels, poetry, UN documents | 12.0 | 24.3 | wild2max-score-b9h.txt |
 | Wild2MaxDiacs, without the 316 sentences that share a run of 8 words with our training text | same | pending | 24.6 | wild2max-leak-b9.json |
 | WikiNewsMax, every writing | news | 6.9 | 14.3 | exam-b9h.txt |
