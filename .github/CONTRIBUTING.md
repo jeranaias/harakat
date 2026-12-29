@@ -1,3 +1,9 @@
+<p align="center" dir="ltr"><span dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><br>
+<sub>In the name of Allah, the Most Gracious, the Most Merciful.</sub></p>
+
+<p align="center" dir="ltr"><span dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</span><br>
+<sub>Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.</sub></p>
+
 # Contributing to Harakat
 
 Thank you for your interest in contributing to Harakat! This document provides guidelines and instructions for contributing.
@@ -8,6 +14,7 @@ Thank you for your interest in contributing to Harakat! This document provides g
 - [Getting Started](#getting-started)
 - [Development Setup](#development-setup)
 - [How to Contribute](#how-to-contribute)
+- [Before You Edit](#before-you-edit)
 - [Pull Request Process](#pull-request-process)
 - [Style Guidelines](#style-guidelines)
 - [Testing](#testing)
@@ -31,9 +38,11 @@ This project follows a simple code of conduct: be respectful, be constructive, a
 
 ### Prerequisites
 
-- Python 3.8 or higher
+- Node 22 (the engine is tested with it), or a current browser
 - Git
-- pip
+- Python 3 with numpy, only to score a test with `bench/score.py`
+
+The engine has no dependencies, so there is nothing to install.
 
 ### Installation
 
@@ -41,24 +50,19 @@ This project follows a simple code of conduct: be respectful, be constructive, a
 # Clone the repository
 git clone https://github.com/YOUR_USERNAME/harakat.git
 cd harakat
-
-# Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install development dependencies
-pip install -e ".[dev]"
 ```
 
 ### Verify Installation
 
 ```bash
-# Run the test suite
-pytest tests/ -v
+# Mark a line
+echo 'ذهب الولد إلى المدرسة' | node engine/mark.mjs
 
-# Check that the module imports correctly
-python -c "from harakat import diacritize; print(diacritize('مرحبا'))"
+# Test the Quran lookup on the whole Tanzil text
+node engine/test_quran.mjs engine/quran-simple.txt
 ```
+
+The earlier Python version is in `legacy/`; see [Testing](#testing) for its tests.
 
 ## How to Contribute
 
@@ -76,6 +80,13 @@ python -c "from harakat import diacritize; print(diacritize('مرحبا'))"
 - For large changes, open an issue first to discuss the approach
 - Make sure you're working on the latest version of `main`
 
+## Before You Edit
+
+- `engine/quran-simple.txt`, and its copy `docs/quran-simple.txt`, is the Tanzil Project's text. Its licence allows verbatim copies only, so the file must not be edited; updates are listed at <http://tanzil.net/updates/>.
+- `bench/fresh-2026/`: the 2026 test and its keys, checked by the SHA-256 hashes in `exam/FREEZE.sha256` and `exam-v1.1/FREEZE-v1.1.sha256`.
+- `docs/` holds copies of `harakat.js`, `harakat.bin`, `quran.js` and `quran-simple.txt` for the site. Make changes in `engine/`, then copy the files over.
+- Files about the Quran open and close with the formulas (see `engine/quran.js`). Keep them when you edit those files.
+
 ## Pull Request Process
 
 1. **Create a branch**: Use a descriptive name like `fix-shadda-detection` or `add-batch-processing`
@@ -86,10 +97,11 @@ python -c "from harakat import diacritize; print(diacritize('مرحبا'))"
 
 4. **Update documentation**: If your change affects usage, update the README
 
-5. **Run the test suite**: Ensure all tests pass
+5. **Run the tests**: Ensure all tests pass
    ```bash
-   pytest tests/ -v
+   node engine/test_quran.mjs engine/quran-simple.txt
    ```
+   If the change can move the scores, mark and score a test as in [Reproducing the results](../README.md#reproducing-the-results) in the README.
 
 6. **Submit the PR**:
    - Provide a clear description of the changes
@@ -100,12 +112,16 @@ python -c "from harakat import diacritize; print(diacritize('مرحبا'))"
 
 ## Style Guidelines
 
-### Python Style
+### JavaScript Style
+
+- ES modules with no dependencies: the engine runs unchanged in a browser and in Node
+- Use descriptive variable names
+- Keep functions focused and small
+
+### Python Style (`bench/` and `legacy/`)
 
 - Follow PEP 8 guidelines
-- Use descriptive variable names
 - Add docstrings to functions and classes
-- Keep functions focused and small
 
 ### Commit Messages
 
@@ -133,33 +149,32 @@ Add batch processing for multiple texts
 ### Running Tests
 
 ```bash
-# Run all tests
-pytest tests/ -v
+# The Quran lookup, on every verse and every run of 4, 5, 6 and 8 words
+node engine/test_quran.mjs engine/quran-simple.txt
 
-# Run with coverage
-pytest tests/ -v --cov=harakat --cov-report=html
+# Mark a test and score it (Python 3 with numpy)
+node engine/mark.mjs --no-quran bench/fresh-2026/exam/fresh-2026.txt > pred.txt
+python bench/score.py bench/fresh-2026/exam/fresh-2026.txt pred.txt
 
-# Run specific test file
-pytest tests/test_harakat.py -v
-
-# Run specific test
-pytest tests/test_harakat.py::TestQuranMode::test_basmala -v
+# The tests of the earlier Python version (torch, numpy, scikit-learn, pytest)
+cd legacy && python -m pytest tests -v
 ```
+
+CI runs the Quran lookup test, a short marking test and the earlier version's tests on every push and pull request to `main`.
 
 ### Writing Tests
 
-- Place tests in the `tests/` directory
-- Name test files `test_*.py`
-- Name test functions `test_*`
+- The engine's tests are Node scripts in `engine/`, like `test_quran.mjs`
 - Use descriptive test names
 - Test both success and failure cases
 
 Example:
-```python
-def test_basic_diacritization():
-    """Test that basic Arabic text gets diacritized."""
-    result = diacritize("مرحبا")
-    assert any(c in result for c in HARAKAT)
+```js
+import { readFileSync } from 'node:fs';
+import { Harakat } from './harakat.js';
+
+const h = Harakat.from(readFileSync(new URL('./harakat.bin', import.meta.url)));
+if (h.mark('مرحبا') === 'مرحبا') throw new Error('no marks were written');
 ```
 
 ## Reporting Bugs
@@ -170,10 +185,10 @@ When reporting a bug, please include:
 2. **Steps to reproduce**: How to trigger the bug
 3. **Expected behavior**: What should happen
 4. **Actual behavior**: What actually happens
-5. **Environment**: Python version, OS, Harakat version
+5. **Environment**: Node version or browser, operating system, and the commit you used
 6. **Example input**: The Arabic text that causes the issue
 
-Use the [bug report template](https://github.com/jeranaias/harakat/issues/new?template=bug_report.md) if available.
+If the wrong marks are in a quotation from the Quran, give the sura and verse instead of pasting the wrongly marked words.
 
 ## Suggesting Features
 
@@ -196,3 +211,6 @@ For feature suggestions:
 ---
 
 Thank you for contributing to Harakat!
+
+<p align="center" dir="ltr"><span dir="rtl" lang="ar">سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span><br>
+<sub>Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)</sub></p>

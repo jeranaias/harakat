@@ -1,9 +1,33 @@
+<p align="center" dir="ltr"><span dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><br>
+<sub>In the name of Allah, the Most Gracious, the Most Merciful.</sub></p>
+
+<p align="center" dir="ltr"><span dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</span><br>
+<sub>Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.</sub></p>
+
 # Changelog
 
 All notable changes to Harakat will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+A new engine and model replace the Python package of version 3.5.1. [README.md](README.md) describes them, and [RESULTS.md](RESULTS.md) gives every test.
+
+### Added
+- `engine/harakat.js`, an ES module with no dependencies, and its model `engine/harakat.bin` (2,494,439 bytes). They run in a web page or in Node. No Tashkeela was used, either in the model or in its teachers.
+- The Quran lookup, `engine/quran.js`. Four or more words in a row that stand in the Quran, and a text that is a whole short verse, are written from the Tanzil Project's verified text, `engine/quran-simple.txt` (CC BY 3.0), not by the network.
+- `engine/mark.mjs`, a command line for Node, and `engine/test_quran.mjs`, the test of the Quran lookup.
+- `bench/`: the scorer, the result logs, and the 2026 test with its two keys and their SHA-256 hashes.
+
+### Changed
+- The site at <https://jeranaias.github.io/harakat/> runs the new engine in the browser.
+- CI tests the new engine: the Quran lookup on the whole Tanzil text, and a short marking test. The tests of version 3.5.1 run from `legacy/`.
+- The files of version 3.5.1 moved to `legacy/`; tag `v3.5.1` has them in their original places. Its examples stay in `examples/`, and its image `docs/demo.gif` stays where it is, because pages outside this repository link to them.
+- CONTRIBUTING.md moved to `.github/`.
+
+> **The figures in the entries below** are the ones versions 1.0.0 to 3.5.1 reported. Version 3.5.1's README gave a 2.29% character error rate, measured on a test drawn from the same collection as its training text. On the 2026 test (key v1.0, every writing) that model gets 45.2% of words wrong (`bench/results/exam-fresh-2026.txt`, row `old-harakat`); see [Earlier versions](README.md#earlier-versions) in README.md.
 
 ## [3.5.1] - 2025-01-01
 
@@ -18,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Famous proverb "من جد وجد ومن زرع حصد" now correctly diacritized
 - Fixed من/مَنْ (who) vs مِنْ (from) disambiguation in proverb context
 
-## [3.5.0] - 2024-12-29
+## 3.5.0 - 2024-12-29
 
 ### Added
 - **Quran Mode**: 99.997% accuracy on Quranic text (82,240/82,242 words correct)
@@ -40,7 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Consistent diacritic statistics across all documentation
 - Various minor bug fixes
 
-## [3.0.0] - 2024-12-15
+## 3.0.0 - 2024-12-15
 
 ### Added
 - ML homograph disambiguation (50+ classifiers)
@@ -52,7 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - DER: 2.29% (maintained from V2)
 - Improved internal vowel accuracy
 
-## [2.0.0] - 2024-11-01
+## 2.0.0 - 2024-11-01
 
 ### Added
 - Neural case predictor (BiLSTM + Attention ensemble)
@@ -63,7 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - DER: 4.46% → 2.29% (49% reduction)
 - Model size: 3.14 MB → ~6 MB
 
-## [1.0.0] - 2024-10-01
+## 1.0.0 - 2024-10-01
 
 ### Added
 - Initial release
@@ -82,6 +106,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version Comparison
 
+As each version reported them; see the note above version 3.5.1.
+
 | Version | DER | DER (no case) | WER | Size | Key Feature |
 |---------|-----|---------------|-----|------|-------------|
 | 3.5.1 | 2.29% | 1.53% | 6.37% | 6.7 MB | Docker, OpenAPI, proverb fix |
@@ -93,6 +119,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 ## Upgrade Guide
+
+### From 3.5.1 to the new engine
+
+There is no Python package for the new engine. It is a JavaScript module; see [Using the engine](README.md#using-the-engine) in README.md. Version 3.5.1 stays at tag `v3.5.1`, and its files are in `legacy/`.
 
 ### From 3.0.0 to 3.5.0
 
@@ -116,8 +146,8 @@ No breaking changes. Neural case prediction is applied automatically.
 
 ---
 
-[3.5.1]: https://github.com/jeranaias/harakat/compare/v3.5.0...v3.5.1
-[3.5.0]: https://github.com/jeranaias/harakat/compare/v3.0.0...v3.5.0
-[3.0.0]: https://github.com/jeranaias/harakat/compare/v2.0.0...v3.0.0
-[2.0.0]: https://github.com/jeranaias/harakat/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/jeranaias/harakat/releases/tag/v1.0.0
+[Unreleased]: https://github.com/jeranaias/harakat/compare/v3.5.1...main
+[3.5.1]: https://github.com/jeranaias/harakat/tree/v3.5.1
+
+<p align="center" dir="ltr"><span dir="rtl" lang="ar">سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span><br>
+<sub>Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)</sub></p>
