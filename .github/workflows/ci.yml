@@ -1,3 +1,13 @@
+# بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+# In the name of Allah, the Most Gracious, the Most Merciful.
+#
+# الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
+# Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
+
+# Tests the engine in engine/ on every push and pull request to main:
+#   the Quran lookup on Tanzil's whole text, whose counts must match bench/results/quran-test.txt,
+#   a short marking through the command line, and the earlier Python version in legacy/.
+
 name: CI
 
 on:
@@ -6,14 +16,45 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  engine:
+    name: Engine (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Quran lookup test
+      # Prints the counts only, never verse text, and fails unless they are the published ones.
+      run: |
+        node engine/test_quran.mjs engine/quran-simple.txt > quran-test.out
+        grep -E '^([0-9]|PASSED|FAILED)' quran-test.out
+        grep -qx 'PASSED: nothing wrong' quran-test.out
+        diff <(grep -E '^[0-9]' quran-test.out) <(grep -E '^[0-9]' bench/results/quran-test.txt)
+
+    - name: Marking smoke test
+      # The example in README.md; marks already in a text are taken off first, so the output marks the same again.
+      run: |
+        printf '%s\n' 'ذهب الولد إلى المدرسة' > smoke-in.txt
+        printf '%s\n' 'ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ' > smoke-want.txt
+        node engine/mark.mjs smoke-in.txt | diff smoke-want.txt -
+        node engine/mark.mjs --no-quran smoke-want.txt | diff smoke-want.txt -
+        echo 'smoke test passed'
+
+  legacy:
+    name: Earlier Python version (legacy/), Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         python-version: ['3.10', '3.11', '3.12']
-
     steps:
     - uses: actions/checkout@v4
 
@@ -23,33 +64,18 @@ jobs:
         python-version: ${{ matrix.python-version }}
 
     - name: Install dependencies
+      # scikit-learn 1.7.2 is the version its classifiers were saved with.
       run: |
         python -m pip install --upgrade pip
         pip install torch --index-url https://download.pytorch.org/whl/cpu
-        pip install numpy scikit-learn
-        pip install pytest pytest-cov
-
-    - name: Run tests
-      run: |
-        pytest tests/ -v --cov=. --cov-report=xml --cov-report=term-missing
-
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v4
-      if: matrix.python-version == '3.11'
-      with:
-        file: ./coverage.xml
-        fail_ci_if_error: false
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
+        pip install numpy scikit-learn==1.7.2 pytest
 
     - name: Check syntax
-      run: |
-        python -m py_compile harakat.py
+      run: python -m py_compile legacy/harakat.py
+
+    - name: Run tests
+      working-directory: legacy
+      run: python -m pytest tests -v
+
+# سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+# Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
