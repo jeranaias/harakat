@@ -11,6 +11,15 @@ The marked test is released under the Creative Commons Attribution-ShareAlike 4.
 - Arabic Wikipedia: CC BY-SA 4.0. The authors of each article are listed in its history.
 - Arabic Wikinews: CC BY-SA 4.0.
 
+Four of the Global Voices articles were first published by Global Voices' partners and republished by Global Voices under content-sharing agreements. Their 14 lines are credited to the first publishers below. The Arabic versions appeared on Global Voices in 2026; the IciCongo original is from 2024.
+
+| Test lines | Global Voices article | First published by | Original article |
+|---|---|---|---|
+| 215-219 | <https://ar.globalvoices.org/2026/11/15/100380/> | Exile Hub, 15 August 2026 | <https://www.exile-hub.org/post/through-the-days-i-long-to-go-home> |
+| 231-233 | <https://ar.globalvoices.org/2026/10/08/98577/> | IciCongo, 12 December 2024 | <https://icicongo.net/2024/12/12/quand-des-civils-abusent-aussi-et-violent-des-deplaces-de-guerre-en-ville-de-goma/> |
+| 244-246 | <https://ar.globalvoices.org/2026/12/19/100895/> | Dialogue Earth, 11 November 2026 | <https://dialogue.earth/en/climate/mama-aleta-dont-wait-for-permission-to-protect-mother-nature/> |
+| 249-251 | <https://ar.globalvoices.org/2026/12/18/101217/> | CONNECTAS, 7 October 2026 | <https://www.connectas.org/analisis/envejecimiento-america-latina-pensiones-cuidados/> |
+
 ## Files
 
 The paths are those of the lab's test folder, so the freeze files below can check them.
