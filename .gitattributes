@@ -4,3 +4,5 @@ bench/fresh-2026/** -text
 bench/results/** -text
 *.bin binary
 docs/*.txt -text
+# The earlier Python version is left out of GitHub's language count, so the bar shows the engine.
+legacy/** linguist-vendored
