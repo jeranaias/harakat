@@ -113,7 +113,7 @@ Both keys are reported. The review covered only the places where those three sys
 
 **WikiNews 2014** (released by QCRI with Farasa). News from Arabic WikiNews. The review found the key clean, but much of what strong systems "get wrong" is foreign and proper names that the key writes with a bare sukun and no case. libtashkeel was almost certainly trained on this key and is never compared on it.
 
-**WikiNews 2024** (QCRI; *Advancing Arabic Diacritization: Improved Datasets, Benchmarking, and State-of-the-Art Models*, EMNLP 2025). News from Arabic WikiNews, marked with full sukun by two expert annotators, with a list of accepted alternatives; score it with every writing. The articles are CC BY-SA, but the set states no licence of its own, so it is not copied here.
+**WikiNews 2024** (QCRI; EMNLP 2025, main conference, paper 846). News from Arabic WikiNews, marked with full sukun by two expert annotators, with a list of accepted alternatives; score it with every writing. The articles are CC BY-SA, but the set states no licence of its own, so it is not copied here.
 
 **PADT** (UD Arabic-PADT, dev and test files). News. A morphological analyser proposed the vowelled forms and annotators chose among them. The key is accurate where it has marks, but it leaves 7% of words bare (those are not scored) and almost never writes a sukun.
 

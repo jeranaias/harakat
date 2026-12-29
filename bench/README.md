@@ -26,7 +26,7 @@ The logs behind every number in README.md and RESULTS.md, copied from the lab. E
 | `exam-sadeed-classic-clean.txt` | every system on SadeedDiac-25's classical part, all of it and the lines that share no run of 8 words with Tashkeela |
 | `quran-test.txt` | the output of `node engine/test_quran.mjs engine/quran-simple.txt` |
 
-The rows for ClArTTS were taken out of `exam-b9h.txt` and `exam-b9nbq-packed.txt`: the book that test reads is in the training text. Nothing else in the logs was changed.
+The rows for ClArTTS were taken out of `exam-b9h.txt` and `exam-b9nbq-packed.txt`: the book that test reads is in the training text. In the two Wild2MaxDiacs files, the kind of writing that the test names after the chatbot that wrote it is labelled `Chatbot`. Nothing else in the logs was changed.
 
 ## fresh-2026/
 
