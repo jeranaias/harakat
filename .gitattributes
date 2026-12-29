@@ -1,0 +1,5 @@
+# Files whose exact bytes matter: their SHA-256 hashes are published, or their licence allows verbatim copies only.
+engine/*.txt -text
+bench/fresh-2026/** -text
+bench/results/** -text
+*.bin binary
