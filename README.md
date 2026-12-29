@@ -155,7 +155,7 @@ In short; the details are in [RESULTS.md](RESULTS.md).
 - Each system got every test line with its marks taken off, and wrote them back.
 - A word counts as wrong if any of its marks is wrong, the ending included. Where a key allows two writings, either counts.
 - Letters a key leaves bare are not judged. Where the public keys disagree with one another (the sukun or the connecting vowel before a joining alef, and where the article's helping kasra is written), both writings count, for every system.
-- The 2026 test was made for this project from text published in 2026. Its key was marked by an AI and locked with SHA-256 before any system ran. A random sample of 100 of its words has been drawn for a person to check; that check is pending. Key v1.1 came later, from a blind review of every word where the systems and the key disagreed. Both keys are reported.
+- The 2026 test was made for this project from text published in 2026. Its key was marked by an AI and locked with SHA-256 before any system ran. A person checked a random sample of 100 of its words: the author, who taught Arabic at the Defense Language Institute (DLI), found 99 right. Key v1.1 came later, from a blind review of every word where the systems and the key disagreed. Both keys are reported.
 - The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out.
 - libtashkeel, which RESULTS.md compares on some tests, is never compared on WikiNews 2014 or WikiNewsMax: it was trained on that text.
 
