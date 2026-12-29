@@ -149,7 +149,7 @@ The training itself cannot be repeated from this repository: the training code a
 
 Up to version 3.5.1 (git tag `v3.5.1`) this repository held a different model: a Python package trained on Tashkeela. Its README reported a 2.29% character error rate, measured on a test drawn from the same collection as its training text. On the 2026 test (key v1.0, every writing) that model gets 45.2% of words wrong (`bench/results/exam-fresh-2026.txt`, row `old-harakat`), and on Wild2MaxDiacs 42.0% (`bench/results/exam-wild2max.txt`).
 
-Its files are still in the tree: `harakat.py`, `harakat_v1.py`, `harakat_lzma.bin`, `harakat_v2/`, `harakat_v3/`, `quran/`, `space/`, `benchmarks/`, `examples/`, `experiments/`, `tests/`, the Python packaging files, the Dockerfile and the site in `docs/`. Nothing described above uses them.
+Its files are in [legacy/](legacy/): `harakat.py`, `harakat_v1.py`, `harakat_lzma.bin`, `harakat_v2/`, `harakat_v3/`, `quran/`, `space/`, `benchmarks/`, `experiments/`, `tests/`, the Python packaging files and the Dockerfile. Two parts stay where they were, because pages outside this repository link to them: its examples in [examples/](examples/), which now load the package from `legacy/`, and the image `docs/demo.gif` of its site. Tag `v3.5.1` has every file in its original place. Nothing described above uses them.
 
 ## Quran quotations and the Tanzil text
 
