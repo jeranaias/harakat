@@ -1,0 +1,14 @@
+test              model                   strict    real     (95% range)  no endings  words wrong  no endings
+wild2max          b8q-packed               2.38%   5.01%     (4.51-5.54)       4.33%        12.9%        9.6%   letters changed in 1 words
+wild2max          b8q-packed+j             2.27%   4.94%     (4.43-5.46)       4.29%        12.7%        9.5%   letters changed in 1 words
+wild2max          b8nbq-packed             2.46%   5.27%     (4.73-5.76)       4.55%        13.7%       10.2%   letters changed in 1 words
+wild2max          b8nbq-packed+j           2.38%   5.19%     (4.64-5.68)       4.49%        13.4%       10.0%   letters changed in 1 words
+wild2max          t2                       2.08%   4.25%     (3.84-4.79)       3.91%        11.1%        8.9%   letters changed in 1 words
+wild2max          t2+j                     1.94%   4.13%     (3.71-4.64)       3.82%        10.7%        8.6%   letters changed in 1 words
+wild2max          rawi-ensemble            5.00%  10.24%    (9.54-10.98)       9.17%        24.3%       19.1%   letters changed in 1 words
+wild2max          rawi-ensemble+j          4.92%  10.22%    (9.52-10.93)       9.17%        24.2%       19.1%   letters changed in 1 words
+wild2max          rawi-v3-int8             4.88%  10.33%    (9.65-11.06)       9.16%        24.5%       19.0%   letters changed in 1 words
+wild2max          libtashkeel              6.29%  14.22%   (13.33-15.05)      12.63%        32.6%       26.2%   letters changed in 1 words
+wild2max          bilstm                   5.48%  12.05%   (11.33-12.89)      10.80%        28.4%       22.3%   letters changed in 1 words
+wild2max          old-harakat              9.57%  20.41%   (19.38-21.37)      19.58%        42.0%       36.0%   letters changed in 1 words
+

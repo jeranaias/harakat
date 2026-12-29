@@ -1,0 +1,55 @@
+test              model                   strict    real     (95% range)  no endings  words wrong  no endings
+padt-news         b9nbq-packed            26.14%   2.62%     (2.50-2.73)       2.14%         7.6%        4.8%
+padt-news         b9nbq-packed+j          26.00%   2.39%     (2.27-2.50)       1.89%         6.8%        4.1%
+padt-news         b8nbq-packed            26.21%   2.75%     (2.64-2.87)       2.23%         8.0%        5.1%
+padt-news         b8q-packed              26.26%   2.81%     (2.71-2.92)       2.34%         8.2%        5.3%
+padt-news         rawi-ensemble           26.44%   3.22%     (3.11-3.35)       2.26%         9.0%        4.7%
+
+speech-news       b9nbq-packed             6.42%   4.03%     (3.56-4.57)       3.20%        12.4%        8.0%
+speech-news       b9nbq-packed+j           6.40%   4.02%     (3.55-4.57)       3.19%        12.4%        8.0%
+speech-news       b8nbq-packed             6.52%   4.10%     (3.59-4.62)       3.32%        12.3%        8.1%
+speech-news       b8q-packed               6.75%   4.21%     (3.72-4.77)       3.11%        12.8%        7.8%
+speech-news       rawi-ensemble            7.79%   5.38%     (4.83-5.99)       4.17%        16.7%       10.6%
+
+wikinews-2024     b9nbq-packed             8.23%   2.67%     (2.43-2.92)       1.93%         9.4%        5.4%
+wikinews-2024     b9nbq-packed+j           8.25%   2.48%     (2.24-2.72)       1.68%         8.5%        4.6%
+wikinews-2024     b8nbq-packed             8.33%   2.82%     (2.60-3.04)       2.02%         9.7%        5.6%
+wikinews-2024     b8q-packed               8.03%   2.67%     (2.43-2.88)       1.87%         9.5%        5.4%
+wikinews-2024     rawi-ensemble           10.44%   4.47%     (4.15-4.82)       3.02%        14.7%        7.9%
+
+wikinews-2014     b9nbq-packed             2.33%   2.59%     (2.43-2.79)       2.04%         8.1%        5.1%
+wikinews-2014     b9nbq-packed+j           2.44%   2.46%     (2.29-2.65)       1.89%         7.6%        4.6%
+wikinews-2014     b8nbq-packed             2.51%   2.79%     (2.59-2.98)       2.24%         8.6%        5.5%
+wikinews-2014     b8q-packed               2.18%   2.63%     (2.44-2.83)       1.96%         8.4%        4.9%
+wikinews-2014     rawi-ensemble            5.09%   5.18%     (4.86-5.50)       3.63%        15.0%        8.5%
+
+catt-gt           b9nbq-packed             8.74%   3.75%     (3.50-4.02)       2.97%        11.2%        6.8%
+catt-gt           b9nbq-packed+j           8.61%   3.60%     (3.33-3.87)       2.79%        10.6%        6.3%
+catt-gt           b8nbq-packed             8.74%   3.75%     (3.52-4.00)       2.87%        11.4%        6.8%
+catt-gt           b8q-packed               8.91%   3.86%     (3.57-4.12)       2.80%        11.7%        6.4%
+catt-gt           rawi-ensemble           10.33%   5.36%     (5.08-5.65)       4.02%        15.8%        9.2%
+
+sadeed-modern     b9nbq-packed             2.06%   2.47%     (2.28-2.66)       1.81%         7.4%        4.2%
+sadeed-modern     b9nbq-packed+j           1.92%   2.32%     (2.12-2.49)       1.63%         6.9%        3.7%
+sadeed-modern     b8nbq-packed             2.14%   2.57%     (2.37-2.76)       1.90%         7.7%        4.3%
+sadeed-modern     b8q-packed               2.13%   2.48%     (2.31-2.66)       1.78%         7.5%        4.1%
+sadeed-modern     rawi-ensemble            4.05%   4.74%     (4.49-5.03)       3.34%        13.7%        7.4%
+
+sadeed-classic    b9nbq-packed             2.63%   2.62%     (2.46-2.79)       2.12%         6.6%        4.0%
+sadeed-classic    b9nbq-packed+j           2.70%   2.61%     (2.45-2.78)       2.11%         6.6%        4.0%
+sadeed-classic    b8nbq-packed             2.63%   2.60%     (2.46-2.78)       2.03%         6.6%        3.9%
+sadeed-classic    b8q-packed               1.65%   1.60%     (1.48-1.75)       1.26%         4.1%        2.4%
+sadeed-classic    rawi-ensemble            2.84%   3.14%     (2.98-3.33)       2.74%         8.4%        5.7%
+
+wikinews-2024-any b9nbq-packed             8.23%   2.07%     (1.87-2.28)       1.75%         7.3%        4.8%
+wikinews-2024-any b9nbq-packed+j           8.25%   1.88%     (1.70-2.10)       1.50%         6.5%        4.0%
+wikinews-2024-any b8nbq-packed             8.33%   2.21%     (2.02-2.42)       1.84%         7.7%        5.0%
+wikinews-2024-any b8q-packed               8.03%   2.05%     (1.86-2.23)       1.68%         7.4%        4.8%
+wikinews-2024-any rawi-ensemble           10.44%   3.68%     (3.41-4.01)       2.81%        12.4%        7.3%
+
+wikinews-2014-any b9nbq-packed             2.30%   2.47%     (2.30-2.66)       1.91%         7.7%        4.8%
+wikinews-2014-any b9nbq-packed+j           2.42%   2.34%     (2.18-2.53)       1.76%         7.2%        4.3%
+wikinews-2014-any b8nbq-packed             2.48%   2.67%     (2.48-2.85)       2.12%         8.2%        5.2%
+wikinews-2014-any b8q-packed               2.15%   2.50%     (2.32-2.70)       1.84%         8.0%        4.7%
+wikinews-2014-any rawi-ensemble            5.05%   5.07%     (4.77-5.41)       3.53%        14.8%        8.3%
+
