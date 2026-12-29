@@ -3,3 +3,4 @@ engine/*.txt -text
 bench/fresh-2026/** -text
 bench/results/** -text
 *.bin binary
+docs/*.txt -text
