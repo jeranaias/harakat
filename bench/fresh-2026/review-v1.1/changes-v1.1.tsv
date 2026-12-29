@@ -1,0 +1,126 @@
+id	kind	test place	key place	key before	proposed	added writing	round 1 reason	round 2 reason
+D0036	inside	324:1	326:1	نِفْرُوسِي	نَفْرُوسِيٌّ	نَفْرُوسِي	foreign name, unwritten Egyptological e: Na- as plausible as Ni-	foreign e in Nefrusy: fatha as plausible as kasra
+D0036	inside	325:6	327:6	نِفْرُوسِي	نَفْرُوسِيٌّ	نَفْرُوسِي	foreign name, unwritten Egyptological e: Na- as plausible as Ni-	foreign e in Nefrusy: fatha as plausible as kasra
+D0036	inside	327:19	329:19	نِفْرُوسِي	نَفْرُوسِيٌّ	نَفْرُوسِي	foreign name, unwritten Egyptological e: Na- as plausible as Ni-	foreign e in Nefrusy: fatha as plausible as kasra
+D0036	inside	327:7	329:7	نِفْرُوسِي	نَفْرُوسِيٌّ	نَفْرُوسِي	foreign name, unwritten Egyptological e: Na- as plausible as Ni-	foreign e in Nefrusy: fatha as plausible as kasra
+D0049	inside	248:60	250:61	صَرَعِيَّةٍ	صَرْعِيَّةٍ	صَرْعِيَّةٍ	variant: الصَّرْع is also listed as the illness (Lisan); صَرْعِيّ in use	variant: sar' and sara' both used for epilepsy
+D0060	ending	323:8	325:9	الْحَادِيَ	الْحَادِي	الْحَادِي	compound ordinal: ya of الحادي may take sukun (as in ثماني عشرة)	ya of hadi in the compound ordinal may be sakin
+D0073	inside	44:21	44:21	لِلْخَدَمَاتِ	لِلْخِدْمَاتِ	لِلْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0073	inside	294:33	296:35	لِلْخَدَمَاتِ	لِلْخِدْمَاتِ	لِلْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0085	ending	268:32	270:38	الْمُضِيفَةِ	الْمُضِيفَةُ	الْمُضِيفَةُ	parenthetical apposition after a comma: cut-off nominative (وهي الدولةُ المضيفةُ) also standard	parenthetical apposition can be cut to nominative (هي الدولةُ المضيفةُ)
+D0103	inside	271:39	273:43	هِيرْبِرْغَرُ / هِيرْبِرْغَرْ	هِيرْبَرْغَرْ	هِيرْبَرْغَرْ،	foreign name, unwritten German e: -bar- as plausible as -bir-	foreign e in Herberger: fatha as plausible as kasra
+D0121	ending	35:6	35:6	عَامِرُ	عَامِرٌ	عَامِرٌ	name + surname: apposition (عامرٌ بساطٌ) allowed beside idafa; key accepts بساطٌ	first name + family name: itba' with tanween (Kufan view) accepted beside idafa
+D0138	inside	220:7	222:7	وَلُوَارَ / وَلُوَارْ	وَلْوَارْ	وَلْوَارْ،	French Loire is one syllable: wal-war as plausible as wa-luwar	Loire [lwar]: after wa- the sukun reading is pronounceable
+D0149	inside	281:28	283:29	الْفِيدْرَالِيَّةِ	الْفِيدِرَالِيَّةِ	الْفِيدِرَالِيَّةِ	variant: fidirali, keeping the vowel of fed-er-al, is common	foreign word: فيدِرالية also heard (federal has a vowel between d and r)
+D0149	inside	282:19	284:19	الْفِيدْرَالِيَّةِ	الْفِيدِرَالِيَّةِ	الْفِيدِرَالِيَّةِ	variant: fidirali, keeping the vowel of fed-er-al, is common	foreign word: فيدِرالية also heard (federal has a vowel between d and r)
+D0154	inside	71:19	72:20	قِصَصَ	قَصَصَ	قَصَصَ	qasas (narratives, as in قصص الأنبياء) fits with the same meaning	qasas (narratives) also correct, as in qasas al-anbiya'
+D0154	inside	113:6	114:6	قِصَصَ	قَصَصَ	قَصَصَ	qasas (narratives, as in قصص الأنبياء) fits with the same meaning	qasas (narratives) also correct, as in qasas al-anbiya'
+D0165	ending	267:60	269:65	وَأَوَّلَ	وَأَوَّلُ	وَأَوَّلُ	new nominal clause (khabar بعد ستة أيام) also grammatical, same meaning	new nominal sentence: وأولُ فوزٍ ... بعد ستة أيام, same meaning
+D0175	inside	300:13	302:13	وَعُرِضَتْ	وَعَرَضَتْ	وَعَرَضَتْ	active reading (she later showed her works) equally plausible	active reading: she exhibited her works, equally plausible
+D0176	inside	57:24	58:24	قِصَصِ	قَصَصِ	قَصَصِ	qasas (narratives, as in قصص الأنبياء) fits with the same meaning	qasas (narratives) also correct
+D0180	inside	195:23	196:23	طَهْرَانَ / طَهْرَانْ	طِهْرَانَ	طِهْرَانَ	variant: Tihran (Yaqut's vocalization, closer to Persian) beside Tahran	variant: طِهران (Yaqut; Persian Teh-)
+D0192	inside	53:19	53:20	الْمِهَنِيَّةِ	الْمِهْنِيَّةِ	الْمِهْنِيَّةِ	variant: mihni, the regular nisba of مِهْنة	variant: mihniyy (from mihna) beside mihaniyy, both in use
+D0192	inside	161:30	162:32	الْمِهَنِيَّةِ	الْمِهْنِيَّةِ	الْمِهْنِيَّةِ	variant: mihni, the regular nisba of مِهْنة	variant: mihniyy (from mihna) beside mihaniyy, both in use
+D0196	inside	265:136	267:147	سُلُوفَاكِيٍّ	سْلُوفَاكِيٍّ	سْلُوفَاكِيٍّ	foreign initial cluster (Slovak): first consonant bare per rule 8; sukun counts as bare	initial cluster sl- as said in news
+D0217	inside	186:14	187:14	الْخِدْمِيَّةِ	الْخِدَمِيَّةِ	الْخِدَمِيَّةِ	nisba to the plural خِدَم (like دُوَلِيّ) in common use	variant: khidamiyy (from khidam) in common use beside khidmiyy
+D0238	inside	225:20	227:20	إِيفِرِسْتَ / إِيفِرِسْتْ	إِيفَرِسْت	إِيفَرِسْتْ.	foreign name, unwritten schwa: Ifarist as plausible as Ifirist	schwa in Everest; fatha or kasra both approximate it
+D0252	inside	265:79	267:85	بِمِيدَالِيَةٍ	بِمِيدَالِيَّةٍ	بِمِيدَالِيَّةٍ	variant: midaliyya common in Arabic media	variant: midaliyya with shadda in common educated use
+D0253	inside	265:27	267:30	نِيُويُورْك	نْيُويُورْكْ	نْيُويُورْك	foreign initial cluster (New York): first consonant bare per rule 8; sukun counts as bare	initial cluster ny- as said in news
+D0327	inside	315:143	317:151	حَضْرَمَوْتَ	حَضْرَمُوتَ	حَضْرَمُوْتَ	variant: Hadramut (damma on mim) attested in Yaqut/Lisan and in modern use	variant: حَضْرَمُوت with damma listed (Qamus, Yaqut)
+D0354	inside	11:50	11:50	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	20:6	20:6	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	21:20	21:20	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	27:13	27:13	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	82:23	83:23	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	143:8	144:9	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	157:77	158:79	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	253:14	255:14	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0354	inside	253:65	255:71	الْخَدَمَاتِ	الْخِدْمَاتِ	الْخِدْمَاتِ	variant: khidmat is a regular plural of khidma; both plurals in use	variant: خِدْمات regular plural of خِدْمة
+D0360	ending	156:9	157:11	عِرَاقِيٌّ	عِرَاقِيٍّ	عِرَاقِيٍّ	adjective can attach to تقاعد (genitive) as well as قانون, same meaning	adjective can attach to تقاعد, same meaning
+D0395	inside	226:37	228:38	أُوزْبَكِسْتَانَ / أُوزْبَكِسْتَانْ	أُوزْبِكِسْتَانَ	أُوزْبِكِسْتَانَ،	foreign name, unwritten e (Uzbek): -bik- as plausible as -bak-	variant: Uzbikistan heard beside Uzbakistan
+D0396	inside	286:33	288:36	الْعُمُلَاتُ / الْعُمُلَاتِ	الْعُمْلَاتُ	الْعُمْلَاتُ	variant: 'umlat with sukun is allowed for fu'la plurals	variant: plural of fu'la allows 'umlat beside 'umulat
+D0397	ending	39:3	39:3	الْمُمَوَّلُ	الْمُمَوَّلِ	الْمُمَوَّلِ	adjective can attach to التعليم (genitive) as well as برنامج, same meaning	adjective can attach to التعليم (UK-funded education), same meaning
+D0450	inside	140:18	141:18	وَخَدَمَاتٍ	وَخِدْمَاتٍ	وَخِدْمَاتٍ	variant: khidmat is a standard plural of khidma; khadamat also in use	variant: both khidma plurals in use
+D0469	ending	295:25	297:27	تِقْنِيَّةً / تَقْنِيَّةً	تِقْنِيَّةٍ	تِقْنِيَّةٍ	badal of the company name: sharikatin tiqniyyatin also valid	شركة can be badal of the genitive name (or hal): genitive agreement allowed
+D0485	inside	219:8	221:10	شَارَكْتُ	شَارَكَتْ	شَارَكَتْ	ambiguous person: sharakat (she took part) equally possible from the sentence	3rd person 'she participated' equally possible
+D0497	inside	37:4	37:4	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	38:8	38:8	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	152:29	153:29	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	152:45	153:46	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	167:12	168:12	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	175:5	176:5	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ،	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	307:10	309:12	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	13:17	13:17	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	36:17	36:17	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	142:23	143:23	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	151:10	152:11	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0497	inside	167:22	168:23	الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: bariṭaniyya also common for the helping vowel of Br-	variant: بَريطانية/بِريطانية both in common use
+D0535	inside	284:23	286:24	تُعْنَى	تَعْنَى	تَعْنَى	variant: 'aniya ya'na bi- is listed (less common than 'uniya)	variant: 'aniya ya'na bi- listed beside 'uniya yu'na
+D0554	inside	292:10	294:10	النُّفَايَاتِ	النِّفَايَاتِ	النِّفَايَاتِ	variant: nifayat listed beside nufayat and in common use	variant: nufaya and nifaya both listed
+D0588	inside	169:27	170:27	وَخَدَمَاتِ	وَخِدْمَاتِ	وَخِدْمَاتِ	variant: khidmat is a standard plural of khidma; khadamat also in use	variant: خِدْمات regular plural of خِدْمة
+D0588	inside	236:15	238:16	وَخَدَمَاتِ	وَخِدْمَاتِ	وَخِدْمَاتِ	variant: khidmat is a standard plural of khidma; khadamat also in use	variant: خِدْمات regular plural of خِدْمة
+D0632	inside	236:15	238:16	وَخَدَمَاتِ	وَخِدَمَاتِ	وَخِدَمَاتِ	variant: khidamat is a standard plural of khidma	variant: خِدَمات permitted plural of خِدْمة
+D0635	inside	279:12	281:12	يُنْهِكُ	يَنْهَكُ	يَنْهَكُ	variant: form I nahaka yanhaku listed beside anhaka	variant: nahaka yanhaku (form I) = exhaust, listed beside anhaka yunhiku
+D0647	inside	123:51	124:51	الْفَكَاكَ	الْفِكَاكَ	الْفِكَاكَ،	variant: fikak and fakak both listed	variant: fakak and fikak both listed
+D0677	inside	235:21	237:24	قِصَصًا	قَصَصًا	قَصَصًا	qasas (narrated accounts, listed) also fits: same sense as qisas	قَصَص = narrated accounts, standard (أحسن القَصَص)
+D0686	inside	220:7	222:7	وَلُوَارَ / وَلُوَارْ	وَلْوَارَ	وَلْوَارَ،	Loire is lwar: sukun on lam after wa- is pronounceable and faithful	Loire = lwar; cluster reading fine
+D0689	inside	329:7	331:7	وَالْوِجْهَاتِ	وَالْوُجْهَاتِ	وَالْوُجْهَاتِ	variant: wujha listed beside wijha	variant: وُجْهة listed with وِجْهة (Qamus)
+D0709	inside	32:18	32:20	خَدَمَاتٍ	خِدَمَاتٍ	خِدَمَاتٍ	variant: khidamat is a standard plural of khidma	variant: both khidma plurals in use
+D0709	inside	169:25	170:25	خَدَمَاتٍ	خِدَمَاتٍ	خِدَمَاتٍ	variant: khidamat is a standard plural of khidma	variant: both khidma plurals in use
+D0733	inside	286:43	288:47	أَسْهُمُهَا	أَسْهُمَهَا	أَسْهُمَهَا	active reading: the company listed its shares, equally plausible	active reading 'it listed its shares' (ashumaha as object) equally plausible
+D0747	inside	32:13	32:15	خَدَمَاتِ	خِدَمَاتِ	خِدَمَاتِ	variant: khidamat is a standard plural of khidma	variant: خِدَمات permitted plural of خِدْمة
+D0747	inside	168:22	169:22	خَدَمَاتِ	خِدَمَاتِ	خِدَمَاتِ	variant: khidamat is a standard plural of khidma	variant: خِدَمات permitted plural of خِدْمة
+D0747	inside	286:22	288:25	خَدَمَاتِ	خِدَمَاتِ	خِدَمَاتِ	variant: khidamat is a standard plural of khidma	variant: خِدَمات permitted plural of خِدْمة
+D0747	inside	288:8	290:8	خَدَمَاتِ	خِدَمَاتِ	خِدَمَاتِ	variant: khidamat is a standard plural of khidma	variant: خِدَمات permitted plural of خِدْمة
+D0818	inside	37:21	37:22	وَالْبِرِيطَانِيِّ	وَالْبَرِيطَانِيِّ	وَالْبَرِيطَانِيِّ	variant: bariṭani also common for the helping vowel of Br-	variant: بَريطاني/بِريطاني both in common use
+D0837	inside	110:6	111:6	بِمِيسُورَ / بِمِيسُورْ	بِمَيسُورَ	بِمَيسُورَ،	key wrong: Mysore is Maisur -> بِمَيْسُورَ (proposed form is right)	key wrong: Mysore is said Maysur (/maisor/), not Misur -> بِمَيْسُورَ
+D0888	inside	243:10	245:12	وَيُوَرَّثُ	وَيُورَثُ	وَيُورَثُ	yuratha is passive of waritha (is inherited); both forms standard	يُورَثُ (passive of ورث/أورث) also standard
+D0908	inside	224:37	226:39	إِيفِرِسْتَ / إِيفِرِسْتْ	إِيفَرِسْتَ	إِيفَرِسْتَ.	schwa in Everest: fatha or kasra both said in Arabic	schwa in Everest: fatha as plausible as kasra
+D0908	inside	226:42	228:43	إِيفِرِسْتَ / إِيفِرِسْتْ	إِيفَرِسْتَ	إِيفَرِسْتَ،	schwa in Everest: fatha or kasra both said in Arabic	schwa in Everest: fatha as plausible as kasra
+D0911	inside	19:4	19:4	وَالْخَدَمَاتِ	وَالْخِدْمَاتِ	وَالْخِدْمَاتِ	variant: khidmat is a standard plural of khidma (fi'lat)	variant: خِدْمات regular plural of خِدْمة
+D0911	inside	21:102	21:105	وَالْخَدَمَاتِ	وَالْخِدْمَاتِ	وَالْخِدْمَاتِ.	variant: khidmat is a standard plural of khidma (fi'lat)	variant: خِدْمات regular plural of خِدْمة
+D0911	inside	97:9	98:9	وَالْخَدَمَاتِ	وَالْخِدْمَاتِ	وَالْخِدْمَاتِ	variant: khidmat is a standard plural of khidma (fi'lat)	variant: خِدْمات regular plural of خِدْمة
+D0911	inside	293:24	295:27	وَالْخَدَمَاتِ	وَالْخِدْمَاتِ	وَالْخِدْمَاتِ	variant: khidmat is a standard plural of khidma (fi'lat)	variant: خِدْمات regular plural of خِدْمة
+D0939	ending	256:7	258:7	أَمَانٍ	أَمَانِ	أَمَانِ	idafa chain shabakat amani ihda (safety net of one of their needs) equally plausible	chain idafa شبكةَ أمانِ إحدى: safety net of one of their needs, equally plausible
+D0970	inside	142:27	143:28	دِيسَمْبِرَ / دِيسَمْبِرْ / دِيسِمْبِرَ / دِيسِمْبِرْ	دِيسَمْبَرَ	دِيسَمْبَرَ].	month name: final -mber vowel is a schwa; disambar also said	variant: ديسَمْبَر common in Arabic news
+D0970	inside	147:58	148:70	دِيسَمْبِرَ / دِيسَمْبِرْ / دِيسِمْبِرَ / دِيسِمْبِرْ	دِيسَمْبَرَ	دِيسَمْبَرَ	month name: final -mber vowel is a schwa; disambar also said	variant: ديسَمْبَر common in Arabic news
+D0970	inside	152:36	153:36	دِيسَمْبِرَ / دِيسَمْبِرْ / دِيسِمْبِرَ / دِيسِمْبِرْ	دِيسَمْبَرَ	دِيسَمْبَرَ	month name: final -mber vowel is a schwa; disambar also said	variant: ديسَمْبَر common in Arabic news
+D0997	inside	321:15	323:15	الْإِمْبِرَاطُورِيَّتَيْنِ	الْإِمْبَرَاطُورِيَّتَيْنِ	الْإِمْبَرَاطُورِيَّتَيْنِ	variant: imbaraturiyya and imbiraturiyya both in common use	variant: إمبَراطور/إمبِراطور both common
+D1008	inside	32:10	32:11	الْبَطَالَةِ	الْبِطَالَةِ	الْبِطَالَةِ	variant: bitala and batala both in dictionaries	variant: بِطالة listed (Lisan, Qamus)
+D1010	ending	181:21	182:21	لِلُغَتِهِمُ	لِلُغَتِهِمِ	لِلُغَتِهِمِ	mim al-jam' after hi before wasl: kasra allowed beside damma (bihimi/bihimu)	mim al-jam' after -hi- may take kasra or damma before a joining alef
+D1014	ending	55:2	56:2	رِوَايَاتٍ	رِوَايَاتٌ	رِوَايَاتٌ	headline can be passive: uktushifat riwayatun ra'i'atun	passive 'stories were discovered' equally possible
+D1015	ending	55:3	56:3	رَائِعَةً	رَائِعَةٌ	رَائِعَةٌ	headline can be passive: uktushifat riwayatun ra'i'atun	passive headline reading: رواياتٌ رائعةٌ as naib fail
+D1104	inside	286:49	288:54	لِرَقَابَةِ	لِرِقَابَةِ	لِرِقَابَةِ	variant: riqaba in common use (fi'ala of office, accepted by Cairo Academy)	variant: رِقابة/رَقابة both used
+D1164	inside	258:31	260:32	لِقَاحِ	لَقَاحِ	لَقَاحِ	variant: laqah (vaccine) in common educated use beside liqah	variant: لَقاح/لِقاح both in use
+D1165	inside	55:1	56:1	اكْتَشَفْتُ	اكْتُشِفَتْ	اكْتُشِفَتْ	headline can be passive: uktushifat riwayatun ra'i'atun	headline: passive اكتُشِفَتْ رواياتٌ equally plausible
+D1171	inside	225:2	227:2	دَارِيُو	دَارْيُو	دَارْيُو	Italian Dario is [da:rjo]; daryu equally fits	Italian Dario [darjo]: glide reading دارْيو acceptable (cf. إيطالْيا)
+D1206	inside	51:4	51:5	فرِيدِر	فْرِيدَرُ	فرِيدَر	German -er rendered with fatha: Fridar equally said	foreign vowel: German -der is said -dar (cf. key هيربرغر), fatha as plausible as kasra
+D1207	inside	140:18	141:18	وَخَدَمَاتٍ	وَخِدَمَاتٍ	وَخِدَمَاتٍ	variant: khidamat is a standard plural of khidma	variant: both khidma plurals in use
+D1244	inside	20:38	20:38	وِجْهَاتِهَا	وُجْهَاتِهَا	وُجْهَاتِهَا	variant: wujha beside wijha in Lisan; wujhat in common use	variant: wijha and wujha both listed
+D1258	inside	300:14	302:14	أَعْمَالُهَا	أَعْمَالَهَا	أَعْمَالَهَا	unmarked verb can be active 'aradat a'malaha (she exhibited her works)	active reading 'she exhibited her works' (a'malaha as object) equally possible
+D1266	inside	37:10	37:10	الْبِرِيطَانِيَّةُ / الْبِرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	الْبَرِيطَانِيَّةِ	variant: barītaniyya and birītaniyya both common	variant: بَريطانية/بِريطانية both in common use
+D1318	inside	160:7	161:7	كُومِن	كُومَنْ	“كُومَن	English schwa in Common; fatha (as لَنْدَن for London) as plausible as kasra	schwa in English Common: fatha as plausible as kasra
+D1327	inside	322:11	324:11	الْإِمْبِرَاطُورِيَّةِ	الْإِمْبَرَاطُورِيَّةِ	الْإِمْبَرَاطُورِيَّةِ	variant: imbarāṭūr and imbirāṭūr both in educated use	variant: imbaraturiyya beside imbiraturiyya, both in use
+D1342	ending	213:32	214:36	عَرْضَ	عَرْضُ	عَرْضُ	both parses fine: he began showing his works (object) or the showing of his works began (subject)	عرضُ as subject of بدأ, same meaning
+D1343	inside	244:10	246:12	أَلْبِرْتُوس	أَلْبَرْتُوسُ	أَلْبَرْتُوس	foreign e in Albertus: fatha or kasra both used (cf. بَرْلين)	foreign e in Albertus: fatha as plausible as kasra
+D1372	inside	34:27	34:29	الْمِهَنِيِّ	الْمِهْنِيِّ	الْمِهْنِيِّ	variant: مِهْنِيّ (nisba to singular) and مِهَنِيّ both in use	مِهْنِيّ is the regular nisba of مِهْنة
+D1372	inside	34:36	34:38	الْمِهَنِيِّ	الْمِهْنِيِّ	الْمِهْنِيِّ.	variant: مِهْنِيّ (nisba to singular) and مِهَنِيّ both in use	مِهْنِيّ is the regular nisba of مِهْنة
+D1372	inside	34:44	34:47	الْمِهَنِيِّ	الْمِهْنِيِّ	الْمِهْنِيِّ	variant: مِهْنِيّ (nisba to singular) and مِهَنِيّ both in use	مِهْنِيّ is the regular nisba of مِهْنة
+D1394	inside	47:5	47:5	الضِّفَّةِ	الضَّفَّةِ	الضَّفَّةِ	variant: ضِفّة and ضَفّة both in the dictionaries	variant: diffa and daffa both listed
+D1408	ending	284:27	286:29	سُوشَالَ / سُوشَالْ	سُوشَالُ	سُوشَالُ	parenthetical name: nominative as independent (هي ...) also allowed	parenthetical name may be read nominative (predicate of omitted hiya)
+D1426	inside	70:7	71:7	وَالْمِهَنِيَّةِ	وَالْمِهْنِيَّةِ	وَالْمِهْنِيَّةِ	variant: مِهْنِيّة (nisba to singular) and مِهَنِيّة both in use	variant: mihniyy beside mihaniyy
+D1426	inside	77:36	78:37	وَالْمِهَنِيَّةِ	وَالْمِهْنِيَّةِ	وَالْمِهْنِيَّةِ.	variant: مِهْنِيّة (nisba to singular) and مِهَنِيّة both in use	variant: mihniyy beside mihaniyy
+D1484	inside	149:10	150:12	تَكْفُلُ	تَكْفَلُ	تَكْفَلُ	dictionary variant: كَفِلَ يَكْفَلُ listed beside كَفَلَ يَكْفُلُ	variant: كَفِلَ يَكْفَلُ listed (Qamus, Wasit)
+D1500	inside	242:13	244:19	الْجِهَازِيِّ	الْجَهَازِيِّ	الْجَهَازِيِّ	جَهاز with fatha is the classical form (kasra also listed)	variant: jahaz and jihaz both in the dictionaries
+D1591	inside	225:3	227:3	مَارِيَانِيلِي	مَارْيَانِيلِي	مَارْيَانِيلِي،	Italian ria is a glide: mār-yā as plausible as mā-ri-yā	Italian Marianelli [marja-]: glide reading acceptable
+D1605	inside	32:18	32:20	خَدَمَاتٍ	خِدْمَاتٍ	خِدْمَاتٍ	variant: both khidma plurals in use (خِدْمات, خَدَمات)	variant: both khidma plurals in use
+D1605	inside	169:25	170:25	خَدَمَاتٍ	خِدْمَاتٍ	خِدْمَاتٍ	variant: both khidma plurals in use (خِدْمات, خَدَمات)	variant: both khidma plurals in use
+D1610	inside	2:16	2:17	أُغُسْطُسَ / أُغُسْطُسْ	أَغُسْطُسَ	أَغُسْطُسَ	variant: aghusṭus with fatha is common, ughusṭus also	variant: aghustus with fatha in common use
+D1610	inside	147:26	148:29	أُغُسْطُسَ / أُغُسْطُسْ	أَغُسْطُسَ	أَغُسْطُسَ	variant: aghusṭus with fatha is common, ughusṭus also	variant: aghustus with fatha in common use
+D1610	inside	171:27	172:29	أُغُسْطُسَ / أُغُسْطُسْ	أَغُسْطُسَ	أَغُسْطُسَ	variant: aghusṭus with fatha is common, ughusṭus also	variant: aghustus with fatha in common use
+D1610	inside	269:14	271:15	أُغُسْطُسَ / أُغُسْطُسْ	أَغُسْطُسَ	أَغُسْطُسَ	variant: aghusṭus with fatha is common, ughusṭus also	variant: aghustus with fatha in common use
+D1630	inside	32:13	32:15	خَدَمَاتِ	خِدْمَاتِ	خِدْمَاتِ	variant: both khidma plurals in use (خِدْمات, خَدَمات)	variant: خِدْمات regular plural of خِدْمة
+D1630	inside	168:22	169:22	خَدَمَاتِ	خِدْمَاتِ	خِدْمَاتِ	variant: both khidma plurals in use (خِدْمات, خَدَمات)	variant: خِدْمات regular plural of خِدْمة
+D1630	inside	286:22	288:25	خَدَمَاتِ	خِدْمَاتِ	خِدْمَاتِ	variant: both khidma plurals in use (خِدْمات, خَدَمات)	variant: خِدْمات regular plural of خِدْمة
+D1630	inside	288:8	290:8	خَدَمَاتِ	خِدْمَاتِ	خِدْمَاتِ	variant: both khidma plurals in use (خِدْمات, خَدَمات)	variant: خِدْمات regular plural of خِدْمة
+D1653	inside	316:11	318:11	إِهْنَاسِيَا	إِهْنَاسْيَا	إِهْنَاسْيَا	Egyptian Ihnāsya: sukun on س as plausible as Ihnāsiyā	إهناسْيا acceptable (cf. آسْيا; Egyptian Ihnasya)

@@ -1,0 +1,333 @@
+test_line	input_line	publisher	kind	date	url
+1	1	GOV.UK	business_economy	2026-12-15	https://www.gov.uk/government/speeches/the-libyan-people-seek-a-democratic-choice-stability-and-economic-opportunity-uk-statement-at-the-un-security-council.ar
+2	2	GOV.UK	business_economy	2026-12-15	https://www.gov.uk/government/speeches/the-libyan-people-seek-a-democratic-choice-stability-and-economic-opportunity-uk-statement-at-the-un-security-council.ar
+3	3	GOV.UK	business_economy	2026-12-15	https://www.gov.uk/government/speeches/the-libyan-people-seek-a-democratic-choice-stability-and-economic-opportunity-uk-statement-at-the-un-security-council.ar
+4	4	GOV.UK	business_economy	2026-12-15	https://www.gov.uk/government/speeches/the-libyan-people-seek-a-democratic-choice-stability-and-economic-opportunity-uk-statement-at-the-un-security-council.ar
+5	5	GOV.UK	business_economy	2026-12-15	https://www.gov.uk/government/speeches/the-libyan-people-seek-a-democratic-choice-stability-and-economic-opportunity-uk-statement-at-the-un-security-council.ar
+6	6	Global Voices	business_economy	2026-12-27	https://ar.globalvoices.org/2026/12/27/100863/
+7	7	Global Voices	business_economy	2026-12-27	https://ar.globalvoices.org/2026/12/27/100863/
+8	8	Global Voices	business_economy	2026-12-27	https://ar.globalvoices.org/2026/12/27/100863/
+9	9	Wikipedia	business_economy	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9_%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9_%D9%84%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8_(%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82)
+10	10	Wikipedia	business_economy	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9_%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9_%D9%84%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8_(%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82)
+11	11	Wikipedia	business_economy	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9_%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9_%D9%84%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8_(%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82)
+12	12	GOV.UK	business_economy	2026-10-21	https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk.ar
+13	13	GOV.UK	business_economy	2026-10-21	https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk.ar
+14	14	GOV.UK	business_economy	2026-10-21	https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk.ar
+15	15	GOV.UK	business_economy	2026-10-21	https://www.gov.uk/government/news/major-investment-to-drive-growth-and-jobs-across-britain-as-sultan-of-oman-visits-uk.ar
+16	16	Global Voices	business_economy	2026-12-07	https://ar.globalvoices.org/2026/12/07/99329/
+17	17	Global Voices	business_economy	2026-12-07	https://ar.globalvoices.org/2026/12/07/99329/
+18	18	Global Voices	business_economy	2026-12-07	https://ar.globalvoices.org/2026/12/07/99329/
+19	19	Wikipedia	business_economy	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D9%85%D9%88%D8%A7%D9%86%D8%A6_%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9
+20	20	Wikipedia	business_economy	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D9%85%D9%88%D8%A7%D9%86%D8%A6_%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9
+21	21	Wikipedia	business_economy	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9_%D9%84%D9%84%D9%85%D9%88%D8%A7%D9%86%D8%A6_%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9
+22	22	GOV.UK	business_economy	2026-10-13	https://www.gov.uk/government/speeches/respect-for-syrias-sovereignty-and-territorial-integrity-remains-essential-for-long-term-stability-political-progress-and-economic-recovery-uk-stateme.ar
+23	23	GOV.UK	business_economy	2026-10-13	https://www.gov.uk/government/speeches/respect-for-syrias-sovereignty-and-territorial-integrity-remains-essential-for-long-term-stability-political-progress-and-economic-recovery-uk-stateme.ar
+24	24	GOV.UK	business_economy	2026-10-13	https://www.gov.uk/government/speeches/respect-for-syrias-sovereignty-and-territorial-integrity-remains-essential-for-long-term-stability-political-progress-and-economic-recovery-uk-stateme.ar
+25	25	GOV.UK	business_economy	2026-10-13	https://www.gov.uk/government/speeches/respect-for-syrias-sovereignty-and-territorial-integrity-remains-essential-for-long-term-stability-political-progress-and-economic-recovery-uk-stateme.ar
+26	26	GOV.UK	business_economy	2026-10-13	https://www.gov.uk/government/speeches/respect-for-syrias-sovereignty-and-territorial-integrity-remains-essential-for-long-term-stability-political-progress-and-economic-recovery-uk-stateme.ar
+27	27	GOV.UK	business_economy	2026-10-13	https://www.gov.uk/government/speeches/respect-for-syrias-sovereignty-and-territorial-integrity-remains-essential-for-long-term-stability-political-progress-and-economic-recovery-uk-stateme.ar
+28	28	Global Voices	business_economy	2026-11-04	https://ar.globalvoices.org/2026/11/04/99748/
+29	29	Global Voices	business_economy	2026-11-04	https://ar.globalvoices.org/2026/11/04/99748/
+30	30	Global Voices	business_economy	2026-11-04	https://ar.globalvoices.org/2026/11/04/99748/
+31	31	Wikipedia	business_economy	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82_%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A_%D9%84%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8
+32	32	Wikipedia	business_economy	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82_%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A_%D9%84%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8
+33	33	Wikipedia	business_economy	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82_%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A_%D9%84%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8
+34	34	Wikipedia	business_economy	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%82_%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A_%D9%84%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8
+35	35	GOV.UK	business_economy	2026-01-28	https://www.gov.uk/government/news/british-lebanese-chamber-of-commerce-launched.ar
+36	36	GOV.UK	business_economy	2026-01-28	https://www.gov.uk/government/news/british-lebanese-chamber-of-commerce-launched.ar
+37	37	GOV.UK	business_economy	2026-01-28	https://www.gov.uk/government/news/british-lebanese-chamber-of-commerce-launched.ar
+38	38	GOV.UK	business_economy	2026-01-28	https://www.gov.uk/government/news/british-lebanese-chamber-of-commerce-launched.ar
+39	39	GOV.UK	education	2026-11-27	https://www.gov.uk/government/news/uk-education-support-in-syria-reaches-one-million-children.ar
+40	40	GOV.UK	education	2026-11-27	https://www.gov.uk/government/news/uk-education-support-in-syria-reaches-one-million-children.ar
+41	41	GOV.UK	education	2026-11-27	https://www.gov.uk/government/news/uk-education-support-in-syria-reaches-one-million-children.ar
+42	42	GOV.UK	education	2026-11-27	https://www.gov.uk/government/news/uk-education-support-in-syria-reaches-one-million-children.ar
+43	43	GOV.UK	education	2026-11-27	https://www.gov.uk/government/news/uk-education-support-in-syria-reaches-one-million-children.ar
+44	44	GOV.UK	education	2026-11-27	https://www.gov.uk/government/news/uk-education-support-in-syria-reaches-one-million-children.ar
+45	45	Global Voices	education	2026-12-08	https://ar.globalvoices.org/2026/12/08/100744/
+46	46	Global Voices	education	2026-12-08	https://ar.globalvoices.org/2026/12/08/100744/
+47	47	Global Voices	education	2026-12-08	https://ar.globalvoices.org/2026/12/08/100744/
+48	48	Global Voices	education	2026-12-08	https://ar.globalvoices.org/2026/12/08/100744/
+49	49	Wikipedia	education	2026-11-18	https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%87%D8%AF_%D9%81%D8%B1%D8%A7%D9%88%D9%86%D9%87%D9%88%D9%81%D8%B1_%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9_%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1
+50	50	Wikipedia	education	2026-11-18	https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%87%D8%AF_%D9%81%D8%B1%D8%A7%D9%88%D9%86%D9%87%D9%88%D9%81%D8%B1_%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9_%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1
+51	51	Wikipedia	education	2026-11-18	https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%87%D8%AF_%D9%81%D8%B1%D8%A7%D9%88%D9%86%D9%87%D9%88%D9%81%D8%B1_%D9%84%D8%A3%D8%A8%D8%AD%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9_%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1
+52	52	GOV.UK	education	2026-08-10	https://www.gov.uk/government/news/applications-now-open-for-uk-governments-2027-28-chevening-scholarships.ar
+53	53	GOV.UK	education	2026-08-10	https://www.gov.uk/government/news/applications-now-open-for-uk-governments-2027-28-chevening-scholarships.ar
+54	54	GOV.UK	education	2026-08-10	https://www.gov.uk/government/news/applications-now-open-for-uk-governments-2027-28-chevening-scholarships.ar
+55	56	Global Voices	education	2026-11-08	https://ar.globalvoices.org/2026/11/08/100103/
+56	57	Global Voices	education	2026-11-08	https://ar.globalvoices.org/2026/11/08/100103/
+57	58	Global Voices	education	2026-11-08	https://ar.globalvoices.org/2026/11/08/100103/
+58	59	Global Voices	education	2026-11-08	https://ar.globalvoices.org/2026/11/08/100103/
+59	60	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D9%84%D8%A7%D8%B1%D9%83%D9%8A%D9%86
+60	61	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D9%84%D8%A7%D8%B1%D9%83%D9%8A%D9%86
+61	62	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D9%84%D8%A7%D8%B1%D9%83%D9%8A%D9%86
+62	63	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D9%84%D8%A7%D8%B1%D9%83%D9%8A%D9%86
+63	64	Global Voices	education	2026-09-26	https://ar.globalvoices.org/2026/09/26/99372/
+64	65	Global Voices	education	2026-09-26	https://ar.globalvoices.org/2026/09/26/99372/
+65	66	Global Voices	education	2026-09-26	https://ar.globalvoices.org/2026/09/26/99372/
+66	67	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%AF%D9%88%D9%86
+67	68	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%AF%D9%88%D9%86
+68	69	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%AF%D9%88%D9%86
+69	70	Wikipedia	education	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%A7%D9%85%D8%B9%D8%A9_%D8%AF%D9%88%D9%86
+70	71	Global Voices	education	2026-09-01	https://ar.globalvoices.org/2026/09/01/98819/
+71	72	Global Voices	education	2026-09-01	https://ar.globalvoices.org/2026/09/01/98819/
+72	73	Global Voices	education	2026-09-01	https://ar.globalvoices.org/2026/09/01/98819/
+73	74	Global Voices	education	2026-09-01	https://ar.globalvoices.org/2026/09/01/98819/
+74	75	Global Voices	education	2026-09-01	https://ar.globalvoices.org/2026/09/01/98819/
+75	76	Global Voices	education	2026-09-01	https://ar.globalvoices.org/2026/09/01/98819/
+76	77	Global Voices	education	2026-08-30	https://ar.globalvoices.org/2026/08/30/98733/
+77	78	Global Voices	education	2026-08-30	https://ar.globalvoices.org/2026/08/30/98733/
+78	79	Global Voices	education	2026-08-30	https://ar.globalvoices.org/2026/08/30/98733/
+79	80	Global Voices	education	2026-08-30	https://ar.globalvoices.org/2026/08/30/98733/
+80	81	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+81	82	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+82	83	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+83	84	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+84	85	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+85	86	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+86	87	GOV.UK	interview_speech	2026-12-21	https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur.ar
+87	88	Global Voices	interview_speech	2026-12-27	https://ar.globalvoices.org/2026/12/27/100491/
+88	89	Global Voices	interview_speech	2026-12-27	https://ar.globalvoices.org/2026/12/27/100491/
+89	90	Global Voices	interview_speech	2026-12-27	https://ar.globalvoices.org/2026/12/27/100491/
+90	91	Global Voices	interview_speech	2026-12-27	https://ar.globalvoices.org/2026/12/27/100491/
+91	92	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+92	93	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+93	94	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+94	95	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+95	96	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+96	97	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+97	98	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+98	99	GOV.UK	interview_speech	2026-12-18	https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council.ar
+99	100	Global Voices	interview_speech	2026-11-11	https://ar.globalvoices.org/2026/11/11/100129/
+100	101	Global Voices	interview_speech	2026-11-11	https://ar.globalvoices.org/2026/11/11/100129/
+101	102	Global Voices	interview_speech	2026-11-11	https://ar.globalvoices.org/2026/11/11/100129/
+102	103	Global Voices	interview_speech	2026-11-11	https://ar.globalvoices.org/2026/11/11/100129/
+103	104	GOV.UK	interview_speech	2026-12-17	https://www.gov.uk/government/speeches/the-united-kingdom-supports-undofs-important-work-and-welcomes-the-renewal-of-the-mandate-for-another-six-months-uk-explanation-of-vote-at-the-un-secu.ar
+104	105	GOV.UK	interview_speech	2026-12-17	https://www.gov.uk/government/speeches/the-united-kingdom-supports-undofs-important-work-and-welcomes-the-renewal-of-the-mandate-for-another-six-months-uk-explanation-of-vote-at-the-un-secu.ar
+105	106	GOV.UK	interview_speech	2026-12-17	https://www.gov.uk/government/speeches/the-united-kingdom-supports-undofs-important-work-and-welcomes-the-renewal-of-the-mandate-for-another-six-months-uk-explanation-of-vote-at-the-un-secu.ar
+106	107	GOV.UK	interview_speech	2026-12-17	https://www.gov.uk/government/speeches/the-united-kingdom-supports-undofs-important-work-and-welcomes-the-renewal-of-the-mandate-for-another-six-months-uk-explanation-of-vote-at-the-un-secu.ar
+107	108	GOV.UK	interview_speech	2026-12-17	https://www.gov.uk/government/speeches/the-united-kingdom-supports-undofs-important-work-and-welcomes-the-renewal-of-the-mandate-for-another-six-months-uk-explanation-of-vote-at-the-un-secu.ar
+108	109	GOV.UK	interview_speech	2026-12-17	https://www.gov.uk/government/speeches/the-united-kingdom-supports-undofs-important-work-and-welcomes-the-renewal-of-the-mandate-for-another-six-months-uk-explanation-of-vote-at-the-un-secu.ar
+109	110	Global Voices	interview_speech	2026-11-05	https://ar.globalvoices.org/2026/11/05/99718/
+110	111	Global Voices	interview_speech	2026-11-05	https://ar.globalvoices.org/2026/11/05/99718/
+111	112	Global Voices	interview_speech	2026-11-05	https://ar.globalvoices.org/2026/11/05/99718/
+112	113	Global Voices	interview_speech	2026-11-05	https://ar.globalvoices.org/2026/11/05/99718/
+113	114	Global Voices	interview_speech	2026-11-05	https://ar.globalvoices.org/2026/11/05/99718/
+114	115	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+115	116	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+116	117	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+117	118	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+118	119	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+119	120	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+120	121	GOV.UK	interview_speech	2026-12-15	https://www.gov.uk/government/speeches/syria-has-made-substantial-progress-towards-eliminating-the-assad-regimes-chemical-weapons-programme-uk-statement-at-the-un-security-council.ar
+121	122	Global Voices	interview_speech	2026-10-04	https://ar.globalvoices.org/2026/10/04/98555/
+122	123	Global Voices	interview_speech	2026-10-04	https://ar.globalvoices.org/2026/10/04/98555/
+123	124	Global Voices	interview_speech	2026-10-04	https://ar.globalvoices.org/2026/10/04/98555/
+124	125	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+125	126	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+126	127	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+127	128	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+128	129	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+129	130	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+130	131	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+131	132	GOV.UK	interview_speech	2026-12-11	https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-.ar
+132	133	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+133	134	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+134	135	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+135	136	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+136	137	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+137	138	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+138	139	GOV.UK	interview_speech	2026-10-30	https://www.gov.uk/government/speeches/this-mandate-will-strengthen-unsmils-ability-to-advance-a-libyan-led-and-libyan-owned-political-process-uk-statement-at-the-un-security-council.ar
+139	140	GOV.UK	law_official	2026-12-21	https://www.gov.uk/government/news/tens-of-thousands-of-yemeni-civilians-to-receive-vital-support-from-uk-as-houthi-violence-intensifies.ar
+140	141	GOV.UK	law_official	2026-12-21	https://www.gov.uk/government/news/tens-of-thousands-of-yemeni-civilians-to-receive-vital-support-from-uk-as-houthi-violence-intensifies.ar
+141	142	GOV.UK	law_official	2026-12-21	https://www.gov.uk/government/news/tens-of-thousands-of-yemeni-civilians-to-receive-vital-support-from-uk-as-houthi-violence-intensifies.ar
+142	143	GOV.UK	law_official	2026-12-21	https://www.gov.uk/government/news/tens-of-thousands-of-yemeni-civilians-to-receive-vital-support-from-uk-as-houthi-violence-intensifies.ar
+143	144	GOV.UK	law_official	2026-12-21	https://www.gov.uk/government/news/tens-of-thousands-of-yemeni-civilians-to-receive-vital-support-from-uk-as-houthi-violence-intensifies.ar
+144	145	Global Voices	law_official	2026-12-17	https://ar.globalvoices.org/2026/12/17/99293/
+145	146	Global Voices	law_official	2026-12-17	https://ar.globalvoices.org/2026/12/17/99293/
+146	147	Global Voices	law_official	2026-12-17	https://ar.globalvoices.org/2026/12/17/99293/
+147	148	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%A3%D8%AD%D8%B2%D8%A7%D8%A8_%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A
+148	149	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%A3%D8%AD%D8%B2%D8%A7%D8%A8_%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A
+149	150	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%A3%D8%AD%D8%B2%D8%A7%D8%A8_%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A
+150	151	GOV.UK	law_official	2026-12-14	https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave.ar
+151	152	GOV.UK	law_official	2026-12-14	https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave.ar
+152	153	GOV.UK	law_official	2026-12-14	https://www.gov.uk/government/news/new-uk-special-representative-for-syria-appointed-rosy-cave.ar
+153	154	Global Voices	law_official	2026-11-22	https://ar.globalvoices.org/2026/11/22/96096/
+154	155	Global Voices	law_official	2026-11-22	https://ar.globalvoices.org/2026/11/22/96096/
+155	156	Global Voices	law_official	2026-11-22	https://ar.globalvoices.org/2026/11/22/96096/
+156	157	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B9%D8%AF_%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF
+157	158	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B9%D8%AF_%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF
+158	159	Global Voices	law_official	2026-10-11	https://ar.globalvoices.org/2026/10/11/99860/
+159	160	Global Voices	law_official	2026-10-11	https://ar.globalvoices.org/2026/10/11/99860/
+160	161	Global Voices	law_official	2026-10-11	https://ar.globalvoices.org/2026/10/11/99860/
+161	162	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%B9%D9%85%D9%84_%D8%B1%D9%82%D9%85_37_%D9%84%D8%B3%D9%86%D8%A9_2015
+162	163	Wikipedia	law_official	2026-12-09	https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D9%86%D9%88%D9%86_%D8%A7%D9%84%D8%B9%D9%85%D9%84_%D8%B1%D9%82%D9%85_37_%D9%84%D8%B3%D9%86%D8%A9_2015
+163	164	GOV.UK	law_official	2026-11-26	https://www.gov.uk/government/news/pm-meeting-with-king-of-jordan-abdullah-ii-26-november-2026.ar
+164	165	GOV.UK	law_official	2026-11-26	https://www.gov.uk/government/news/pm-meeting-with-king-of-jordan-abdullah-ii-26-november-2026.ar
+165	166	GOV.UK	law_official	2026-11-26	https://www.gov.uk/government/news/pm-meeting-with-king-of-jordan-abdullah-ii-26-november-2026.ar
+166	167	GOV.UK	law_official	2026-11-26	https://www.gov.uk/government/news/pm-meeting-with-king-of-jordan-abdullah-ii-26-november-2026.ar
+167	168	GOV.UK	news	2026-12-03	https://www.gov.uk/government/news/nick-dyer-visits-lebanon-to-see-uk-support-for-conflict-affected-communities.ar
+168	169	GOV.UK	news	2026-12-03	https://www.gov.uk/government/news/nick-dyer-visits-lebanon-to-see-uk-support-for-conflict-affected-communities.ar
+169	170	GOV.UK	news	2026-12-03	https://www.gov.uk/government/news/nick-dyer-visits-lebanon-to-see-uk-support-for-conflict-affected-communities.ar
+170	171	Global Voices	news	2026-12-29	https://ar.globalvoices.org/2026/12/29/101289/
+171	172	Global Voices	news	2026-12-29	https://ar.globalvoices.org/2026/12/29/101289/
+172	173	Global Voices	news	2026-12-29	https://ar.globalvoices.org/2026/12/29/101289/
+173	174	Wikinews	news	2026-05-03	https://ar.wikinews.org/wiki/%D8%AA%D9%88%D9%84%D9%8A_%D8%AF%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA_%D8%B1%D8%A6%D8%A7%D8%B3%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%AB%D8%A7%D9%82_%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A_%C2%AB%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%B1%D8%AB_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%C2%BB
+174	175	Wikinews	news	2026-05-03	https://ar.wikinews.org/wiki/%D8%AA%D9%88%D9%84%D9%8A_%D8%AF%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA_%D8%B1%D8%A6%D8%A7%D8%B3%D8%A9_%D8%A7%D9%84%D9%85%D9%8A%D8%AB%D8%A7%D9%82_%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A_%C2%AB%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%B1%D8%AB_%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%C2%BB
+175	176	GOV.UK	news	2026-11-30	https://www.gov.uk/government/news/uk-supports-lebanese-armys-capability-on-border-with-syria.ar
+176	177	GOV.UK	news	2026-11-30	https://www.gov.uk/government/news/uk-supports-lebanese-armys-capability-on-border-with-syria.ar
+177	178	GOV.UK	news	2026-11-30	https://www.gov.uk/government/news/uk-supports-lebanese-armys-capability-on-border-with-syria.ar
+178	179	GOV.UK	news	2026-11-30	https://www.gov.uk/government/news/uk-supports-lebanese-armys-capability-on-border-with-syria.ar
+179	180	Global Voices	news	2026-12-28	https://ar.globalvoices.org/2026/12/28/101096/
+180	181	Global Voices	news	2026-12-28	https://ar.globalvoices.org/2026/12/28/101096/
+181	182	Global Voices	news	2026-12-28	https://ar.globalvoices.org/2026/12/28/101096/
+182	183	Global Voices	news	2026-12-28	https://ar.globalvoices.org/2026/12/28/101096/
+183	184	Wikinews	news	2026-03-13	https://ar.wikinews.org/wiki/%D8%B4%D8%B1%D9%83%D8%A9_Yassir_%D8%AA%D8%B3%D8%AA%D8%AD%D9%88%D8%B0_%D8%B9%D9%84%D9%89_%D9%85%D8%AA%D8%A7%D8%AC%D8%B1Uno_%D9%84%D8%AF%D8%B9%D9%85_%D9%82%D8%B7%D8%A7%D8%B9_%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1_%D9%88%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7
+184	185	Wikinews	news	2026-03-13	https://ar.wikinews.org/wiki/%D8%B4%D8%B1%D9%83%D8%A9_Yassir_%D8%AA%D8%B3%D8%AA%D8%AD%D9%88%D8%B0_%D8%B9%D9%84%D9%89_%D9%85%D8%AA%D8%A7%D8%AC%D8%B1Uno_%D9%84%D8%AF%D8%B9%D9%85_%D9%82%D8%B7%D8%A7%D8%B9_%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1_%D9%88%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7
+185	186	Wikinews	news	2026-03-13	https://ar.wikinews.org/wiki/%D8%B4%D8%B1%D9%83%D8%A9_Yassir_%D8%AA%D8%B3%D8%AA%D8%AD%D9%88%D8%B0_%D8%B9%D9%84%D9%89_%D9%85%D8%AA%D8%A7%D8%AC%D8%B1Uno_%D9%84%D8%AF%D8%B9%D9%85_%D9%82%D8%B7%D8%A7%D8%B9_%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1_%D9%88%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7
+186	187	Wikinews	news	2026-03-13	https://ar.wikinews.org/wiki/%D8%B4%D8%B1%D9%83%D8%A9_Yassir_%D8%AA%D8%B3%D8%AA%D8%AD%D9%88%D8%B0_%D8%B9%D9%84%D9%89_%D9%85%D8%AA%D8%A7%D8%AC%D8%B1Uno_%D9%84%D8%AF%D8%B9%D9%85_%D9%82%D8%B7%D8%A7%D8%B9_%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1_%D9%88%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7
+187	188	GOV.UK	news	2026-11-05	https://www.gov.uk/government/news/joint-statement-on-lebanons-sovereignty-and-state-authority.ar
+188	189	GOV.UK	news	2026-11-05	https://www.gov.uk/government/news/joint-statement-on-lebanons-sovereignty-and-state-authority.ar
+189	190	GOV.UK	news	2026-11-05	https://www.gov.uk/government/news/joint-statement-on-lebanons-sovereignty-and-state-authority.ar
+190	191	GOV.UK	news	2026-11-05	https://www.gov.uk/government/news/joint-statement-on-lebanons-sovereignty-and-state-authority.ar
+191	192	Global Voices	news	2026-12-20	https://ar.globalvoices.org/2026/12/20/100267/
+192	193	Global Voices	news	2026-12-20	https://ar.globalvoices.org/2026/12/20/100267/
+193	194	Global Voices	news	2026-12-20	https://ar.globalvoices.org/2026/12/20/100267/
+194	195	Wikinews	news	2026-02-28	https://ar.wikinews.org/wiki/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84_%D9%88%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D8%AA%D8%B4%D9%86%D8%A7%D9%86_%D8%B6%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A5%D9%8A%D8%B1%D8%A7%D9%86
+195	196	Wikinews	news	2026-02-28	https://ar.wikinews.org/wiki/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84_%D9%88%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D8%AA%D8%B4%D9%86%D8%A7%D9%86_%D8%B6%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A5%D9%8A%D8%B1%D8%A7%D9%86
+196	197	Wikinews	news	2026-02-28	https://ar.wikinews.org/wiki/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84_%D9%88%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D8%AA%D8%B4%D9%86%D8%A7%D9%86_%D8%B6%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A5%D9%8A%D8%B1%D8%A7%D9%86
+197	198	Wikinews	news	2026-02-28	https://ar.wikinews.org/wiki/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84_%D9%88%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D8%AA%D8%B4%D9%86%D8%A7%D9%86_%D8%B6%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A5%D9%8A%D8%B1%D8%A7%D9%86
+198	199	Wikinews	news	2026-02-28	https://ar.wikinews.org/wiki/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84_%D9%88%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9_%D8%AA%D8%B4%D9%86%D8%A7%D9%86_%D8%B6%D8%B1%D8%A8%D8%A7%D8%AA_%D8%B9%D9%84%D9%89_%D8%A5%D9%8A%D8%B1%D8%A7%D9%86
+199	200	GOV.UK	news	2026-10-21	https://www.gov.uk/government/news/pm-meeting-with-the-sultan-of-oman-21-october-2026.ar
+200	201	GOV.UK	news	2026-10-21	https://www.gov.uk/government/news/pm-meeting-with-the-sultan-of-oman-21-october-2026.ar
+201	202	GOV.UK	news	2026-10-21	https://www.gov.uk/government/news/pm-meeting-with-the-sultan-of-oman-21-october-2026.ar
+202	203	GOV.UK	news	2026-10-21	https://www.gov.uk/government/news/pm-meeting-with-the-sultan-of-oman-21-october-2026.ar
+203	204	GOV.UK	news	2026-10-21	https://www.gov.uk/government/news/pm-meeting-with-the-sultan-of-oman-21-october-2026.ar
+204	205	Global Voices	opinion_culture	2026-12-12	https://ar.globalvoices.org/2026/12/12/99829/
+205	206	Global Voices	opinion_culture	2026-12-12	https://ar.globalvoices.org/2026/12/12/99829/
+206	207	Global Voices	opinion_culture	2026-12-12	https://ar.globalvoices.org/2026/12/12/99829/
+207	208	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A_%D8%A8%D9%86_%D9%85%D9%87%D9%8A%D8%AF%D9%8A_(%D9%81%D9%84%D9%85)
+208	209	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A_%D8%A8%D9%86_%D9%85%D9%87%D9%8A%D8%AF%D9%8A_(%D9%81%D9%84%D9%85)
+209	210	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A_%D8%A8%D9%86_%D9%85%D9%87%D9%8A%D8%AF%D9%8A_(%D9%81%D9%84%D9%85)
+210	211	Global Voices	opinion_culture	2026-11-20	https://ar.globalvoices.org/2026/11/20/95960/
+211	212	Global Voices	opinion_culture	2026-11-20	https://ar.globalvoices.org/2026/11/20/95960/
+212	213	Global Voices	opinion_culture	2026-11-20	https://ar.globalvoices.org/2026/11/20/95960/
+213	214	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A3%D8%B1%D8%B2%D9%82%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A
+214	215	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A3%D8%B1%D8%B2%D9%82%D9%8A_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A
+215	217	Global Voices	opinion_culture	2026-11-15	https://ar.globalvoices.org/2026/11/15/100380/
+216	218	Global Voices	opinion_culture	2026-11-15	https://ar.globalvoices.org/2026/11/15/100380/
+217	219	Global Voices	opinion_culture	2026-11-15	https://ar.globalvoices.org/2026/11/15/100380/
+218	220	Global Voices	opinion_culture	2026-11-15	https://ar.globalvoices.org/2026/11/15/100380/
+219	221	Global Voices	opinion_culture	2026-11-15	https://ar.globalvoices.org/2026/11/15/100380/
+220	222	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D9%84_%D9%86%D9%8A%D8%B2%D8%A7%D9%86
+221	223	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D9%84_%D9%86%D9%8A%D8%B2%D8%A7%D9%86
+222	224	Wikipedia	opinion_culture	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D9%84_%D9%86%D9%8A%D8%B2%D8%A7%D9%86
+223	225	Global Voices	opinion_culture	2026-10-29	https://ar.globalvoices.org/2026/10/29/100109/
+224	226	Global Voices	opinion_culture	2026-10-29	https://ar.globalvoices.org/2026/10/29/100109/
+225	227	Global Voices	opinion_culture	2026-10-29	https://ar.globalvoices.org/2026/10/29/100109/
+226	228	Global Voices	opinion_culture	2026-10-29	https://ar.globalvoices.org/2026/10/29/100109/
+227	229	Wikipedia	opinion_culture	2026-08-11	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D8%B5%D8%A7%D9%85%D8%AA
+228	230	Wikipedia	opinion_culture	2026-08-11	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D8%B5%D8%A7%D9%85%D8%AA
+229	231	Wikipedia	opinion_culture	2026-08-11	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D8%B5%D8%A7%D9%85%D8%AA
+230	232	Wikipedia	opinion_culture	2026-08-11	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D8%AF%D9%8A%D9%82_%D8%A7%D9%84%D8%B5%D8%A7%D9%85%D8%AA
+231	233	Global Voices	opinion_culture	2026-10-08	https://ar.globalvoices.org/2026/10/08/98577/
+232	234	Global Voices	opinion_culture	2026-10-08	https://ar.globalvoices.org/2026/10/08/98577/
+233	235	Global Voices	opinion_culture	2026-10-08	https://ar.globalvoices.org/2026/10/08/98577/
+234	236	Global Voices	opinion_culture	2026-10-02	https://ar.globalvoices.org/2026/10/02/98991/
+235	237	Global Voices	opinion_culture	2026-10-02	https://ar.globalvoices.org/2026/10/02/98991/
+236	238	Global Voices	opinion_culture	2026-10-02	https://ar.globalvoices.org/2026/10/02/98991/
+237	239	GOV.UK	science_health	2026-09-24	https://www.gov.uk/government/news/gaza-a-call-to-action-on-humanitarian-access-and-health.ar
+238	240	GOV.UK	science_health	2026-09-24	https://www.gov.uk/government/news/gaza-a-call-to-action-on-humanitarian-access-and-health.ar
+239	241	Global Voices	science_health	2026-12-24	https://ar.globalvoices.org/2026/12/24/100615/
+240	242	Global Voices	science_health	2026-12-24	https://ar.globalvoices.org/2026/12/24/100615/
+241	243	Global Voices	science_health	2026-12-24	https://ar.globalvoices.org/2026/12/24/100615/
+242	244	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D9%86%D9%82%D8%B5_%D8%A5%D9%86%D8%B2%D9%8A%D9%85_%D8%A3%D8%AF%D9%8A%D9%86%D9%88%D8%B2%D9%8A%D9%86_%D8%AF%D9%8A_%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%B2_2
+243	245	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D9%86%D9%82%D8%B5_%D8%A5%D9%86%D8%B2%D9%8A%D9%85_%D8%A3%D8%AF%D9%8A%D9%86%D9%88%D8%B2%D9%8A%D9%86_%D8%AF%D9%8A_%D8%A3%D9%85%D9%8A%D9%86%D8%A7%D8%B2_2
+244	246	Global Voices	science_health	2026-12-19	https://ar.globalvoices.org/2026/12/19/100895/
+245	247	Global Voices	science_health	2026-12-19	https://ar.globalvoices.org/2026/12/19/100895/
+246	248	Global Voices	science_health	2026-12-19	https://ar.globalvoices.org/2026/12/19/100895/
+247	249	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D9%86%D9%82%D8%B5_%D9%86%D8%A7%D9%82%D9%84_%D8%A7%D9%84%D8%BA%D9%84%D9%88%D9%83%D9%88%D8%B2_1
+248	250	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D9%86%D9%82%D8%B5_%D9%86%D8%A7%D9%82%D9%84_%D8%A7%D9%84%D8%BA%D9%84%D9%88%D9%83%D9%88%D8%B2_1
+249	251	Global Voices	science_health	2026-12-18	https://ar.globalvoices.org/2026/12/18/101217/
+250	252	Global Voices	science_health	2026-12-18	https://ar.globalvoices.org/2026/12/18/101217/
+251	253	Global Voices	science_health	2026-12-18	https://ar.globalvoices.org/2026/12/18/101217/
+252	254	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D8%A7%D8%B6%D8%B9_%D8%AB%D9%82%D8%A7%D9%81%D9%8A
+253	255	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D8%A7%D8%B6%D8%B9_%D8%AB%D9%82%D8%A7%D9%81%D9%8A
+254	256	Global Voices	science_health	2026-12-16	https://ar.globalvoices.org/2026/12/16/100927/
+255	257	Global Voices	science_health	2026-12-16	https://ar.globalvoices.org/2026/12/16/100927/
+256	258	Global Voices	science_health	2026-12-16	https://ar.globalvoices.org/2026/12/16/100927/
+257	259	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AC%D8%B3%D9%8A%D9%85_%D9%86%D8%A7%D9%86%D9%88%D9%8A_%D9%82%D8%A7%D8%A6%D9%85_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%AF%D9%87%D9%88%D9%86
+258	260	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AC%D8%B3%D9%8A%D9%85_%D9%86%D8%A7%D9%86%D9%88%D9%8A_%D9%82%D8%A7%D8%A6%D9%85_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%AF%D9%87%D9%88%D9%86
+259	261	Wikipedia	science_health	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AC%D8%B3%D9%8A%D9%85_%D9%86%D8%A7%D9%86%D9%88%D9%8A_%D9%82%D8%A7%D8%A6%D9%85_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%AF%D9%87%D9%88%D9%86
+260	262	Wikipedia	sport	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%AA%D9%83%D8%AA%D9%8A%D9%83%D8%A7%D8%AA_%D9%81%D9%8A_%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85
+261	263	Wikipedia	sport	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%AA%D9%83%D8%AA%D9%8A%D9%83%D8%A7%D8%AA_%D9%81%D9%8A_%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85
+262	264	Wikipedia	sport	2026-12-09	https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A7%D9%84%D8%AA%D9%83%D8%AA%D9%8A%D9%83%D8%A7%D8%AA_%D9%81%D9%8A_%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85
+263	265	Wikipedia	sport	2026-12-09	https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%AF%D9%8A_%D8%B3%D8%A7%D9%86%D8%AA%D9%88%D8%B3_%D9%88%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%B2%D9%8A%D9%84_%D9%84%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85
+264	266	Wikipedia	sport	2026-12-09	https://ar.wikipedia.org/wiki/%D9%86%D8%A7%D8%AF%D9%8A_%D8%B3%D8%A7%D9%86%D8%AA%D9%88%D8%B3_%D9%88%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%B2%D9%8A%D9%84_%D9%84%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85
+265	267	Wikipedia	sport	2026-10-14	https://ar.wikipedia.org/wiki/%D8%B2%D8%AF%D9%8A%D9%86%D9%88_%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7
+266	268	Wikipedia	sport	2026-07-09	https://ar.wikipedia.org/wiki/%D9%83%D9%86%D8%AF%D8%A7_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+267	269	Wikipedia	sport	2026-07-09	https://ar.wikipedia.org/wiki/%D9%83%D9%86%D8%AF%D8%A7_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+268	270	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B1%D8%AB%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF
+269	271	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B1%D8%AB%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF
+270	272	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D8%B1%D8%AB%D8%A9_%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF
+271	273	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%B1%D9%83%D8%A9_%D8%A8%D8%B1%D9%8A%D8%B3%D9%84%D8%A7%D9%88
+272	274	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D8%B1%D9%83%D8%A9_%D8%A8%D8%B1%D9%8A%D8%B3%D9%84%D8%A7%D9%88
+273	275	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D9%88%D9%86_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+274	276	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D9%88%D9%86_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+275	277	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%86%D8%B3%D8%A7_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+276	278	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%86%D8%B3%D8%A7_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+277	279	Wikipedia	sport	2026-07-06	https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%86%D8%B3%D8%A7_%D9%81%D9%8A_%D9%83%D8%A3%D8%B3_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85
+278	280	Global Voices	technology	2026-12-25	https://ar.globalvoices.org/2026/12/25/101196/
+279	281	Global Voices	technology	2026-12-25	https://ar.globalvoices.org/2026/12/25/101196/
+280	282	Global Voices	technology	2026-12-25	https://ar.globalvoices.org/2026/12/25/101196/
+281	283	Wikipedia	technology	2026-12-09	https://ar.wikipedia.org/wiki/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9_%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA_%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D9%8A%D8%A9
+282	284	Wikipedia	technology	2026-12-09	https://ar.wikipedia.org/wiki/%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9_%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA_%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D9%8A%D8%A9
+283	285	Global Voices	technology	2026-12-23	https://ar.globalvoices.org/2026/12/23/101117/
+284	286	Global Voices	technology	2026-12-23	https://ar.globalvoices.org/2026/12/23/101117/
+285	287	Global Voices	technology	2026-12-23	https://ar.globalvoices.org/2026/12/23/101117/
+286	288	Wikipedia	technology	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A5%D9%83%D8%B3_%D8%AA%D9%8A_%D8%A8%D9%8A
+287	289	Wikipedia	technology	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A5%D9%83%D8%B3_%D8%AA%D9%8A_%D8%A8%D9%8A
+288	290	Wikipedia	technology	2026-12-09	https://ar.wikipedia.org/wiki/%D8%A5%D9%83%D8%B3_%D8%AA%D9%8A_%D8%A8%D9%8A
+289	291	Global Voices	technology	2026-12-19	https://ar.globalvoices.org/2026/12/19/101119/
+290	292	Global Voices	technology	2026-12-19	https://ar.globalvoices.org/2026/12/19/101119/
+291	293	Global Voices	technology	2026-12-19	https://ar.globalvoices.org/2026/12/19/101119/
+292	294	Global Voices	technology	2026-12-19	https://ar.globalvoices.org/2026/12/19/101119/
+293	295	Wikipedia	technology	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A7%D9%86_%D8%A7%D8%AA%D8%B4_%D8%B3%D9%8A_%D8%A7%D9%86%D9%88%D9%81%D9%8A%D8%B4%D9%86
+294	296	Wikipedia	technology	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A7%D9%86_%D8%A7%D8%AA%D8%B4_%D8%B3%D9%8A_%D8%A7%D9%86%D9%88%D9%81%D9%8A%D8%B4%D9%86
+295	297	Wikipedia	technology	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A7%D9%86_%D8%A7%D8%AA%D8%B4_%D8%B3%D9%8A_%D8%A7%D9%86%D9%88%D9%81%D9%8A%D8%B4%D9%86
+296	298	Global Voices	technology	2026-12-16	https://ar.globalvoices.org/2026/12/16/100467/
+297	299	Global Voices	technology	2026-12-16	https://ar.globalvoices.org/2026/12/16/100467/
+298	300	Global Voices	technology	2026-12-16	https://ar.globalvoices.org/2026/12/16/100467/
+299	301	Wikipedia	technology	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A5%D9%8A%D9%85%D9%8A_%D9%83%D9%88%D8%B3%D8%A7%D9%86%D9%88
+300	302	Wikipedia	technology	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A5%D9%8A%D9%85%D9%8A_%D9%83%D9%88%D8%B3%D8%A7%D9%86%D9%88
+301	303	Wikipedia	technology	2026-11-18	https://ar.wikipedia.org/wiki/%D8%A5%D9%8A%D9%85%D9%8A_%D9%83%D9%88%D8%B3%D8%A7%D9%86%D9%88
+302	304	Global Voices	technology	2026-12-15	https://ar.globalvoices.org/2026/12/15/99707/
+303	305	Global Voices	technology	2026-12-15	https://ar.globalvoices.org/2026/12/15/99707/
+304	306	Global Voices	technology	2026-12-15	https://ar.globalvoices.org/2026/12/15/99707/
+305	307	Global Voices	technology	2026-12-14	https://ar.globalvoices.org/2026/12/14/100876/
+306	308	Global Voices	technology	2026-12-14	https://ar.globalvoices.org/2026/12/14/100876/
+307	309	Global Voices	technology	2026-12-14	https://ar.globalvoices.org/2026/12/14/100876/
+308	310	Global Voices	travel_geography	2026-09-12	https://ar.globalvoices.org/2026/09/12/97294/
+309	311	Global Voices	travel_geography	2026-09-12	https://ar.globalvoices.org/2026/09/12/97294/
+310	312	Global Voices	travel_geography	2026-09-12	https://ar.globalvoices.org/2026/09/12/97294/
+311	313	Wikipedia	travel_geography	2026-12-09	https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D9%88%D9%8A%D8%A9_%D8%A3%D9%88%D9%84%D8%A7%D8%AF_%D8%B3%D9%87%D9%8A%D9%84
+312	314	Wikipedia	travel_geography	2026-12-09	https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D9%88%D9%8A%D8%A9_%D8%A3%D9%88%D9%84%D8%A7%D8%AF_%D8%B3%D9%87%D9%8A%D9%84
+313	315	Wikipedia	travel_geography	2026-12-09	https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D9%88%D9%8A%D8%A9_%D8%A3%D9%88%D9%84%D8%A7%D8%AF_%D8%B3%D9%87%D9%8A%D9%84
+314	316	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9_%D8%B3%D8%B9%D8%AF%D8%A7%D9%86%D8%A9
+315	317	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9_%D8%B3%D8%B9%D8%AF%D8%A7%D9%86%D8%A9
+316	318	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D8%B1_%D9%85%D8%B1%D9%88
+317	319	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D8%B1_%D9%85%D8%B1%D9%88
+318	320	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%B3%D8%A8%D8%B1_%D9%85%D8%B1%D9%88
+319	321	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3_(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)
+320	322	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3_(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)
+321	323	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3_(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)
+322	324	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3_(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)
+323	325	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D8%A8%D9%88%D8%B3%D9%8A%D8%B1%D9%8A%D8%B3_(%D8%A3%D9%81%D8%B1%D9%88%D8%AF%D9%8A%D8%AA%D9%88%D8%A8%D9%88%D9%84%D9%8A%D8%B3)
+324	326	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D9%86%D9%81%D8%B1%D9%88%D8%B3%D9%8A
+325	327	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D9%86%D9%81%D8%B1%D9%88%D8%B3%D9%8A
+326	328	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D9%86%D9%81%D8%B1%D9%88%D8%B3%D9%8A
+327	329	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D9%86%D9%81%D8%B1%D9%88%D8%B3%D9%8A
+328	330	Wikipedia	travel_geography	2026-10-14	https://ar.wikipedia.org/wiki/%D9%86%D9%81%D8%B1%D9%88%D8%B3%D9%8A
+329	331	Wikipedia	travel_geography	2026-07-06	https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D9%83%D8%B1%D8%AF%D9%81%D8%A7%D9%86_(%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6)
+330	332	Wikipedia	travel_geography	2026-07-06	https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D9%83%D8%B1%D8%AF%D9%81%D8%A7%D9%86_(%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6)
+331	333	Wikipedia	travel_geography	2026-07-06	https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D9%83%D8%B1%D8%AF%D9%81%D8%A7%D9%86_(%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6)
+332	334	Wikipedia	travel_geography	2026-07-06	https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D9%83%D8%B1%D8%AF%D9%81%D8%A7%D9%86_(%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6)
