@@ -1,5 +1,5 @@
 wild2max: words wrong %, only the gold word judged (3000 items)
-                        ChatGPT     Children         News       Novels       Poetry           UN          all  not found
+                        Chatbot     Children         News       Novels       Poetry           UN          all  not found
 js-b9h                      9.6          5.8          9.0         11.2         25.2         12.8         12.3          0
 js-b9h+j                    8.8          5.6          9.0         10.6         25.2         12.6         12.0          0
 js-b9g+j                    8.8          5.6          9.0         10.6         25.2         12.6         12.0          0
