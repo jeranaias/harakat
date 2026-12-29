@@ -25,7 +25,7 @@ Transform Harakat into a showcase-worthy project for resume/portfolio.
 
 **Target badges:**
 ```markdown
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![DER: 2.29%](https://img.shields.io/badge/DER-2.29%25-brightgreen.svg)]()
 [![Quran: 99.997%](https://img.shields.io/badge/Quran-99.997%25-gold.svg)]()
