@@ -11,7 +11,7 @@
   </picture>
 </h1>
 
-<p align="center"><b>Harakat</b> writes the short-vowel marks on Arabic text, in a web page or in Node, with a 1.15&nbsp;MB model — the smallest on the scoreboard.</p>
+<p align="center"><b>Harakat</b> writes the short-vowel marks on Arabic text, in a web page or in Node, with a 1.15&nbsp;MB model: the smallest of the 25 systems on our <a href="SCOREBOARD.md">scoreboard</a>, and the one that makes the fewest mistakes on text from 2026.</p>
 
 <p align="center">
   <a href="https://github.com/jeranaias/harakat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jeranaias/harakat/actions/workflows/ci.yml/badge.svg"></a>
@@ -72,7 +72,7 @@ The share of words with at least one wrong mark, the ending included. Lower is b
 <!-- end -->
 
 <!-- table: stand -->
-| Test | Harakat (1.1 MB) | Best other under 10 MB | Best other of any size | Kind of text |
+| Test | Harakat (1.15 MB) | Best other under 10 MB | Best other of any size | Kind of text |
 | --- | --: | --- | --- | --- |
 | **2026 test** | **4.1** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
 | **WikiNews 2024** | **5.0** | BARQ 6.2 | Nutq 5.5 ≈ | news |
@@ -88,9 +88,9 @@ The share of words with at least one wrong mark, the ending included. Lower is b
 
 <!-- table: short -->
 - We ran 24 other systems, every open one that we found and could run, on the same tests, and counted them with the same program.
-- **Smaller than Harakat:** no systems (the next smallest that we ran is 1.17 MB).
-- **Under 10 MB:** 14 systems. On the eight tests that are not old books, none is ahead of Harakat. On eight of them Harakat is ahead of all.
-- **Of any size,** on the same eight tests: none is ahead.
+- **Size:** Harakat is the smallest of the 25. The next is Abdelsattar BiGRU, small, 1.17 MB, with 14.2% of the words of the 2026 test wrong against 4.1%.
+- **Under 10 MB:** 14 systems. Harakat is ahead of all of them on all eight tests that are not old books.
+- **Of any size,** on the same eight tests: none is ahead. Nutq (23.0 MB) has the lower figure on WikiNews 2014, 5.6% against 6.0%, but the difference is within chance.
 - **Old books:** here others do better, five of them on the classical part of SadeedDiac-25 and six of them on Fadel's test.
 <!-- end -->
 
@@ -98,7 +98,7 @@ The share of words with at least one wrong mark, the ending included. Lower is b
 - **[CLAIMS.md](CLAIMS.md)**: what we claim, how to check each claim, and what we do not claim.
 - **[RESULTS.md](RESULTS.md)**: how each test was made and reviewed, the lab's other measurements, and what the training text shares with the tests.
 
-Harakat ran with its default options (rules and guard on, see below) and the Quran lookup off; the others as their makers publish them, without our rules. Two public tests are left out: ClArTTS, because the book it reads is in the training text, and the news of the Arabic Speech Corpus, because about 5 words in 100 of its key are wrong (RESULTS.md has the numbers). The model before this one got 5.1% of the words of the 2026 test wrong; RESULTS.md compares the two on every test. On old books, part of what this model gained on it may come from classical books that its training text shares with those tests; RESULTS.md gives the figures.
+Harakat ran with its default options (rules and guard on, see below) and the Quran lookup off; the others as their makers publish them, without our rules. Two public tests are left out: ClArTTS, because the book it reads is in the training text, and the news of the Arabic Speech Corpus, because about 5 words in 100 of its key are wrong (RESULTS.md has the numbers). RESULTS.md also compares this model with the one before it.
 
 ## Using the engine
 
@@ -173,7 +173,7 @@ In short; the details are in [RESULTS.md](RESULTS.md).
 - A word counts as wrong if any of its marks is wrong, the ending included. Where a key allows two writings, either counts.
 - Letters a key leaves bare are not judged. Where the public keys disagree with one another (the sukun or the connecting vowel before a joining alef, and where the article's helping kasra is written), both writings count, for every system.
 - The 2026 test was made for this project from text published in 2026. Its key was marked by an AI and locked with SHA-256 before any system ran. A person checked a random sample of 100 of its words: the author, who taught Arabic at the Defense Language Institute (DLI), found 99 right. Key v1.1 came later, from a blind review of every word where the systems and the key disagreed. Both keys are reported.
-- The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out. Most of them were also the lab's development tests: the last change to the engine, worth 0.08 points, was chosen on them.
+- The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out. The lab knew how its earlier models did on all of these tests when it planned this one ([CLAIMS.md](CLAIMS.md#what-a-sceptic-should-ask) says more).
 - A system that has seen the text of a test has no place on it: libtashkeel on WikiNews 2014, for example. SCOREBOARD.md names them all.
 - Where others published figures for a test, every system is also counted with the program that made them. That is every test made by others but PADT. Our copies of those programs are compared with the originals on every change.
 
@@ -199,8 +199,8 @@ The training itself cannot be repeated from this repository: the training code a
 - **Code**: the Apache License 2.0, see [LICENSE](LICENSE). Whoever passes Harakat on, changed or not, passes on the credit in [NOTICE](NOTICE) with it.
 - **Model** (`engine/harakat.bin`): under the same Apache 2.0 licence.
 - **The earlier Python package** (version 3.5.1 and before, in [legacy/](legacy/) and [examples/](examples/)): MIT, see [legacy/LICENSE](legacy/LICENSE). Until 30 December 2026 the whole repository was under MIT.
-- **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0), fully marked lines from Arabic Wikipedia and Wiktionary (CC BY-SA 4.0), and lines from Arabic Wikisource (CC BY-SA 4.0; text by the Arabic Wikisource contributors). The model learned from those lines and from marks that larger teacher models, built on CAMeLBERT-Mix (Apache-2.0), wrote on the web text and on the Wikisource lines that were not fully marked. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
-- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines. Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share a run of 8 words with Tashkeela when punctuation counts (344 when only letters count, as in SCOREBOARD.md).
+- **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0); lines from Arabic Wikipedia, Wiktionary and Wikisource (CC BY-SA 4.0; text by the contributors of each); and the grammar of Sibawayh, in the edition of the [Kitab project](https://github.com/sibawayhi/kitab) (CC0). The model learned from marks that larger models of the lab, built on CAMeLBERT-Mix (Apache-2.0), wrote on them, and in earlier stages also from the marks that fully marked lines carry themselves. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
+- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. [RESULTS.md](RESULTS.md#training-text-and-the-tests) counts, test by test, the lines that stand in the training text of this model and of those that it grew from.
 - **The 2026 test**: CC BY-SA 4.0, with the source of every line; see [bench/fresh-2026/README.md](bench/fresh-2026/README.md).
 - **Quran text**: the Tanzil Project, CC BY 3.0; see the last section.
 

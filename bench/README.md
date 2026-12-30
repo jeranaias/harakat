@@ -5,7 +5,7 @@ How the numbers on our pages are made, and how to make them again. Everything ne
 | Program | What it does |
 |---|---|
 | [`check.py`](check.py) | marks the public tests with the engine in this repository, counts the mistakes and compares every count with the published one; `--wasm` does it with the WebAssembly network of the demo page ([`mark_page.mjs`](mark_page.mjs)), about ten times as fast; `--write` publishes new ones |
-| [`scoreboard.py`](scoreboard.py) | makes the tables of [SCOREBOARD.md](../SCOREBOARD.md), [README.md](../README.md) and [CLAIMS.md](../CLAIMS.md) from the counts, and works out every claim; `--check` only compares |
+| [`scoreboard.py`](scoreboard.py) | makes the tables of [SCOREBOARD.md](../SCOREBOARD.md), [README.md](../README.md), [CLAIMS.md](../CLAIMS.md) and [RESULTS.md](../RESULTS.md) and the numbers on the demo page from the counts, and works out every claim; `--check` only compares |
 | [`rivals.py`](rivals.py) | runs the other systems, each as its makers publish it, and counts them the same way. These are other people's programs: read them first, or let the workflow "Run the other systems" do it on GitHub's machines |
 | [`check_scorers.py`](check_scorers.py) | compares our copies of other people's scorers with their own programs, line by line |
 | [`overlap.py`](overlap.py) | finds the test lines that stand in the training text that the CATT authors published |
@@ -30,32 +30,34 @@ One file a system, made by `check.py` (Harakat) and `rivals.py` (the others). Fo
 
 ## results/
 
-The logs behind every number in README.md and RESULTS.md, copied from the lab. Each is a plain table; the systems' names are explained at the end of RESULTS.md.
+The lab's own counts and logs, behind the numbers in RESULTS.md that `check.py` and `rivals.py` do not make. In the logs the systems have the names that the end of RESULTS.md explains.
 
 | File | What it holds |
 |---|---|
-| `exam-c7nbq.txt` | Harakat as in `engine/` (`js-c7nbq-lead+j`), the same model without the empty sign before a line (`js-c7nbq+j`), the previous model (`js-b9h+j`) and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
+| `lab.json` | for the model in `engine/`: the rows of RESULTS.md that only the lab can count, and the test lines that stand in the text of each stage of its training |
+| `lab-models.json` | the counts of the lab's models that are not released |
+| `harakat-c7nbq.json` | the counts of the model before this one, in the form of `scores/` |
+| `exam-c7nbq.txt` | the model before this one (`js-c7nbq-lead+j`), the same without the empty sign before a line (`js-c7nbq+j`), the model before that (`js-b9h+j`) and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
 | `exam-fresh-2026v11-c7nbq.txt` | the same four on the 2026 test, key v1.1 |
-| `wild2max-score-c7nbq.txt` | Wild2MaxDiacs, words wrong by kind of writing |
-| `varied-c7nbq.txt` | the everyday web text with every writing the key lists, words wrong by kind of page |
-| `wild2max-leak-c7nbq.json` | the Wild2MaxDiacs sentences that share a run of 8 words with the lab's training materials, and the scores without them |
-| `fresh-report-c7nbq.txt` | the 2026 test (key v1.0, every writing) by publisher and kind of text, and without the lines that share a run of 8 words with the lab's training materials |
-| `bootstrap-c7nbq.txt` | this model against the previous one, line by line: the difference in words wrong, with a 95% range |
+| `wild2max-score-c7nbq.txt`, `varied-c7nbq.txt` | the same four: Wild2MaxDiacs by kind of writing; the everyday web text, every writing, by kind of page |
 | `first-word-c7nbq.txt` | the empty sign before a line: words wrong at the start of a line and over all words, with and without it |
-| `overlap-c7nbq.txt` | the test lines that this model's training text touches |
-| `exam-b9h.txt` | the previous model (`js-b9h+j`), the same model in other forms, an earlier lab model and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
-| `exam-fresh-2026v11-b9.txt` | the previous model, earlier lab models and rawi-ensemble on the 2026 test, key v1.1 |
-| `wild2max-score-b9h.txt` | the previous model on Wild2MaxDiacs, words wrong by kind of writing |
-| `varied-b9h.txt` | the previous model on the everyday web text with every writing the key lists, words wrong by kind of page |
-| `wild2max-leak-b9.json` | the Wild2MaxDiacs sentences that share a run of 8 words with the training text, and the scores without them (the previous model without the guard) |
-| `exam-b9nbq-packed.txt` | the previous model without the guard, run by the lab's Python code, with WikiNews 2014 and all of SadeedDiac-25's classical part |
-| `exam-fresh-2026.txt`, `exam-fresh-2026v11.txt` | every system on the 2026 test, key v1.0 and key v1.1 |
-| `fresh-report.txt` | the 2026 test as first scored (key v1.0, earlier lab models): by publisher and kind of text, and without the lines that share a run of 8 words with the training materials |
+| `bootstrap-c7nbq.txt`, `fresh-report-c7nbq.txt`, `overlap-c7nbq.txt`, `wild2max-leak-c7nbq.json` | `c7nbq` against `b9nbq` line by line; on the 2026 test by publisher and kind of text; and the test lines that its training text touches |
+| `exam-b9h.txt`, `exam-fresh-2026v11-b9.txt`, `wild2max-score-b9h.txt`, `varied-b9h.txt`, `wild2max-leak-b9.json`, `exam-b9nbq-packed.txt` | the same for `b9nbq` and earlier lab models |
+| `exam-fresh-2026.txt`, `exam-fresh-2026v11.txt` | every system on the 2026 test, key v1.0 and key v1.1, as the lab ran them |
+| `fresh-report.txt` | the 2026 test as first scored (key v1.0, earlier lab models) |
 | `exam-wild2max.txt` | every system on Wild2MaxDiacs |
 | `exam-sadeed-classic-clean.txt` | every system on SadeedDiac-25's classical part, all of it and the lines that share no run of 8 words with Tashkeela |
 | `quran-test.txt` | the output of `node engine/test_quran.mjs engine/quran-simple.txt` |
 
-The rows for ClArTTS were taken out of `exam-b9h.txt` and `exam-b9nbq-packed.txt`, and the logs of this model were made without it: the book that test reads is in the training text. In the four Wild2MaxDiacs files, the kind of writing that the test names after the chatbot that wrote it is labelled `Chatbot`. Nothing else in the logs was changed.
+## A new model
+
+1. Put the new `harakat.bin` into `engine/` and `docs/`. Copy `scores/harakat.json` to `results/harakat-<run>.json`, and name that file at `BEFORE` in `scoreboard.py`.
+2. `python bench/check.py --all --write` counts it on every test, and `python bench/check.py --all --wasm` must then find the same counts.
+3. Write `results/lab.json` for it: `scoreboard.py --check` fails until that file names the new model and every row in RESULTS.md agrees with it.
+4. `python bench/scoreboard.py` fills every table and every number about the model, in the pages and on the site. Read what it changed: a claim that no longer holds is an error.
+5. Bring *What was measured* and *Where the text comes from* in RESULTS.md up to date by hand.
+
+The rows for ClArTTS were taken out of `exam-b9h.txt` and `exam-b9nbq-packed.txt`, and the later logs were made without it: the book that test reads is in the training text. In the four Wild2MaxDiacs files, the kind of writing that the test names after the chatbot that wrote it is labelled `Chatbot`. Nothing else in the logs was changed.
 
 ## fresh-2026/
 

@@ -18,7 +18,7 @@ Harakat against every other system that we found, on every public test that we c
 ## In short
 
 <!-- table: stand -->
-| Test | Harakat (1.1 MB) | Best other under 10 MB | Best other of any size | Kind of text |
+| Test | Harakat (1.15 MB) | Best other under 10 MB | Best other of any size | Kind of text |
 | --- | --: | --- | --- | --- |
 | **2026 test** | **4.1** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
 | **WikiNews 2024** | **5.0** | BARQ 6.2 | Nutq 5.5 ≈ | news |
@@ -34,9 +34,9 @@ Harakat against every other system that we found, on every public test that we c
 
 <!-- table: short -->
 - We ran 24 other systems, every open one that we found and could run, on the same tests, and counted them with the same program.
-- **Smaller than Harakat:** no systems (the next smallest that we ran is 1.17 MB).
-- **Under 10 MB:** 14 systems. On the eight tests that are not old books, none is ahead of Harakat. On eight of them Harakat is ahead of all.
-- **Of any size,** on the same eight tests: none is ahead.
+- **Size:** Harakat is the smallest of the 25. The next is Abdelsattar BiGRU, small, 1.17 MB, with 14.2% of the words of the 2026 test wrong against 4.1%.
+- **Under 10 MB:** 14 systems. Harakat is ahead of all of them on all eight tests that are not old books.
+- **Of any size,** on the same eight tests: none is ahead. Nutq (23.0 MB) has the lower figure on WikiNews 2014, 5.6% against 6.0%, but the difference is within chance.
 - **Old books:** here others do better, five of them on the classical part of SadeedDiac-25 and six of them on Fadel's test.
 <!-- end -->
 
@@ -71,7 +71,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 | [Mishkala](https://huggingface.co/flokymind/mishkala) | 160 | 23.51 | 23.18 | 23.68 | 23.60 | 24.11 | 19.77 | 23.87 | 17.82 | 5.88 | 8.19 |
 | [arabic-diacritizer](https://github.com/Z-Mahmood/arabic-diacritizer-public-release) | 48.1 | 30.08 | 30.21 | 31.39 | 31.05 | 29.88 | 26.28 | 29.70 | 20.27 | 8.82 | 4.83 ▲ |
 | [Horse Tashkeel](https://www.npmjs.com/package/@2008-horse/horse-tashkeel) | 3.65 | 38.99 | 36.47 | 41.08 | 40.76 | 41.91 | 33.36 | 30.95 | 39.08 | 45.51 | 45.93 |
-| [Shakkala, 8-bit copy by text2tashkeel](https://github.com/Barqawiz/Shakkala) | 10.1 | 48.08 | 41.29 | 49.30 | 49.15 | 39.05 | 38.74 | 36.39 | 34.02 | 31.64 | 35.52 |
+| [Shakkala, 8-bit copy by text2tashkeel](https://github.com/Barqawiz/Shakkala) | 10.1 | 46.57 | 39.28 | 47.88 | 47.58 | 37.11 | 37.02 | 34.36 | 32.11 | 29.79 | 33.72 |
 <!-- end -->
 
 <!-- table: in letters -->
@@ -104,7 +104,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 | [Mishkala](https://huggingface.co/flokymind/mishkala) | 160 | 8.78 | 8.03 | 9.41 | 9.25 | 10.58 | 7.44 | 9.16 | 6.94 | 2.69 | 4.36 |
 | [arabic-diacritizer](https://github.com/Z-Mahmood/arabic-diacritizer-public-release) | 48.1 | 11.65 | 10.34 | 12.34 | 12.10 | 12.42 | 10.00 | 11.11 | 7.99 | 3.46 | 1.89 |
 | [Horse Tashkeel](https://www.npmjs.com/package/@2008-horse/horse-tashkeel) | 3.65 | 14.44 | 12.61 | 15.78 | 15.49 | 18.74 | 12.82 | 11.63 | 15.21 | 20.65 | 20.92 |
-| [Shakkala, 8-bit copy by text2tashkeel](https://github.com/Barqawiz/Shakkala) | 10.1 | 23.24 | 15.41 | 24.95 | 24.70 | 16.83 | 17.37 | 13.96 | 13.83 | 18.66 | 22.91 |
+| [Shakkala, 8-bit copy by text2tashkeel](https://github.com/Barqawiz/Shakkala) | 10.1 | 22.68 | 14.68 | 24.36 | 24.09 | 16.09 | 16.67 | 13.14 | 13.07 | 18.03 | 22.31 |
 
 </details>
 <!-- end -->
@@ -165,7 +165,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 
 **Why they are ahead**
 
-- **Tashkeel-v3**: a language model with 172 million weights (MARBERTv2), trained further on marked text; 275 times our size. ([source](https://huggingface.co/gyoom-sa/Tashkeel-v3))
+- **Tashkeel-v3**: a language model with 172 million weights (MARBERTv2), trained further on marked text; 600 times our size. ([source](https://huggingface.co/gyoom-sa/Tashkeel-v3))
 - **HAT-803M**: a language model with 803 million weights, trained on classical text; 640 times our size. ([source](https://huggingface.co/nizarun/HAT-Tashkeel-803M))
 - **ichkil**: learned from Tashkeela, Shamela and hadith, the same books as these tests, without the test lines; 9 times our size. ([source](https://huggingface.co/ichkil/ichkil))
 - **BARQ**: a list of 372,859 marked words, grammar rules and a small network; what it learned from is not stated. ([source](https://github.com/PlanetBlindTech/barq))
@@ -200,7 +200,7 @@ We could not run these systems, so these are their makers' figures, or those of 
 
 - **QCRI 2025**: learned from 4.7 million words marked by professionals, licensed from a company (RDI), and from 4.6 million words of news that an earlier model of theirs marked; the institute also made this test and its scorer. The model is not published. By our calculation it has about 22 million weights.
 - **CAMeL Lab CT++**: it is given the marks that the writer had put on the word, which Harakat never sees, and it needs a morphological database that the LDC sells.
-- **Tashkeel-v4**: a language model with 172 million weights (MARBERTv2), trained further on Sadeed's edition of Tashkeela and on the author's own text; 275 times our size. We could not check it: the model is behind a form that asks for a name and allows research only.
+- **Tashkeel-v4**: a language model with 172 million weights (MARBERTv2), trained further on Sadeed's edition of Tashkeela and on the author's own text; 600 times our size. We could not check it: the model is behind a form that asks for a name and allows research only.
 - **Claude 3.7 Sonnet**: a large closed model, asked over the internet. The modern half of this test was first marked by a language model and then corrected by people.
 - **GPT-4**: a large closed model. This row contradicts itself in the paper: with the word endings left out it has more words wrong (10.93), not fewer.
 - **SUKOUN**: a language model (BERT) that learned from Tashkeela; not published.
@@ -211,19 +211,33 @@ We could not run these systems, so these are their makers' figures, or those of 
 - **Fadel and others 2019**: the makers of this test; learned from its training half.
 <!-- end -->
 
-### Private lab reference models (weights not released)
+### The lab's models that are not released
 
-The counts below come from the lab's larger private teacher networks (`t4nb_soup`, 487 MB, and the dual ensemble `t3nb + t4nb_soup`, built on unfrozen CAMeLBERT-Mix with a character tower) and two larger student tiers distilled from them (`v11_full_q7`, 1.91 MB, and `v11_champ_q4g`, 2.52 MB). Like the shipped 1.15 MB model, none of them used Tashkeela (GPL), any non-commercial corpus, or any line sharing 8 words (or a 4-to-7-word short line, or a 4-word Quran span) with any of the tests. Because the teacher weights are kept private in the lab, these rows stand outside the open rankings above, for reference only (`bench/score.py`, % of words wrong):
+Harakat learned to write what larger networks of the lab, its teachers, write. Here are two of them and three other small networks that learned from them, counted with the same programs. They stay in the lab, so nobody can check these rows from outside, and they stand outside every ranking on this page.
 
-| Model (status) | Size | 2026 (v1.0 / v1.1) | WikiNews 2024 | WikiNews 2014 | WikiNewsMax | Wild2Max | PADT | CATT | Sadeed modern | Sadeed old | Fadel |
+<!-- table: lab -->
+| Model | MB | 2026 | Wiki News 2024 | Wiki News 2014 | Wiki News Max | Wild2 Max | PADT | CATT | Sadeed modern | Sadeed old | Fadel |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| **Harakat (`v11_micro_q7`, shipped in `engine/`)** | **1.15 MB** | **4.13 / 3.72** | **5.03** | **5.98** | **5.98** | **11.00** | **5.99** | **8.59** | **6.05** | **5.13** | **5.54** |
-| Harakat `v11_full_q7` (6L Base-7 student, lab tier) | 1.91 MB | 3.89 / 3.48 | 4.98 | 5.91 | 5.90 | 10.20 | 6.15 | 8.39 | 5.84 | 4.97 | 5.27 |
-| Harakat `v11_champ_q4g` (6L 4-bit student, lab tier) | 2.52 MB | 3.76 / 3.32 | 5.00 | 5.74 | 5.72 | 10.30 | 5.96 | 8.35 | 5.84 | 4.72 | 5.10 |
-| Harakat Lab `t4nb_soup` (private single teacher) | 487 MB | 3.85 / 3.39 | 4.73 | 5.78 | 5.65 | 9.77 | 5.68 | 8.31 | 5.29 | 3.82 | 4.10 |
-| **Harakat Lab `t4_super_ensemble` (private dual teacher)** | *private* | **3.77 / 3.34** | **4.64** | **5.72** | **5.65** | **9.90** | **5.69** | **8.19** | **5.41** | **3.81** | **4.04** |
+| **Harakat** | 1.15 | **4.13** | **5.03** | **5.98** | **5.98** | **11.00** | **5.99** | **8.59** | **6.05** | **5.13** | **5.54** |
+| A smaller student | 0.92 | 5.54 | 6.87 | 8.04 | 8.05 | 14.57 | 7.67 | 10.52 | 8.34 | 6.53 | 6.78 |
+| A larger student | 1.91 | 3.89 | 4.98 | 5.91 | 5.90 | 10.20 | 6.15 | 8.39 | 5.84 | 4.97 | 5.27 |
+| The largest student | 2.52 | 3.76 | 5.00 | 5.74 | 5.72 | 10.30 | 5.96 | 8.35 | 5.84 | 4.72 | 5.10 |
+| The teacher | 487 | 3.85 | 4.73 | 5.78 | 5.65 | 9.77 | 5.68 | 8.31 | 5.29 | 3.82 | 4.10 |
+| Two teachers together | 975 | 3.77 | 4.64 | 5.72 | 5.65 | 9.90 | 5.69 | 8.19 | 5.41 | 3.81 | 4.04 |
 
-Counted with other groups' programs, the private teacher `t4nb_soup` / `t4_super_ensemble` reaches **2.97% / 1.06%** (words / letters wrong) on WikiNews 2024 and **3.48% / 0.95%** on WikiNews 2014 with QCRI's program, **7.26%** on WikiNewsMax and **11.60%** on Wild2MaxDiacs with CAMeL Lab's program, **5.50% / 1.56%** on SadeedDiac-25 and **10.81% / 2.96%** on CATT with Sadeed's program, and **8.80% / 2.60%** on Fadel's test with Fadel's program. On the classical lines that share no 8-word run with Tashkeela's training text (`bench/overlap.py`), `t4nb_soup` reaches **4.09%** on SadeedDiac-25 classical (only Tashkeel-v3 ahead among the 24 systems) and `t4_super_ensemble` reaches **4.33%** on Fadel's test.
+Counted with other people's programs, beside the best figure of anybody else, published or run by us (% of words wrong):
+
+| Test | Counted with | Harakat | The teacher | Two teachers | Best of the others |
+| --- | --- | --: | --: | --: | --- |
+| WikiNews 2024 | QCRI's program | 3.30 | 2.97 | 2.98 | 2.70, QCRI 2025 |
+| WikiNews 2014 | QCRI's program | 3.99 | 3.48 | 3.52 | 3.12, QCRI 2025 |
+| WikiNews 2014, one writing | QCRI's program | 4.35 | 3.86 | 3.93 | 3.61, QCRI 2025 |
+| WikiNewsMax | CAMeL Lab's program | 7.49 | 7.28 | 7.26 | 8.72, BARQ |
+| Wild2MaxDiacs | CAMeL Lab's program | 12.63 | 11.60 | 11.70 | 11.10, CAMeL Lab CT++ |
+| CATT | Sadeed's program | 11.09 | 10.90 | 10.81 | 10.37, Tashkeel-v4 |
+| SadeedDiac-25 | Sadeed's program | 6.43 | 5.50 | 5.54 | 4.67, Claude 3.7 Sonnet |
+| Fadel's test | Fadel's program | 10.26 | 8.85 | 8.80 | 3.34, SUKOUN |
+<!-- end -->
 
 ## Counted with other people's programs
 
@@ -262,7 +276,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 | 22 | Mishkala | 160 | 15.94 | 5.19 | our run |
 | 23 | arabic-diacritizer | 48.1 | 22.07 | 7.10 | our run |
 | 24 | Horse Tashkeel | 3.65 | 26.51 | 8.35 | our run |
-| 25 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 30.77 | 10.77 | our run |
+| 25 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 29.59 | 10.19 | our run |
 
 </details>
 
@@ -308,7 +322,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 | 31 | Shakkala |  | 27.43 | 7.91 | its output, published by the CATT authors |
 | 32 | Horse Tashkeel | 3.65 | 31.60 | 9.21 | our run |
 | 33 | Mishkal |  | 36.27 | 10.65 | its output, published by the CATT authors |
-| 34 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 39.60 | 16.14 | our run |
+| 34 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 38.76 | 15.78 | our run |
 
 </details>
 
@@ -358,7 +372,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 | 35 | Shakkala |  | 27.69 | 7.92 | its output, published by the CATT authors |
 | 36 | Horse Tashkeel | 3.65 | 31.83 | 9.21 | our run |
 | 37 | Mishkal |  | 36.53 | 10.62 | its output, published by the CATT authors |
-| 38 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 39.83 | 16.16 | our run |
+| 38 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 38.99 | 15.79 | our run |
 
 </details>
 
@@ -400,7 +414,7 @@ The CATT authors' program: one accepted writing, and every letter is judged, als
 | 27 | Horse Tashkeel | 3.65 | 43.48 | 11.05 | our run |
 | 28 | Alkhalil |  | 43.69 | 12.75 | its output, published by the CATT authors |
 | 29 | Multilevel diacritizer |  | 45.06 | 12.47 | its output, published by the CATT authors |
-| 30 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 52.23 | 21.46 | our run |
+| 30 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 50.39 | 20.97 | our run |
 | 31 | Command R+ |  | 53.80 | 21.40 | its output, published by the CATT authors |
 | 32 | Mishkal |  | 54.18 | 15.28 | its output, published by the CATT authors |
 | 33 | Farasa |  | 69.53 | 19.63 | its output, published by the CATT authors |
@@ -439,7 +453,7 @@ CAMeL Lab's program: a word is right only if every mark is as in the key; it doe
 | 22 | Horse Tashkeel | 3.65 | 38.09 |  | our run |
 | 23 | Abdelsattar BiLSTM, medium | 4.29 | 38.92 |  | our run |
 | 24 | Abdelsattar BiGRU, small | 1.17 | 40.98 |  | our run |
-| 25 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 48.27 |  | our run |
+| 25 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 46.58 |  | our run |
 
 </details>
 
@@ -471,7 +485,7 @@ CAMeL Lab's program: a word is right only if every mark is as in the key; it doe
 | 19 | Rawi v2, 8-bit | 2.47 | 30.17 |  | our run |
 | 20 | arabic-diacritizer | 48.1 | 32.17 |  | our run |
 | 21 | libtashkeel | 4.79 | 34.40 |  | our run |
-| 22 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 42.37 |  | our run |
+| 22 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 39.73 |  | our run |
 | 23 | Horse Tashkeel | 3.65 | 43.27 |  | our run |
 | 24 | Abdelsattar BiLSTM, large | 15.9 | 43.30 |  | our run |
 | 25 | Abdelsattar BiLSTM, medium | 4.29 | 45.33 |  | our run |
@@ -512,7 +526,7 @@ The CATT authors' program: one accepted writing, and every letter is judged, als
 | 24 | Command R+ |  | 48.37 | 13.24 | its output, published by the CATT authors |
 | 25 | Deep Diacritization D3 |  | 49.42 | 13.31 | its output, published by the CATT authors |
 | 26 | Shakkala |  | 50.39 | 13.49 | its output, published by the CATT authors |
-| 27 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 52.32 | 14.11 | our run |
+| 27 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 50.41 | 13.50 | our run |
 | 28 | Alkhalil |  | 53.42 | 14.23 | its output, published by the CATT authors |
 | 29 | Abdelsattar BiLSTM, large | 15.9 | 53.76 | 13.38 | our run |
 | 30 | Abdelsattar BiLSTM, medium | 4.29 | 55.07 | 13.89 | our run |
@@ -558,10 +572,10 @@ Sadeed's program: one accepted writing; it leaves out the letters that the key l
 | 25 | arabic-diacritizer | 48.1 | 33.81 | 10.72 | our run |
 | 26 | Deep Diacritization D3 |  | 36.89 | 11.40 | its output, published by the CATT authors |
 | 27 | Abdelsattar BiLSTM, large | 15.9 | 37.46 | 10.48 | our run |
-| 28 | Shakkala |  | 38.05 | 11.72 | its output, published by the CATT authors |
-| 29 | Command R+ |  | 38.54 | 12.63 | its output, published by the CATT authors |
-| 30 | Abdelsattar BiLSTM, medium | 4.29 | 38.97 | 11.13 | our run |
-| 31 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 40.28 | 12.47 | our run |
+| 28 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 38.05 | 11.72 | our run |
+| 29 | Shakkala |  | 38.05 | 11.72 | its output, published by the CATT authors |
+| 30 | Command R+ |  | 38.54 | 12.63 | its output, published by the CATT authors |
+| 31 | Abdelsattar BiLSTM, medium | 4.29 | 38.97 | 11.13 | our run |
 | 32 | Sakhr |  | 41.60 | 11.12 | its output, published by the CATT authors |
 | 33 | Abdelsattar BiGRU, small | 1.17 | 42.59 | 12.43 | our run |
 | 34 | Alkhalil |  | 42.83 | 12.71 | its output, published by the CATT authors |
@@ -606,8 +620,8 @@ Sadeed's program: one accepted writing; it leaves out the letters that the key l
 | 26 | Tashkeel Kitab (a font) | 1.87 | 24.96 | 7.56 | our run |
 | 27 | Abdelsattar BiLSTM, large | 15.9 | 30.51 | 8.72 | our run |
 | 28 | Abdelsattar BiLSTM, medium | 4.29 | 31.83 | 9.20 | our run |
-| 29 | Abdelsattar BiGRU, small | 1.17 | 35.30 | 10.65 | our run |
-| 30 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 35.90 | 16.08 | our run |
+| 29 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 33.66 | 15.40 | our run |
+| 30 | Abdelsattar BiGRU, small | 1.17 | 35.30 | 10.65 | our run |
 | 31 | Horse Tashkeel | 3.65 | 42.88 | 14.69 | our run |
 | 32 | Aya-23-8B |  | 47.49 | 25.63 | [Table 8](https://arxiv.org/abs/2504.21635) |
 
@@ -649,7 +663,7 @@ Fadel's program: one accepted writing, and every letter is judged, also those th
 | 26 | Abdelsattar BiLSTM, medium | 4.29 | 24.77 | 7.23 | our run |
 | 27 | Abdelsattar BiGRU, small | 1.17 | 27.57 | 8.34 | our run |
 | 28 | Tashkeel Kitab (a font) | 1.87 | 27.94 | 9.77 | our run |
-| 29 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 37.79 | 26.01 | our run |
+| 29 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 35.67 | 25.42 | our run |
 | 30 | Horse Tashkeel | 3.65 | 49.82 | 19.09 | our run |
 
 </details>
@@ -685,7 +699,7 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 | 21 | Abdelsattar BiLSTM, medium | 4.29 | 54.33 | 16.39 | our run |
 | 22 | Horse Tashkeel | 3.65 | 55.15 | 16.90 | our run |
 | 23 | Abdelsattar BiGRU, small | 1.17 | 55.69 | 17.03 | our run |
-| 24 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 60.10 | 20.77 | our run |
+| 24 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 58.81 | 20.10 | our run |
 
 </details>
 
@@ -727,7 +741,7 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 | 27 | Horse Tashkeel | 3.65 | 43.48 | 13.45 | our run |
 | 28 | Alkhalil |  | 43.69 | 15.51 | its output, published by the CATT authors |
 | 29 | Multilevel diacritizer |  | 45.06 | 15.15 | its output, published by the CATT authors |
-| 30 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 52.23 | 26.05 | our run |
+| 30 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 50.39 | 25.45 | our run |
 | 31 | Command R+ |  | 53.80 | 25.96 | its output, published by the CATT authors |
 | 32 | Mishkal |  | 54.18 | 18.55 | its output, published by the CATT authors |
 | 33 | Farasa |  | 69.53 | 23.78 | its output, published by the CATT authors |
@@ -767,7 +781,7 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 | 24 | Command R+ |  | 48.55 | 16.13 | its output, published by the CATT authors |
 | 25 | Deep Diacritization D3 |  | 49.40 | 16.14 | its output, published by the CATT authors |
 | 26 | Shakkala |  | 50.37 | 16.37 | its output, published by the CATT authors |
-| 27 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 52.31 | 17.12 | our run |
+| 27 | Shakkala, 8-bit copy by text2tashkeel | 10.1 | 50.39 | 16.38 | our run |
 | 28 | Alkhalil |  | 53.40 | 17.27 | its output, published by the CATT authors |
 | 29 | Abdelsattar BiLSTM, large | 15.9 | 53.76 | 16.20 | our run |
 | 30 | Abdelsattar BiLSTM, medium | 4.29 | 55.06 | 16.82 | our run |
