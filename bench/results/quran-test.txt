@@ -4,12 +4,13 @@ In the name of Allah, the Most Gracious, the Most Merciful.
 الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
 Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
 
-Output of: node engine/test_quran.mjs engine/quran-simple.txt   (run 29 Dec 2026 on the rig, Node 22, engine/quran.js of this branch)
+Output of: node engine/test_quran.mjs engine/quran-simple.txt   (run 29 Dec 2026, Node 25, engine/quran.js of this branch)
 The two verses on the 'elsewhere' lines are listed by the command; they are not copied here.
 
 6236 verses: 6234 exactly, 2 as the same letters stand in another verse, 0 wrong
     elsewhere: (verse text not copied)
     elsewhere: (verse text not copied)
+112 first verses without their basmala, 51 of them shorter than four words: 112 exactly, 0 as the same letters stand in another verse, 0 wrong; typed without hamzas: 0 not exactly
 4 words in a row from 78245 places: 77787 exactly, 458 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece
 5 words in a row from 78244 places: 78007 exactly, 237 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece
 6 words in a row from 78243 places: 78107 exactly, 136 as the same letters stand elsewhere, 0 wrong; typed without hamzas: 11178 tried, 0 not a verbatim piece

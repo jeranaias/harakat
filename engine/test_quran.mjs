@@ -8,7 +8,8 @@
 // Pass mark: nothing wrong. "Wrong" = what comes back is not, word for word, a writing that stands in the Quran with those letters.
 // 1. every verse without marks: back exactly, or (counted) as the same letters stand in another verse
 // 2. every run of 4, 5, 6 and 8 words from every place, without marks: the same test
-// 3. the same runs typed without hamzas (أ إ آ -> ا, ى -> ي, ة -> ه, ئ ؤ -> ي و): back as a verbatim piece of the Quran
+// 3. the first verse of a sura without the basmala that Tanzil's file writes before it: the same test, also typed without hamzas
+// 4. the runs of 2. typed without hamzas (أ إ آ -> ا, ى -> ي, ة -> ه, ئ ؤ -> ي و): back as a verbatim piece of the Quran
 import { readFileSync } from 'node:fs';
 import { Quran, key } from './quran.js';
 
@@ -29,6 +30,19 @@ const verses = text.split('\n').filter((l) => l.trim() && !l.startsWith('#')).ma
   console.log(`${verses.length} verses: ${n.exact} exactly, ${n.elsewhere} as the same letters stand in another verse, ${n.wrong} wrong`); odd.forEach((x) => console.log('   ', x)); fails += n.wrong;
 }
 const fold = (s) => [...strip(s)].map((c) => ({ 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه' }[c] || c)).join('');
+{
+  const n = { exact: 0, elsewhere: 0, wrong: 0 }, S = new Map(), basmala = strip(verses[0]) + ' ';
+  const first = verses.filter((v) => strip(v).startsWith(basmala)).map((v) => v.split(' ').slice(4).join(' '));
+  for (const v of [...first, ...verses]) { const b = strip(v); if (!S.has(b)) S.set(b, new Set()); S.get(b).add(v); }
+  let short = 0, nohamzaBad = 0; const bad = [];
+  for (const v of first) {
+    const r = check(v, strip(v), S); n[r]++; if (v.split(' ').length < 4) short++;
+    if (r === 'wrong') bad.push(v);
+    if (q.apply(fold(v)).text !== v) { nohamzaBad++; bad.push('no hamzas: ' + v); }
+  }
+  console.log(`${first.length} first verses without their basmala, ${short} of them shorter than four words: ${n.exact} exactly, ${n.elsewhere} as the same letters stand in another verse, ${n.wrong} wrong; typed without hamzas: ${nohamzaBad} not exactly`);
+  bad.forEach((x) => console.log('   ', x)); fails += n.wrong + nohamzaBad + (first.length === 112 ? 0 : 1);
+}
 for (const m of [4, 5, 6, 8]) {
   const S = spans(m), F = new Map();
   for (let p = 0; p + m <= q.W.length; p++) { const k = q.K.slice(p, p + m).join(' '); if (!F.has(k)) F.set(k, new Set()); F.get(k).add(q.W.slice(p, p + m).join(' ')); }
@@ -42,6 +56,7 @@ for (const m of [4, 5, 6, 8]) {
   bad.forEach((x) => console.log('   ', x)); fails += n.wrong + nohamzaBad;
 }
 console.log(fails ? `FAILED: ${fails}` : 'PASSED: nothing wrong');
+process.exitCode = fails ? 1 : 0;
 
 // سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
 // Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
