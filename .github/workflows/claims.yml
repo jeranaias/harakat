@@ -10,8 +10,9 @@
 #            in bench/scores/harakat.json. Then every scorer we took from somebody else is compared, line by line, with its
 #            authors' own program.
 #   page     counts every test once more with the WebAssembly network that the demo page runs: the same counts must come out.
-#   pages    makes the tables of SCOREBOARD.md, README.md and CLAIMS.md, the picture and the numbers of the demo page again
-#            from the counts, and works out every claim.
+#   source   builds that network's program again from wasm/src/lib.rs: the same bytes must come out.
+#   pages    makes the tables of SCOREBOARD.md, README.md, CLAIMS.md and RESULTS.md, the picture and the numbers of the demo
+#            page again from the counts, and works out every claim.
 #   overlap  looks for the lines of the tests in the training text that the CATT authors published.
 #
 # The other systems have a workflow of their own, rivals.yml.
@@ -68,6 +69,20 @@ jobs:
         python bench/check.py --all --wasm | tee counts.txt || bad=1
         { echo '```'; cat counts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
         exit ${bad:-0}
+
+  source:
+    name: The demo page's program, built from its source
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v7
+    - run: rustup toolchain install 1.100.1 --profile minimal --target wasm32-unknown-unknown
+    - name: Build it and compare the bytes
+      working-directory: wasm
+      run: |
+        rustc +1.100.1 --edition 2021 --crate-type cdylib -C opt-level=3 -C lto=fat -C codegen-units=1 -C panic=abort -C strip=symbols -C target-feature=+simd128 --target wasm32-unknown-unknown -o "$RUNNER_TEMP/harakat.wasm" src/lib.rs
+        sha256sum "$RUNNER_TEMP/harakat.wasm" harakat.wasm ../docs/harakat.wasm
+        cmp "$RUNNER_TEMP/harakat.wasm" harakat.wasm
+        cmp harakat.wasm ../docs/harakat.wasm
 
   overlap:
     name: Test lines in the training text of others
