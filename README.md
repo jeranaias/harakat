@@ -11,14 +11,14 @@
   </picture>
 </h1>
 
-<p align="center"><b>Harakat</b> writes the short-vowel marks on Arabic text, in a web page or in Node, with a 2.5&nbsp;MB model.</p>
+<p align="center"><b>Harakat</b> writes the short-vowel marks on Arabic text, in a web page or in Node, with a 1.15&nbsp;MB model — the smallest on the scoreboard.</p>
 
 <p align="center">
   <a href="https://github.com/jeranaias/harakat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jeranaias/harakat/actions/workflows/ci.yml/badge.svg"></a>
   <a href="CLAIMS.md"><img alt="Check our claims" src="https://github.com/jeranaias/harakat/actions/workflows/claims.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-0ea5e9"></a>
   <a href="#in-node"><img alt="Tested with Node 22" src="https://img.shields.io/badge/tested%20with-Node%2022-10b981"></a>
-  <a href="engine/"><img alt="Model: 2.5 MB" src="https://img.shields.io/badge/model-2.5%20MB-38bdf8"></a>
+  <a href="engine/"><img alt="Model: 1.15 MB" src="https://img.shields.io/badge/model-1.15%20MB-38bdf8"></a>
   <a href="#quran-quotations-and-the-tanzil-text"><img alt="Quran text: Tanzil" src="https://img.shields.io/badge/Quran%20text-Tanzil-fbbf24"></a>
 </p>
 
@@ -66,32 +66,32 @@ The share of words with at least one wrong mark, the ending included. Lower is b
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/size-dark.svg">
-    <img alt="Chart: the size of 25 systems against their mistakes on the 2026 test. Harakat makes the fewest mistakes, 4.3% of the words; Harakat is number 7 in size, from the smallest. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">
+    <img alt="Chart: the size of 25 systems against their mistakes on the 2026 test. Harakat makes the fewest mistakes, 4.1% of the words; Harakat is number 1 in size, from the smallest. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">
   </picture>
 </p>
 <!-- end -->
 
 <!-- table: stand -->
-| Test | Harakat (2.5 MB) | Best other under 10 MB | Best other of any size | Kind of text |
+| Test | Harakat (1.1 MB) | Best other under 10 MB | Best other of any size | Kind of text |
 | --- | --: | --- | --- | --- |
-| **2026 test** | **4.3** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
-| **WikiNews 2024** | **5.6** | BARQ 6.2 ≈ | Nutq 5.5 ≈ | news |
-| **WikiNews 2014** | **6.3** | BARQ 8.0 | Nutq 5.6 ▲ | news |
-| **WikiNewsMax** | **6.2** | BARQ 7.5 | Nutq 6.2 ≈ | the news of WikiNews 2014 with a newer key |
+| **2026 test** | **4.1** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
+| **WikiNews 2024** | **5.0** | BARQ 6.2 | Nutq 5.5 ≈ | news |
+| **WikiNews 2014** | **6.0** | BARQ 8.0 | Nutq 5.6 ≈ | news |
+| **WikiNewsMax** | **6.0** | BARQ 7.5 | Nutq 6.2 ≈ | the news of WikiNews 2014 with a newer key |
 | **Wild2MaxDiacs** | **11.0** | BARQ 16.9 | HAT-803M 13.3 | chatbot text, children's books, news, novels, poetry, UN documents |
-| **PADT** | **6.4** | BARQ 6.3 ≈ | BARQ 6.3 ≈ | news |
-| **CATT** | **8.7** | BARQ 9.1 ≈ | BARQ 9.1 ≈ | news |
-| **SadeedDiac-25, modern part** | **6.3** | BARQ 9.2 | HAT-803M 7.1 | web articles |
-| **SadeedDiac-25, classical part** | **4.7** | BARQ 4.4 ≈ | Tashkeel-v3 2.7 ▲ | old books |
-| **Fadel's test** | **5.1** | BARQ 4.7 ▲ | Tashkeel-v3 3.0 ▲ | old books |
+| **PADT** | **6.0** | BARQ 6.3 | BARQ 6.3 | news |
+| **CATT** | **8.6** | BARQ 9.1 | BARQ 9.1 | news |
+| **SadeedDiac-25, modern part** | **6.1** | BARQ 9.2 | HAT-803M 7.1 | web articles |
+| **SadeedDiac-25, classical part** | **5.1** | BARQ 4.4 ▲ | Tashkeel-v3 2.7 ▲ | old books |
+| **Fadel's test** | **5.5** | BARQ 4.7 ▲ | Tashkeel-v3 3.0 ▲ | old books |
 <!-- end -->
 
 <!-- table: short -->
 - We ran 24 other systems, every open one that we found and could run, on the same tests, and counted them with the same program.
-- **Smaller than Harakat:** six systems. In our count not one of them is as accurate on any of the ten tests. Fadel's own program puts four of them ahead on Fadel's test.
-- **Under 10 MB:** 14 systems. On the eight tests that are not old books, none is ahead of Harakat. On five of them Harakat is ahead of all; on WikiNews 2024, PADT and CATT, BARQ is level with it.
-- **Of any size,** on the same eight tests: Nutq (23.0 MB) is ahead on WikiNews 2014. Nobody else is ahead anywhere.
-- **Old books:** here others do better, three of them on the classical part of SadeedDiac-25 and five of them on Fadel's test.
+- **Smaller than Harakat:** no systems (the next smallest that we ran is 1.17 MB).
+- **Under 10 MB:** 14 systems. On the eight tests that are not old books, none is ahead of Harakat. On eight of them Harakat is ahead of all.
+- **Of any size,** on the same eight tests: none is ahead.
+- **Old books:** here others do better, five of them on the classical part of SadeedDiac-25 and six of them on Fadel's test.
 <!-- end -->
 
 - **[SCOREBOARD.md](SCOREBOARD.md)**: every system on every test, who beats Harakat, where, by how much and why, with the figures that others published.

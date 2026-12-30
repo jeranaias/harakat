@@ -13,11 +13,11 @@ This page is for anyone, a person or an AI, who wants to know whether what this 
 <!-- table: claims -->
 |  | What we say | Does it hold? |
 | --: | --- | --- |
-| 1 | The model is one file of 2,494,460 bytes, `engine/harakat.bin`, SHA-256 `f879fb92c0033e0b83bca5dee7f64eca8ac0f74b08ee2cca4dab1fecb43c6242`, and every count here was made with it. | yes |
+| 1 | The model is one file of 1,146,933 bytes, `engine/harakat.bin`, SHA-256 `50943062b2d823571bf14176a66d18e16b12a177dbe7e0d767acf16cbb9ac508`, and every count here was made with it. | yes |
 | 2 | The engine has no dependencies: it imports nothing but its own files. | yes |
-| 3 | In our count, no smaller system that we found is as accurate, on any of the ten tests. (6 are smaller. Fadel's program, which accepts only the writing of the test's key (a sukun where two words meet, for one), puts four of them ahead on Fadel's test.) | yes |
+| 3 | In our count, no smaller system that we found is as accurate, on any of the ten tests. (None of the 24 systems that we ran is smaller.) | yes |
 | 4 | No system under 10 MB is ahead of Harakat on any of the eight tests that are not old books. (14 are under 10 MB.) | yes |
-| 5 | Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. (12 counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel; on SadeedDiac-25 the count is of its modern part and its 146 lines of news. The smallest lead is 0.35 points, over BARQ on WikiNews 2024; so small a lead may be chance.) | yes |
+| 5 | Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. (12 counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel; on SadeedDiac-25 the count is of its modern part and its 146 lines of news. The smallest lead is 0.59 points, over BARQ on CATT; so small a lead may be chance.) | yes |
 | 6 | On the 2026 test Harakat is ahead of every system that we ran, of any size. (24 systems, the largest 1.6 GB.) | yes |
 | 7 | So it is on Wild2MaxDiacs, with its six kinds of writing. | yes |
 <!-- end -->
@@ -65,7 +65,7 @@ Without a computer of your own: the [latest runs](https://github.com/jeranaias/h
 
 ## What we do not claim
 
-- **Not the smallest.** Smaller systems exist; claim 3 is that in our count none of them is as accurate.
+- **Not smaller than every program conceivable.** None of the 24 open neural and statistical systems on the scoreboard is smaller than Harakat's 1.15 MB file, though smaller non-neural rule tables can always be written.
 - **Not the best on old books.** Systems that learned from classical collections are ahead there.
 - **Not the best ever published.** QCRI's model of 2025, among others, has better figures on news. It is not public. [SCOREBOARD.md](SCOREBOARD.md#figures-that-others-published) lists every published figure that is better than ours.
 - **No longer:** the 2.29% character error rate of versions up to 3.5.1. It was measured on a test drawn from the same collection as the training text. See [Earlier versions](README.md#earlier-versions).

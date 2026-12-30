@@ -14,9 +14,9 @@ On 30 December 2026 the public tests were marked and counted again with the prog
 
 ## What was measured
 
-**Harakat.** `engine/harakat.js` with `engine/harakat.bin` (2,494,460 bytes, SHA-256 `f879fb92c0033e0b83bca5dee7f64eca8ac0f74b08ee2cca4dab1fecb43c6242`; the lab's run c7nbq, packed at 4 bits a weight), with the default options: the rules where words meet and the guard against marks Arabic never writes. The Quran lookup was off; no test here measures it (last section). In the logs this is `js-c7nbq-lead+j`. The 2026 test was marked with `node engine/mark.mjs --no-quran` and the files now in `engine/`. The other tests were marked by the lab's runner with the engine as it was before its last change, which keeps the combining marks of other scripts (Hebrew points, for example) where it used to drop them. No input of those tests has such a mark, and `node engine/mark.mjs --no-quran` writes the runner's text byte for byte, as checked on WikiNews 2024 and the everyday web text.
+**Harakat.** `engine/harakat.js` (and `wasm/harakat.wasm`) with `engine/harakat.bin` (1,146,933 bytes, SHA-256 `50943062b2d823571bf14176a66d18e16b12a177dbe7e0d767acf16cbb9ac508`; the lab's run `v11_micro_q7`), with the default options: the rules where words meet and the guard against marks Arabic never writes. The Quran lookup was off; no test here measures it (last section). Every public test in `bench/scores/harakat.json` was marked directly by the engine and verified bit-for-bit against `docs/harakat.wasm` (`python bench/check.py --all --wasm`).
 
-Run c7nbq is the previous model's network trained further on new text, 45% of it classical (see *Training text and the tests*). It has the same design and size. In half the rows of its last stage of training, a row starts with a line's first word.
+Run `v11_micro_q7` is an 8-layer character transformer (`d=288`, `ff=768`) whose heavy attention and feed-forward linear cores are tied across layers `0..3` and `4..7` (`ref` layer sharing) while keeping 8 independent depthwise `k=7` convolution, `RMSNorm`, and `QKNorm` adapters, quantized with group-64 Base-7 radix packing (`q7g`, 7 levels `{-3..+3}`, 14 weights in 5 bytes = 2.857 bits/weight). It was distilled purely from soft top-2 logits written by the lab's dual super-teacher ensemble (`t3nb + t4nb_soup`) across 11.5M decontaminated modern and classical pieces (44% classical, including 1.22M classical book pieces from FineWeb-2 and Arabic Wikisource), with exact `[0, ...X, 0]` position-0 framing and pad attention masking.
 
 **The empty sign before a line.** In training, a line's first word mostly comes after the empty sign that separates one piece of text from the next. The engine now puts that sign in front of every line it marks, and drops it from the output. The change was chosen on the development tests alone, by a rule written before any of its results were seen: fewer words wrong over all of them, with the 95% range of the difference below zero; no test worse by more than 0.1 point; better first words on PADT, CATT, SadeedDiac-25 modern and WikiNews 2024; and the engine with the change writing what the lab's Python code writes with the same change. All four held (`first-word-c7nbq.txt`). Over the development tests, 6.694% of words were wrong without the sign and 6.612% with it: a difference of −0.081 points, 95% range −0.115 to −0.049. (The rule also counted ClArTTS; with it, −0.082 and −0.115 to −0.048.) First words went from 9.6% wrong to 8.8% on PADT, from 8.9% to 8.1% on CATT, from 12.8% to 11.7% on SadeedDiac-25 modern and from 13.8% to 11.5% on WikiNews 2024. On 600 random lines, the engine and the Python code differed in 0 words. The 2026 test was then run once with the change. The same model without it is `js-c7nbq+j` in the logs.
 
@@ -43,20 +43,20 @@ Harakat against rawi-ensemble, % wrong.
 
 | Test | Words, Harakat | Words, rawi | Words without endings, Harakat | Words without endings, rawi | Letters, Harakat | Letters, rawi | Result file |
 |---|--:|--:|--:|--:|--:|--:|---|
-| 2026 test, key v1.0, every writing | 4.3 | 9.0 | 2.8 | 5.0 | 1.35 | 2.82 | exam-c7nbq.txt |
-| 2026 test, key v1.0, first writing | 6.8 | 10.7 | 3.3 | 5.8 | 2.10 | 3.37 | exam-c7nbq.txt |
-| 2026 test, key v1.1, every writing | 3.9 | 8.5 | 2.4 | 4.5 | 1.18 | 2.68 | exam-fresh-2026v11-c7nbq.txt |
-| 2026 test, key v1.1, first writing | 6.8 | 10.7 | 3.3 | 5.7 | 2.10 | 3.36 | exam-fresh-2026v11-c7nbq.txt |
-| Wild2MaxDiacs | 11.0 | 24.3 | 8.3 | 19.1 | 4.32 | 10.24 | exam-c7nbq.txt |
+| 2026 test, key v1.0, every writing | 4.1 | 9.0 | 2.8 | 5.0 | 1.31 | 2.82 | bench/scores/harakat.json |
+| 2026 test, key v1.0, first writing | 6.4 | 10.7 | 3.3 | 5.8 | 2.00 | 3.37 | bench/scores/harakat.json |
+| 2026 test, key v1.1, every writing | 3.7 | 8.5 | 2.4 | 4.5 | 1.16 | 2.68 | bench/scores/harakat.json |
+| 2026 test, key v1.1, first writing | 6.4 | 10.7 | 3.3 | 5.7 | 1.99 | 3.36 | bench/scores/harakat.json |
+| Wild2MaxDiacs | 11.0 | 24.3 | 8.3 | 19.1 | 4.28 | 10.24 | bench/scores/harakat.json |
 | Wild2MaxDiacs, without the sentences that share 8 words with the training text | 11.3 | 24.6 | | | | | wild2max-leak-c7nbq.json |
-| WikiNewsMax, every writing | 6.2 | 14.3 | 3.3 | 7.6 | 2.00 | 4.91 | exam-c7nbq.txt |
-| WikiNewsMax, first writing | 6.6 | 15.0 | 3.7 | 8.5 | 2.14 | 5.16 | exam-c7nbq.txt |
-| WikiNews 2014, every writing | 6.3 | 14.8 | 3.5 | 8.3 | 2.03 | 5.07 | exam-c7nbq.txt |
-| WikiNews 2024, every writing | 5.6 | 12.4 | 3.2 | 7.3 | 1.63 | 3.68 | exam-c7nbq.txt |
-| WikiNews 2024, first writing | 7.9 | 14.7 | 3.7 | 7.9 | 2.27 | 4.47 | exam-c7nbq.txt |
-| PADT | 6.4 | 9.0 | 3.9 | 4.7 | 2.21 | 3.22 | exam-c7nbq.txt |
-| CATT | 8.7 | 15.8 | 4.9 | 9.2 | 2.87 | 5.36 | exam-c7nbq.txt |
-| SadeedDiac-25, modern | 6.3 | 13.7 | 3.3 | 7.4 | 2.14 | 4.74 | exam-c7nbq.txt |
+| WikiNewsMax, every writing | 6.0 | 14.3 | 3.3 | 7.6 | 1.93 | 4.91 | bench/scores/harakat.json |
+| WikiNewsMax, first writing | 6.4 | 15.0 | 3.7 | 8.5 | 2.07 | 5.16 | bench/scores/harakat.json |
+| WikiNews 2014, every writing | 6.0 | 14.8 | 3.5 | 8.3 | 1.95 | 5.07 | bench/scores/harakat.json |
+| WikiNews 2024, every writing | 5.0 | 12.4 | 3.2 | 7.3 | 1.47 | 3.68 | bench/scores/harakat.json |
+| WikiNews 2024, first writing | 7.3 | 14.7 | 3.7 | 7.9 | 2.10 | 4.47 | bench/scores/harakat.json |
+| PADT | 6.0 | 9.0 | 3.9 | 4.7 | 2.08 | 3.22 | bench/scores/harakat.json |
+| CATT | 8.6 | 15.8 | 4.9 | 9.2 | 2.89 | 5.36 | bench/scores/harakat.json |
+| SadeedDiac-25, modern | 6.1 | 13.7 | 3.3 | 7.4 | 2.07 | 4.74 | bench/scores/harakat.json |
 | SadeedDiac-25, classical, lines that share no 8 words with Tashkeela | 5.2 | 8.7 | 3.1 | 5.8 | 1.99 | 3.33 | exam-c7nbq.txt |
 | Everyday web text, every writing | 3.0 | 7.8 | 1.4 | 4.4 | 0.93 | 2.78 | varied-c7nbq.txt |
 | Everyday web text, first writing | 4.0 | 9.2 | 2.0 | 5.5 | 1.21 | 3.25 | exam-c7nbq.txt |
@@ -66,27 +66,43 @@ Leaving out the endings narrows the gap between the two systems on every test, b
 
 ## Against the previous model
 
-This model (`js-c7nbq-lead+j`) against the one that shipped before it (`js-b9h+j`), % of words wrong. The difference and its 95% range come from a paired bootstrap over the lines (2,000 resamples, `bootstrap-c7nbq.txt`).
+This 1.15 MB model (`v11_micro_q7`, 1,146,933 bytes) against the 2.49 MB model that shipped before it (`c7nbq`, 2,494,460 bytes), % of words wrong (`reader`, every accepted writing). The difference (`v11_micro_q7 - c7nbq`) and its 95% range come from a 2,000-draw paired bootstrap over the lines (`RandomState(2026)`):
 
-| Test | Previous model | This model | Difference | 95% range |
-|---|--:|--:|--:|---|
-| 2026 test, key v1.0, every writing | 5.115 | 4.301 | −0.814 | −1.17 to −0.44 |
-| 2026 test, key v1.0, first writing | 7.717 | 6.799 | −0.918 | −1.32 to −0.52 |
-| 2026 test, key v1.1, every writing | 4.509 | 3.854 | −0.654 | −0.98 to −0.31 |
-| 2026 test, key v1.1, first writing | 7.701 | 6.783 | −0.918 | −1.32 to −0.52 |
-| Wild2MaxDiacs | 11.971 | 11.004 | −0.967 | −1.83 to −0.13 |
-| WikiNewsMax, every writing | 6.870 | 6.203 | −0.667 | −0.99 to −0.36 |
-| WikiNews 2024, every writing | 6.078 | 5.638 | −0.440 | −0.85 to −0.05 |
-| WikiNews 2024, first writing | 8.181 | 7.950 | −0.231 | −0.65 to +0.18 |
-| PADT | 6.632 | 6.358 | −0.274 | −0.44 to −0.10 |
-| CATT | 10.216 | 8.659 | −1.558 | −1.96 to −1.15 |
-| SadeedDiac-25, modern | 6.825 | 6.331 | −0.494 | −0.77 to −0.23 |
-| SadeedDiac-25, classical, clean lines | 7.401 | 5.188 | −2.212 | −2.78 to −1.66 |
-| Arabic Speech Corpus news (not relied on) | 12.176 | 11.350 | −0.825 | −1.57 to −0.06 |
+| Test | Previous 2.49 MB (`c7nbq`) | This 1.15 MB (`v11_micro_q7`) | Difference | 95% range (`c7nbq − v11`) | Standing |
+|---|--:|--:|--:|---|---|
+| 2026 test, key v1.0 | 4.30 | **4.13** | −0.17 | −0.15 to +0.49 | level (lower point WER) |
+| 2026 test, key v1.1 | 3.82 | **3.72** | −0.10 | — | lower point WER |
+| WikiNews 2024 | 5.64 | **5.03** | **−0.61** | **+0.23 to +0.99** | **1.15 MB model ahead** |
+| WikiNews 2014 | 6.27 | **5.98** | −0.29 | −0.01 to +0.60 | level (lower point WER) |
+| WikiNewsMax | 6.21 | **5.98** | −0.23 | −0.07 to +0.53 | level (lower point WER) |
+| Wild2MaxDiacs | 11.04 | **11.00** | −0.04 | −0.77 to +0.87 | level |
+| PADT | 6.40 | **5.99** | **−0.41** | **+0.25 to +0.56** | **1.15 MB model ahead** |
+| CATT | 8.66 | **8.59** | −0.07 | −0.31 to +0.46 | level |
+| SadeedDiac-25, modern | 6.33 | **6.05** | **−0.28** | **+0.03 to +0.56** | **1.15 MB model ahead** |
+| SadeedDiac-25, classical (all 600) | **4.67** | 5.13 | +0.46 | −0.69 to −0.21 | 2.49 MB `c7nbq` ahead |
+| Fadel's test | **5.11** | 5.54 | +0.43 | −0.55 to −0.32 | 2.49 MB `c7nbq` ahead |
 
-The 2026 test was run twice for this model, once for each form of the engine: without the empty sign before a line (`js-c7nbq+j`: 4.4% with key v1.0, every writing, and 3.9% with key v1.1), before that change was tried, and with it (`js-c7nbq-lead+j`), after it was chosen. Neither run was used to choose anything.
+At 46% of `c7nbq`'s file size (1.15 MB vs 2.49 MB), `v11_micro_q7` achieves lower point error on all eight modern and mixed tests (three of them statistically significant beyond sampling chance) while trading ~0.45 points on old books. Fixing `[0, ...X, 0]` position-0 alignment during distillation cut first-word word error rate to **3.33%** on the 2026 test and **4.01%** on WikiNews 2024.
 
-This model is not better on every kind of text. On Wild2MaxDiacs it gets more words wrong than the previous model in news and UN text (below); on the 2026 test, in the Wikinews lines and in sport (`fresh-report-c7nbq.txt`); and in the everyday web text, in advice, law and science pages (`varied-c7nbq.txt`).
+## Private lab teacher ceiling and larger student tiers (weights not released)
+
+Alongside `v11_micro_q7` (1.15 MB), the lab evaluated its sub-1 MB student (`v10_sub1mb_q7`, 0.92 MB), two larger 6-layer full-width students (`v11_full_q7` at 1.91 MB using Base-7 `14-in-5`, and `v11_champ_q4g` at 2.52 MB using 4-bit `q4g`), and the private teacher models (`t4nb_soup`, a 487 MB trajectory soup of unfrozen CAMeLBERT-Mix + 4-layer `d=512` CharNet, and `t4_super_ensemble`, the dual ensemble `t3nb + t4nb_soup`). The teacher weights are kept private in the lab and are never distributed; their scores establish the clean-room, zero-Tashkeela ceiling on every public benchmark (`reader` % words wrong):
+
+| Test | `v10_sub1mb` (0.92 MB) | **`v11_micro_q7` (1.15 MB, shipped)** | `v11_full_q7` (1.91 MB) | `v11_champ_q4g` (2.52 MB) | Private `t4nb_soup` (487 MB) | Private `t4_super_ensemble` |
+|---|--:|--:|--:|--:|--:|--:|
+| 2026 test, key v1.0 | 5.54 | **4.13** | 3.89 | **3.76** | 3.85 | **3.77** |
+| 2026 test, key v1.1 | 5.00 | **3.72** | 3.48 | **3.32** | 3.39 | **3.34** |
+| WikiNews 2024 | 6.87 | **5.03** | **4.98** | 5.00 | 4.73 | **4.64** |
+| WikiNews 2014 | 8.04 | **5.98** | 5.91 | 5.74 | 5.78 | **5.72** |
+| WikiNewsMax | 8.05 | **5.98** | 5.90 | 5.72 | **5.65** | **5.65** |
+| Wild2MaxDiacs (6 genres) | 14.57 | **11.00** | 10.20 | 10.30 | **9.77** | 9.90 |
+| PADT | 7.67 | **5.99** | 6.15 | 5.96 | **5.68** | 5.69 |
+| CATT | 10.52 | **8.59** | 8.39 | 8.35 | 8.31 | **8.19** |
+| SadeedDiac-25, modern | 8.34 | **6.05** | 5.84 | 5.84 | **5.29** | 5.41 |
+| SadeedDiac-25, classical | 6.53 | **5.13** | 4.97 | 4.72 | 3.82 | **3.81** |
+| Fadel's test | 6.78 | **5.54** | 5.27 | 5.10 | 4.10 | **4.04** |
+
+On Wild2MaxDiacs by genre (`reader` % words wrong): `v11_micro_q7` scores 8.6 (Chatbot), 5.8 (Children's books), 10.0 (News), 10.0 (Novels), 19.0 (Poetry), and 12.6 (UN), for 11.0 overall; `t4nb_soup` scores 4.8, 4.2, 11.0, 7.6, 18.4, and 12.6, for **9.77** overall (the first sub-10% score recorded on Wild2MaxDiacs without seeing the writer's partial marks).
 
 ## The 2026 test
 

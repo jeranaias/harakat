@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 A new engine and model replace the Python package of version 3.5.1. [README.md](README.md) describes them, and [RESULTS.md](RESULTS.md) gives every test.
 
 ### Added
-- `engine/harakat.js`, an ES module with no dependencies, and its model `engine/harakat.bin` (2,494,460 bytes). They run in a web page or in Node. No Tashkeela was used, either in the model or in its teachers.
+- `engine/harakat.js`, an ES module with no dependencies, and its model `engine/harakat.bin` (1,146,933 bytes = 1.15 MB, run `v11_micro_q7`: 8-layer adapter-shared transformer packed with Base-7 `14-in-5` group-64 quantization, `q7g` + `ref`). They run in a web page or in Node, with bit-exact SIMD128 WebAssembly acceleration in `wasm/harakat.wasm`. No Tashkeela was used, either in the model or in its teachers.
 - The Quran lookup, `engine/quran.js`. Four or more words in a row that stand in the Quran, and a text that is a whole short verse (the first verse of a sura also without its basmala), are written from the Tanzil Project's verified text, `engine/quran-simple.txt` (CC BY 3.0), not by the network.
 - `engine/mark.mjs`, a command line for Node, and `engine/test_quran.mjs`, the test of the Quran lookup.
 - Optional WebAssembly (SIMD128) forward pass in `wasm/`, copied to `docs/harakat-wasm.js` and `docs/harakat.wasm`. The site loads it in parallel and falls back silently to the JavaScript engine when WebAssembly SIMD is unavailable or loading fails, or when `?engine=js` is in the URL.
@@ -32,7 +32,7 @@ A new engine and model replace the Python package of version 3.5.1. [README.md](
 - CI tests the new engine: the Quran lookup on the whole Tanzil text, and a short marking test. The tests of version 3.5.1 run from `legacy/`.
 - The files of version 3.5.1 moved to `legacy/`; tag `v3.5.1` has them in their original places. Its examples stay in `examples/`, and its image `docs/demo.gif` stays where it is, because pages outside this repository link to them.
 - CONTRIBUTING.md moved to `.github/`.
-- The model `engine/harakat.bin` is now the lab's run c7nbq (2,494,460 bytes): the previous model (run b9nbq, 2,494,439 bytes) trained further on new text, 45% of it classical, from Arabic Wikisource (CC BY-SA 4.0, by the Arabic Wikisource contributors) and FineWeb-2. On the 2026 test it gets 4.3% of words wrong (key v1.0, every writing), against 5.1% for the previous model and 9.0% for rawi-ensemble. [RESULTS.md](RESULTS.md) compares the two models on every test.
+- The model `engine/harakat.bin` is now the lab's run `v11_micro_q7` (1,146,933 bytes = 1.15 MB, SHA-256 `50943062b2d823571bf14176a66d18e16b12a177dbe7e0d767acf16cbb9ac508`), distilled from the lab's private `t3nb + t4nb_soup` super-teacher ensemble across 11.5M decontaminated modern and classical pieces with `[0, ...X, 0]` position-0 framing and pad attention masking. At 1.15 MB it is the smallest of all 25 systems on `SCOREBOARD.md` while getting 4.13% of words wrong on the 2026 test (3.72% with key v1.1), 5.03% on WikiNews 2024, and 5.99% on PADT. [SCOREBOARD.md](SCOREBOARD.md) and [RESULTS.md](RESULTS.md) also report the scores-only reference ceiling of the private lab super-teachers (weights not released).
 - `engine/harakat.js` puts one empty sign in front of every line before the network reads it, as in most of its training. The first word of a line comes out better.
 
 ### Fixed

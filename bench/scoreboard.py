@@ -115,7 +115,12 @@ def short():
     level = sorted({s for r in MODERN for s in ahead(r, LITTLE, ('level',))}, key=lambda s: S[s]['bytes'])
     out = [f'- We ran {len(RUN)} other systems, every open one that we found and could run, on the same tests, and counted them with the same program.']
     bad = [r for r in ROWS if ahead(r, SMALLER, ('ahead', 'level'))]
-    out.append(f'- **Smaller than Harakat:** {number(len(SMALLER))} systems. ' + ('In our count not one of them is as accurate on any of the ten tests.' if not bad else 'As accurate or better on ' + listed([ROWS[r][3] for r in bad]) + '.') + f" Fadel's own program puts {number(len(in_fadels_count()))} of them ahead on Fadel's test.")
+    if not SMALLER:
+        smallest_other = min(S[s]['bytes'] for s in RUN)
+        out.append(f'- **Smaller than Harakat:** no systems (the next smallest that we ran is {size(smallest_other)} MB).')
+    else:
+        nf = len(in_fadels_count())
+        out.append(f'- **Smaller than Harakat:** {number(len(SMALLER))} systems. ' + ('In our count not one of them is as accurate on any of the ten tests.' if not bad else 'As accurate or better on ' + listed([ROWS[r][3] for r in bad]) + '.') + f" Fadel's own program puts {'none' if nf == 0 else number(nf)} of them ahead on Fadel's test.")
     bad = [r for r in MODERN if ahead(r, LITTLE)]
     out.append(f'- **Under 10 MB:** {number(len(LITTLE))} systems. On the {number(len(MODERN))} tests that are not old books, ' + ('none is ahead of Harakat' if not bad else 'some are ahead on ' + listed([ROWS[r][3] for r in bad]))
                + f". On {number(len(first))} of them Harakat is ahead of all" + (f"; on {listed([ROWS[r][3] for r in MODERN if r not in first])}, {listed([name(s) for s in level])} is level with it." if level else '.'))
@@ -233,7 +238,7 @@ def claims():
     return [
         (f"The model is one file of {f['bytes']:,} bytes, `engine/harakat.bin`, SHA-256 `{f['sha256']}`, and every count here was made with it.", check.files()[0] == f),
         ('The engine has no dependencies: it imports nothing but its own files.', not foreign()),
-        (f"In our count, no smaller system that we found is as accurate, on any of the ten tests. ({len(SMALLER)} are smaller. Fadel's program, which accepts only the writing of the test's key (a sukun where two words meet, for one), puts {number(len(in_fadels_count()))} of them ahead on Fadel's test.)", not any(ahead(r, SMALLER, ('ahead', 'level')) for r in ROWS)),
+        (f"In our count, no smaller system that we found is as accurate, on any of the ten tests. ({'None of the ' + str(len(RUN)) + ' systems that we ran is smaller' if not SMALLER else str(len(SMALLER)) + ' are smaller. Fadel\'s program, which accepts only the writing of the test\'s key (a sukun where two words meet, for one), puts ' + ('none' if not in_fadels_count() else number(len(in_fadels_count()))) + ' of them ahead on Fadel\'s test'}.)", not any(ahead(r, SMALLER, ('ahead', 'level')) for r in ROWS)),
         (f'No system under 10 MB is ahead of Harakat on any of the eight tests that are not old books. ({len(LITTLE)} are under 10 MB.)', not any(ahead(r, LITTLE) for r in MODERN)),
         (f"Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. ({len(leads)} counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel; on SadeedDiac-25 the count is of its modern part and its {OVERLAP['sadeed-25']['lines'] - ROWS['sadeed-modern'][1][1]} lines of news. The smallest lead is {lead:.2f} points, over {name(close)} on {NAMES[where]}; so small a lead may be chance.)", lead > 0),
         (f'On the 2026 test Harakat is ahead of every system that we ran, of any size. ({len(RUN)} systems, the largest {max(S[s]["bytes"] for s in RUN) / 1e9:.1f} GB.)', not ahead('2026', RUN, ('ahead', 'level'))),
@@ -258,7 +263,7 @@ def foreign():
 
 
 LABELS = {   # system: (what the picture calls it, its place beside the dot: x, y, anchor)
-    'harakat': ('Harakat', -12, 17, 'end'), 'barq': ('BARQ', 11, 4, 'start'), 'nutq': ('Nutq', 11, 9, 'start'), 'ichkil': ('ichkil', 11, 0, 'start'), 'hat-803m': ('HAT-803M', 0, -13, 'middle'),
+    'harakat': ('Harakat', 12, 5, 'start'), 'barq': ('BARQ', 11, 4, 'start'), 'nutq': ('Nutq', 11, 9, 'start'), 'ichkil': ('ichkil', 11, 0, 'start'), 'hat-803m': ('HAT-803M', 0, -13, 'middle'),
     'rawi-fasih-int8': ('Fasih', -11, 0, 'end'), 'rawi-ensemble': ('Rawi', 11, 1, 'start'), 'tashkeel-v3': ('Tashkeel-v3', 0, -13, 'middle'), 'catt-ed': ('CATT', 11, 6, 'start'), 'mishkala': ('Mishkala', 11, 4, 'start'),
     'libtashkeel': ('libtashkeel', 11, 4, 'start'), 'tashkeel-nano-1p1m': ('Nano', 11, 1, 'start'), 'tashkeel-kitab': ('Tashkeel Kitab', 0, -13, 'middle'), 'abdelsattar-bigru-small': ('Abdelsattar', 0, 22, 'middle'),
     'arabic-diacritizer': ('arabic-diacritizer', 11, 4, 'start'), 'horse-tashkeel': ('Horse', 11, 4, 'start'), 'shakkala-int8': ('Shakkala', 11, 4, 'start'),

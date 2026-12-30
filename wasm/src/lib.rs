@@ -7,6 +7,8 @@ use core::arch::wasm32::*;
 const KIND_F16: u32 = 0;
 const KIND_I8: u32 = 1;
 const KIND_Q4: u32 = 2;
+const KIND_Q7G: u32 = 3;
+const KIND_Q4G: u32 = 4;
 
 const SLOT_X: u32 = 0;
 const SLOT_G: u32 = 1;
@@ -202,7 +204,7 @@ fn read_u16_le(bytes: &[u8], off: usize) -> u16 {
     u16::from_le_bytes([bytes[off], bytes[off + 1]])
 }
 
-fn expected_byte_len(kind: u32, rows: usize, size: usize) -> Result<usize, u32> {
+fn expected_byte_len(kind: u32, rows: usize, size: usize, levels: u32) -> Result<usize, u32> {
     match kind {
         KIND_F16 => size.checked_mul(2).ok_or(ERR_BAD_SHAPE),
         KIND_I8 => rows.checked_mul(2).and_then(|s| s.checked_add(size)).ok_or(ERR_BAD_SHAPE),
@@ -210,13 +212,55 @@ fn expected_byte_len(kind: u32, rows: usize, size: usize) -> Result<usize, u32> 
             .checked_mul(2)
             .and_then(|s| s.checked_add((size + 1) >> 1))
             .ok_or(ERR_BAD_SHAPE),
+        KIND_Q7G => {
+            let ng = (levels as usize).max(1);
+            let sc_bytes = rows.checked_mul(ng).and_then(|x| x.checked_mul(2)).ok_or(ERR_BAD_SHAPE)?;
+            let blk_bytes = ((size + 13) / 14).checked_mul(5).ok_or(ERR_BAD_SHAPE)?;
+            sc_bytes.checked_add(blk_bytes).ok_or(ERR_BAD_SHAPE)
+        }
+        KIND_Q4G => {
+            let ng = ((levels >> 8) as usize).max(1);
+            let sc_bytes = rows.checked_mul(ng).and_then(|x| x.checked_mul(2)).ok_or(ERR_BAD_SHAPE)?;
+            sc_bytes.checked_add((size + 1) >> 1).ok_or(ERR_BAD_SHAPE)
+        }
         _ => Err(ERR_BAD_KIND),
     }
 }
 
+fn decode_base7_codes(payload: &[u8], size: usize) -> Vec<i8> {
+    let mut codes = vec![0_i8; size];
+    let blocks = (size + 13) / 14;
+    let mut i = 0;
+    for blk in 0..blocks {
+        let p = blk * 5;
+        let b0 = payload[p] as u32;
+        let b1 = payload[p + 1] as u32;
+        let b2 = payload[p + 2] as u32;
+        let b3 = payload[p + 3] as u32;
+        let b4 = payload[p + 4] as u32;
+        let mut u0 = b0 | (b1 << 8) | ((b2 & 0x0f) << 16);
+        let mut u1 = (b2 >> 4) | (b3 << 4) | (b4 << 12);
+        for _ in 0..7 {
+            if i < size {
+                codes[i] = ((u0 % 7) as i32 - 3) as i8;
+                i += 1;
+            }
+            u0 /= 7;
+        }
+        for _ in 0..7 {
+            if i < size {
+                codes[i] = ((u1 % 7) as i32 - 3) as i8;
+                i += 1;
+            }
+            u1 /= 7;
+        }
+    }
+    codes
+}
+
 fn unpack_flat(kind: u32, rows: usize, per: usize, levels: u32, bytes: &[u8], out: &mut [f32]) -> Result<(), u32> {
     let size = rows.checked_mul(per).ok_or(ERR_BAD_SHAPE)?;
-    if bytes.len() != expected_byte_len(kind, rows, size)? {
+    if bytes.len() != expected_byte_len(kind, rows, size, levels)? {
         return Err(ERR_BAD_LEN);
     }
     if out.len() != size {
@@ -259,7 +303,7 @@ fn unpack_flat(kind: u32, rows: usize, per: usize, levels: u32, bytes: &[u8], ou
 
 fn unpack_row0(kind: u32, rows: usize, per: usize, levels: u32, bytes: &[u8]) -> Result<Vec<f32>, u32> {
     let size = rows.checked_mul(per).ok_or(ERR_BAD_SHAPE)?;
-    if bytes.len() != expected_byte_len(kind, rows, size)? {
+    if bytes.len() != expected_byte_len(kind, rows, size, levels)? {
         return Err(ERR_BAD_LEN);
     }
     let mut out = vec![0.0_f32; per];
@@ -293,21 +337,32 @@ fn unpack_row0(kind: u32, rows: usize, per: usize, levels: u32, bytes: &[u8]) ->
 
 fn unpack_packed_mat(kind: u32, dout: usize, din: usize, levels: u32, bytes: &[u8]) -> Result<PackedMat, u32> {
     let size = dout.checked_mul(din).ok_or(ERR_BAD_SHAPE)?;
-    if bytes.len() != expected_byte_len(kind, dout, size)? {
+    if bytes.len() != expected_byte_len(kind, dout, size, levels)? {
         return Err(ERR_BAD_LEN);
     }
     let mut data = vec![0.0_f32; size];
+    let ng = match kind {
+        KIND_Q7G => (levels as usize).max(1),
+        KIND_Q4G => ((levels >> 8) as usize).max(1),
+        _ => 1,
+    };
+    if din % ng != 0 {
+        return Err(ERR_BAD_SHAPE);
+    }
+    let gsz = din / ng;
+    let n_scales = dout * ng;
     let mut scales = Vec::new();
     let payload = if kind == KIND_F16 {
         bytes
     } else {
-        scales.reserve(dout);
-        for r in 0..dout {
+        scales.reserve(n_scales);
+        for r in 0..n_scales {
             scales.push(f16_to_f32(read_u16_le(bytes, r * 2)));
         }
-        &bytes[dout * 2..]
+        &bytes[n_scales * 2..]
     };
-    let half = (levels >> 1) as i32;
+    let half = ((levels & 0xff) >> 1) as i32;
+    let q7_codes = if kind == KIND_Q7G { decode_base7_codes(payload, size) } else { Vec::new() };
 
     let mut write_row = |r: usize, panel_base: usize, lane: usize, stride: usize| {
         let base = r * din;
@@ -329,6 +384,23 @@ fn unpack_packed_mat(kind: u32, dout: usize, din: usize, levels: u32, bytes: &[u
                     let i = base + c;
                     let b = payload[i >> 1];
                     let q = if (i & 1) != 0 { (b >> 4) as i32 } else { (b & 15) as i32 };
+                    data[panel_base + c * stride + lane] = ((q - half) as f32) * s;
+                }
+            }
+            KIND_Q7G => {
+                let sc_row = r * ng;
+                for c in 0..din {
+                    let s = scales[sc_row + c / gsz];
+                    data[panel_base + c * stride + lane] = (q7_codes[base + c] as f32) * s;
+                }
+            }
+            KIND_Q4G => {
+                let sc_row = r * ng;
+                for c in 0..din {
+                    let i = base + c;
+                    let b = payload[i >> 1];
+                    let q = if (i & 1) != 0 { (b >> 4) as i32 } else { (b & 15) as i32 };
+                    let s = scales[sc_row + c / gsz];
                     data[panel_base + c * stride + lane] = ((q - half) as f32) * s;
                 }
             }

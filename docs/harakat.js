@@ -41,13 +41,23 @@ function unpack(bytes) {
   const n = dv.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(b.subarray(8, 8 + n)));
   let p = 8 + n; const W = {};
   for (const t of H.t) {
+    if (t.k === 'ref') { if (!(t.of in W)) throw new Error(`missing ref ${t.of}`); W[t.n] = W[t.of]; continue; }
     const size = t.shape.reduce((a, c) => a * c, 1), rows = t.shape[0], per = size / rows, out = new Float32Array(size);
     if (t.k === 'f16') { for (let i = 0; i < size; i++, p += 2) out[i] = f16(dv.getUint16(p, true)); W[t.n] = out; continue; }
-    const s = new Float32Array(rows);
-    for (let r = 0; r < rows; r++, p += 2) s[r] = f16(dv.getUint16(p, true));
-    if (t.k === 'q4') {
+    const ng = t.ng || 1, gsz = per / ng, ns = rows * ng, s = new Float32Array(ns);
+    for (let r = 0; r < ns; r++, p += 2) s[r] = f16(dv.getUint16(p, true));
+    if (t.k === 'q7g') {
+      const blocks = ((size + 13) / 14) | 0;
+      let i = 0;
+      for (let blk = 0; blk < blocks; blk++, p += 5) {
+        let u0 = b[p] | (b[p + 1] << 8) | ((b[p + 2] & 15) << 16);
+        let u1 = (b[p + 2] >> 4) | (b[p + 3] << 4) | (b[p + 4] << 12);
+        for (let k = 0; k < 7 && i < size; k++, i++) { const q = u0 % 7; u0 = (u0 / 7) | 0; out[i] = (q - 3) * s[(i / gsz) | 0]; }
+        for (let k = 0; k < 7 && i < size; k++, i++) { const q = u1 % 7; u1 = (u1 / 7) | 0; out[i] = (q - 3) * s[(i / gsz) | 0]; }
+      }
+    } else if (t.k === 'q4' || t.k === 'q4g') {
       const h = t.levels >> 1;
-      for (let i = 0; i < size; i++) { const x = b[p + (i >> 1)]; out[i] = ((i & 1 ? x >> 4 : x & 15) - h) * s[(i / per) | 0]; }
+      for (let i = 0; i < size; i++) { const x = b[p + (i >> 1)]; out[i] = ((i & 1 ? x >> 4 : x & 15) - h) * s[(i / gsz) | 0]; }
       p += (size + 1) >> 1;
     } else {
       for (let i = 0; i < size; i++) out[i] = ((b[p + i] << 24) >> 24) * s[(i / per) | 0];

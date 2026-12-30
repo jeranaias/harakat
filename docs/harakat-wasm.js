@@ -1,4 +1,4 @@
-const KIND = { f16: 0, i8: 1, q4: 2 };
+const KIND = { f16: 0, i8: 1, q4: 2, q7g: 3, q4g: 4 };
 const GLOBAL_SLOT = {
   'x.weight': 0,
   'g.weight': 1,
@@ -47,9 +47,21 @@ function tensorSpec(t) {
   }
   if (!(t.k in KIND)) throw new Error(`unknown tensor format ${t.k} for ${t.n}`);
   const kind = KIND[t.k];
-  const byteLen = kind === KIND.f16 ? size * 2 : kind === KIND.q4 ? rows * 2 + ((size + 1) >> 1) : rows * 2 + size;
-  const levels = kind === KIND.q4 ? t.levels : 0;
-  if (kind === KIND.q4 && (!Number.isInteger(levels) || levels <= 0)) {
+  const ng = (kind === KIND.q7g || kind === KIND.q4g) ? (t.ng || 1) : 1;
+  if (!Number.isInteger(ng) || ng <= 0 || per % ng !== 0) {
+    throw new Error(`invalid group count ${ng} for ${t.n}`);
+  }
+  const byteLen =
+    kind === KIND.f16 ? size * 2 :
+    kind === KIND.q4 ? rows * 2 + ((size + 1) >> 1) :
+    kind === KIND.q7g ? rows * ng * 2 + (((size + 13) / 14) | 0) * 5 :
+    kind === KIND.q4g ? rows * ng * 2 + ((size + 1) >> 1) :
+    rows * 2 + size;
+  const levels =
+    kind === KIND.q4 ? t.levels :
+    kind === KIND.q7g ? ng :
+    kind === KIND.q4g ? ((ng << 8) | t.levels) : 0;
+  if ((kind === KIND.q4 || kind === KIND.q4g) && (!Number.isInteger(t.levels) || t.levels <= 0)) {
     throw new Error(`missing levels for ${t.n}`);
   }
   if (t.n in GLOBAL_SLOT) return { slot: GLOBAL_SLOT[t.n], layer: 0, kind, rows, per, levels, byteLen };
@@ -102,14 +114,25 @@ function buildNet(instance, modelBytes) {
   const ex = instance.exports;
 
   const specs = [];
+  const byName = new Map();
   let p = dataStart;
   let vocab = 0;
   let classes = 0;
   let maxBuf = 0;
   for (const t of header.t) {
+    if (t.k === 'ref') {
+      const ref = byName.get(t.of);
+      if (!ref) throw new Error(`missing referenced tensor ${t.of} for ${t.n}`);
+      const m = /^b\.(\d+)\.(.+)$/.exec(t.n);
+      if (!m || !(m[2] in LAYER_SLOT)) throw new Error(`unexpected ref tensor ${t.n}`);
+      specs.push({ ...ref, name: t.n, slot: LAYER_SLOT[m[2]], layer: Number(m[1]) });
+      continue;
+    }
     const s = tensorSpec(t);
     if (p + s.byteLen > b.length) throw new Error(`model file is truncated at ${t.n}`);
-    specs.push({ name: t.n, offset: p, ...s });
+    const entry = { name: t.n, offset: p, ...s };
+    specs.push(entry);
+    byName.set(t.n, entry);
     if (t.n === 'x.weight') vocab = s.rows;
     if (t.n === 'y.weight') classes = s.rows;
     if (s.byteLen > maxBuf) maxBuf = s.byteLen;
