@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/jeranaias/harakat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jeranaias/harakat/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="CLAIMS.md"><img alt="Check our claims" src="https://github.com/jeranaias/harakat/actions/workflows/claims.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-0ea5e9"></a>
   <a href="#in-node"><img alt="Tested with Node 22" src="https://img.shields.io/badge/tested%20with-Node%2022-10b981"></a>
   <a href="engine/"><img alt="Model: 2.5 MB" src="https://img.shields.io/badge/model-2.5%20MB-38bdf8"></a>
@@ -23,7 +24,8 @@
 
 <p align="center">
   <b><a href="https://jeranaias.github.io/harakat/">Live demo</a></b> ·
-  <b><a href="RESULTS.md">Results</a></b> ·
+  <b><a href="SCOREBOARD.md">Scoreboard</a></b> ·
+  <b><a href="CLAIMS.md">Check our claims</a></b> ·
   <b><a href="#using-the-engine">How to use it</a></b>
 </p>
 
@@ -38,7 +40,7 @@
   <a href="#results">Results</a> ·
   <a href="#using-the-engine">Using the engine</a> ·
   <a href="#how-the-tests-were-run">How the tests were run</a> ·
-  <a href="#reproducing-the-results">Reproducing the results</a> ·
+  <a href="#check-it-yourself">Check it yourself</a> ·
   <a href="#licences-and-training-text">Licences and training text</a> ·
   <a href="#earlier-versions">Earlier versions</a> ·
   <a href="#quran-quotations-and-the-tanzil-text">Quran quotations and the Tanzil text</a>
@@ -52,38 +54,51 @@ Harakat writes the short-vowel marks (ḥarakāt) on plain Arabic text, case end
 
 A small network does the work. It runs on the processor, in a web page or in Node, from one JavaScript file with no dependencies and one model file. A few rules after the network write the vowels where words meet. Quotations from the Quran are never left to the network: they are written from the Tanzil Project's verified text, as the last section explains.
 
-Harakat is a prototype. The numbers below come from the result files in [bench/results/](bench/results/). How every test was made, run and checked is in [RESULTS.md](RESULTS.md).
+Harakat is a prototype. Every number in the tables is worked out from the counts in [bench/scores/](bench/scores/), and you can [make them again yourself](#check-it-yourself).
 
 **Demo:** <https://jeranaias.github.io/harakat/> runs this engine in the browser.
 
 ## Results
 
-The table gives the share of words with at least one wrong mark, the ending included. Lower is better. Where a key accepts two writings of a word, "every writing" counts either one as right, and "first writing" counts only the key's first.
+The share of words with at least one wrong mark, the ending included. Lower is better. **▲** ahead of Harakat, **≈** level with it (the difference may be chance), no sign: behind it.
 
-- **Harakat**: `engine/harakat.js` with `engine/harakat.bin` and the default options (rules and guard on, see below), with the Quran lookup off. The logs call this run `js-c7nbq-lead+j`.
-- **rawi-ensemble**: `rawi_ensemble.int8.onnx` from [text2tashkeel](https://github.com/TigreGotico/text2tashkeel), run as its authors publish it, without our rules.
+<!-- table: chart -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/size-dark.svg">
+    <img alt="Chart: the size of 25 systems against their mistakes on the 2026 test. Harakat makes the fewest mistakes, 4.3% of the words; Harakat is number 7 in size, from the smallest. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">
+  </picture>
+</p>
+<!-- end -->
 
-| Test | Text | Harakat | rawi-ensemble | Result file (bench/results/) |
-|---|---|--:|--:|---|
-| 2026 test, key v1.0, every writing | news, official statements and encyclopedia articles published in 2026 | 4.3 | 9.0 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| 2026 test, key v1.0, first writing | same | 6.8 | 10.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| 2026 test, key v1.1, every writing | same | 3.9 | 8.5 | [exam-fresh-2026v11-c7nbq.txt](bench/results/exam-fresh-2026v11-c7nbq.txt) |
-| 2026 test, key v1.1, first writing | same | 6.8 | 10.7 | [exam-fresh-2026v11-c7nbq.txt](bench/results/exam-fresh-2026v11-c7nbq.txt) |
-| Wild2MaxDiacs | chatbot text, children's books, news, novels, poetry, UN documents | 11.0 | 24.3 | [wild2max-score-c7nbq.txt](bench/results/wild2max-score-c7nbq.txt) |
-| Wild2MaxDiacs, without the 316 sentences that share a run of 8 words with our training text | same | 11.3 | 24.6 | [wild2max-leak-c7nbq.json](bench/results/wild2max-leak-c7nbq.json) |
-| WikiNewsMax, every writing | news | 6.2 | 14.3 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| WikiNews 2014, every writing | news | 6.3 | 14.8 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| WikiNews 2024, every writing | news | 5.6 | 12.4 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| WikiNews 2024, first writing | news | 7.9 | 14.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| PADT | news | 6.4 | 9.0 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| CATT | news, 2023 | 8.7 | 15.8 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| SadeedDiac-25, modern | web articles | 6.3 | 13.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| SadeedDiac-25, classical, the lines that share no run of 8 words with Tashkeela | classical prose | 5.2 | 8.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| Everyday web text, every writing | 25 kinds of web page | 3.0 | 7.8 | [varied-c7nbq.txt](bench/results/varied-c7nbq.txt) |
-| Arabic Speech Corpus news (its key is not reliable) | one speaker reading the news | 11.4 | 16.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
-| Model file, bytes | | 2,494,460 | 4,943,114 | `engine/harakat.bin`; `rawi_ensemble.int8.onnx` |
+<!-- table: stand -->
+| Test | Harakat (2.5 MB) | Best other under 10 MB | Best other of any size | Kind of text |
+| --- | --: | --- | --- | --- |
+| **2026 test** | **4.3** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
+| **WikiNews 2024** | **5.6** | BARQ 6.2 ≈ | Nutq 5.5 ≈ | news |
+| **WikiNews 2014** | **6.3** | BARQ 8.0 | Nutq 5.6 ▲ | news |
+| **WikiNewsMax** | **6.2** | BARQ 7.5 | Nutq 6.2 ≈ | the news of WikiNews 2014 with a newer key |
+| **Wild2MaxDiacs** | **11.0** | BARQ 16.9 | HAT-803M 13.3 | chatbot text, children's books, news, novels, poetry, UN documents |
+| **PADT** | **6.4** | BARQ 6.3 ≈ | BARQ 6.3 ≈ | news |
+| **CATT** | **8.7** | BARQ 9.1 ≈ | BARQ 9.1 ≈ | news |
+| **SadeedDiac-25, modern part** | **6.3** | BARQ 9.2 | HAT-803M 7.1 | web articles |
+| **SadeedDiac-25, classical part** | **4.7** | BARQ 4.4 ≈ | Tashkeel-v3 2.7 ▲ | old books |
+| **Fadel's test** | **5.1** | BARQ 4.7 ▲ | Tashkeel-v3 3.0 ▲ | old books |
+<!-- end -->
 
-The model before this one (`js-b9h+j`, 2,494,439 bytes) got 5.1% of the words of the 2026 test wrong (key v1.0, every writing) and 4.5% with key v1.1; RESULTS.md compares the two on every test. On classical text, other systems still do better, and part of this model's gain there may come from classical books that its training text shares with that test; RESULTS.md gives the figures. One public test is left out: ClArTTS, because the book it reads is in the training text.
+<!-- table: short -->
+- We ran 24 other systems, every open one that we found and could run, on the same tests, and counted them with the same program.
+- **Smaller than Harakat:** six systems. In our count not one of them is as accurate on any of the ten tests. Fadel's own program puts four of them ahead on Fadel's test.
+- **Under 10 MB:** 14 systems. On the eight tests that are not old books, none is ahead of Harakat. On five of them Harakat is ahead of all; on WikiNews 2024, PADT and CATT, BARQ is level with it.
+- **Of any size,** on the same eight tests: Nutq (23.0 MB) is ahead on WikiNews 2014. Nobody else is ahead anywhere.
+- **Old books:** here others do better, three of them on the classical part of SadeedDiac-25 and five of them on Fadel's test.
+<!-- end -->
+
+- **[SCOREBOARD.md](SCOREBOARD.md)**: every system on every test, who beats Harakat, where, by how much and why, with the figures that others published.
+- **[CLAIMS.md](CLAIMS.md)**: what we claim, how to check each claim, and what we do not claim.
+- **[RESULTS.md](RESULTS.md)**: how each test was made and reviewed, the lab's other measurements, and what the training text shares with the tests.
+
+Harakat ran with its default options (rules and guard on, see below) and the Quran lookup off; the others as their makers publish them, without our rules. Two public tests are left out: ClArTTS, because the book it reads is in the training text, and the news of the Arabic Speech Corpus, because about 5 words in 100 of its key are wrong (RESULTS.md has the numbers). The model before this one got 5.1% of the words of the 2026 test wrong; RESULTS.md compares the two on every test. On old books, part of what this model gained on it may come from classical books that its training text shares with those tests; RESULTS.md gives the figures.
 
 ## Using the engine
 
@@ -157,27 +172,24 @@ In short; the details are in [RESULTS.md](RESULTS.md).
 - A word counts as wrong if any of its marks is wrong, the ending included. Where a key allows two writings, either counts.
 - Letters a key leaves bare are not judged. Where the public keys disagree with one another (the sukun or the connecting vowel before a joining alef, and where the article's helping kasra is written), both writings count, for every system.
 - The 2026 test was made for this project from text published in 2026. Its key was marked by an AI and locked with SHA-256 before any system ran. A person checked a random sample of 100 of its words: the author, who taught Arabic at the Defense Language Institute (DLI), found 99 right. Key v1.1 came later, from a blind review of every word where the systems and the key disagreed. Both keys are reported.
-- The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out.
-- libtashkeel, which RESULTS.md compares on some tests, is never compared on WikiNews 2014 or WikiNewsMax: it was trained on that text.
+- The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out. Most of them were also the lab's development tests: the last change to the engine, worth 0.08 points, was chosen on them.
+- A system that has seen the text of a test has no place on it: libtashkeel on WikiNews 2014, for example. SCOREBOARD.md names them all.
+- Where others published figures for a test, every system is also counted with the program that made them. That is every test made by others but PADT. Our copies of those programs are compared with the originals on every change.
 
-## Reproducing the results
+## Check it yourself
 
-1. Get a test. The 2026 test is in [bench/fresh-2026/](bench/fresh-2026/). The public tests come from their publishers (RESULTS.md); most of their licences do not allow copying them here.
-2. Mark it. The key itself can be the input, since the marks are taken off first:
+With Python 3.10 and numpy, and Node 18 or later:
 
-   ```sh
-   node engine/mark.mjs --no-quran bench/fresh-2026/exam/fresh-2026.txt > pred.txt
-   ```
+```sh
+python bench/check.py                # marks the 2026 test and WikiNews 2024 and counts them, a few minutes
+python bench/check.py --all --wasm   # every public test with the demo page's WebAssembly copy, a few minutes
+python bench/check.py --all          # every public test with engine/harakat.js, half an hour or more
+python bench/scoreboard.py --check   # the tables on these pages, from the counts, a few seconds
+```
 
-3. Score it (Python 3 with numpy):
+`check.py` fetches the public tests from their publishers (most of their licences do not allow copying them here), refuses a file that has changed, and ends with an error if one count differs from the published one by a single word. The workflow [Check our claims](https://github.com/jeranaias/harakat/actions/workflows/claims.yml) does all of this on GitHub's machines on every change and every Friday, and "Run the other systems" does it for the others. In a fork, anyone can start them.
 
-   ```sh
-   python bench/score.py bench/fresh-2026/exam/fresh-2026.txt pred.txt
-   python bench/score.py bench/fresh-2026/exam/fresh-2026-any.txt pred.txt
-   ```
-
-   The first line scores the first writing, the second every writing. They give the `js-c7nbq-lead+j` rows for the 2026 test in `bench/results/exam-c7nbq.txt`.
-4. The rival: text2tashkeel at commit bf263a3 (version 6.1.0a3), `Diacritizer('rawi-ensemble').diacritize(line)` on every line with its marks taken off, scored the same way.
+To score a text of your own against a key: `python bench/score.py KEY PRED`; see [bench/README.md](bench/README.md).
 
 The training itself cannot be repeated from this repository: the training code and the lists of training text are not part of it.
 
@@ -186,7 +198,7 @@ The training itself cannot be repeated from this repository: the training code a
 - **Code**: MIT, see [LICENSE](LICENSE).
 - **Model** (`engine/harakat.bin`): released under the same MIT licence.
 - **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0), fully marked lines from Arabic Wikipedia and Wiktionary (CC BY-SA 4.0), and lines from Arabic Wikisource (CC BY-SA 4.0; text by the Arabic Wikisource contributors). The model learned from those lines and from marks that larger teacher models, built on CAMeLBERT-Mix (Apache-2.0), wrote on the web text and on the Wikisource lines that were not fully marked. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
-- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines.
+- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines. Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share words with Tashkeela.
 - **The 2026 test**: CC BY-SA 4.0, with the source of every line; see [bench/fresh-2026/README.md](bench/fresh-2026/README.md).
 - **Quran text**: the Tanzil Project, CC BY 3.0; see the last section.
 
@@ -204,11 +216,11 @@ Its files are in [legacy/](legacy/): `harakat.py`, `harakat_v1.py`, `harakat_lzm
 <p align="center" dir="ltr"><span dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ</span><br>
 <sub>Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.</sub></p>
 
-The network is never trusted with the Quran. After it has marked a text, `engine/quran.js` looks for four or more words in a row that stand in the Quran in the same order, and for a text that is a whole short verse on its own. Those words are then written exactly as they stand in the Tanzil Project's verified text, letters and marks; the network has no part in them. Where the same words stand in several places with different marks, the place whose marks agree most with the network's reading of the sentence is used, always one place for the whole quotation. On a tie, a place where the quotation begins and ends a verse comes first, then one whose first letter carries no shadda. Where the writer's letters differ from every place (hamzas not typed, for example), the Quran's own letters are written.
+The network is never trusted with the Quran. After it has marked a text, `engine/quran.js` looks for four or more words in a row that stand in the Quran in the same order, and for a text that is a whole short verse on its own (the first verse of a sura also without the basmala that Tanzil's file writes before it). Those words are then written exactly as they stand in the Tanzil Project's verified text, letters and marks; the network has no part in them. Where the same words stand in several places with different marks, the place whose marks agree most with the network's reading of the sentence is used, always one place for the whole quotation. On a tie, a place where the quotation begins and ends a verse comes first, then one whose first letter carries no shadda. Where the writer's letters differ from every place (hamzas not typed, for example), the Quran's own letters are written.
 
 Quotations of three words or fewer, and the words of a quotation that fall outside such a run, are marked by the network like any other text, and its marks can be wrong there.
 
-`node engine/test_quran.mjs engine/quran-simple.txt` puts every verse, and every run of 4, 5, 6 and 8 words, through the lookup, also typed without hamzas, and checks that what comes out is a verbatim piece of the Tanzil text. Its output is in [bench/results/quran-test.txt](bench/results/quran-test.txt): nothing wrong.
+`node engine/test_quran.mjs engine/quran-simple.txt` puts every verse, every first verse without its basmala, and every run of 4, 5, 6 and 8 words through the lookup, also typed without hamzas, and checks that what comes out is a verbatim piece of the Tanzil text. Its output is in [bench/results/quran-test.txt](bench/results/quran-test.txt): nothing wrong.
 
 The Quran is not used as a test of the network. The lookup writes it verbatim, so a score on it would measure the lookup.
 
