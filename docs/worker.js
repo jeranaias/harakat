@@ -8,11 +8,12 @@
 // then marks text line by line and sends each line back as soon as it is done. Each part of the page has its own channel
 // (key); a newer text on a channel stops the older one between lines.
 //   in:  { type: 'mark', key, id, text }
-//   out: { type: 'progress', got, total } | { type: 'ready', bytes } | { type: 'error', message }
+//   out: { type: 'progress', got, total } | { type: 'ready', bytes, engine } | { type: 'error', message }
 //        | { type: 'line', key, id, k, text, quran } | { type: 'done', key, id, ms, letters }
 import { Harakat } from './harakat.js';
 
-const FILES = ['harakat.bin', 'quran-simple.txt'];
+const forceJs = new URL(import.meta.url).searchParams.get('engine') === 'js';
+const hasWasm = !forceJs && typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function';
 const got = new Map(), total = new Map();
 const report = () => postMessage({ type: 'progress', got: [...got.values()].reduce((a, b) => a + b, 0), total: [...total.values()].reduce((a, b) => a + b, 0) });
 
@@ -31,11 +32,30 @@ async function load(url) {
   return out;
 }
 
+async function loadOptional(url) {
+  try { return await load(url); } catch { return null; }
+}
+
 let h = null;
 const latest = new Map(), cache = new Map();                    // cache: line -> result, so retyping marks only the lines that changed
-const ready = Promise.all(FILES.map(load)).then(([bin, quran]) => {
-  h = Harakat.from(bin).useQuran(new TextDecoder().decode(quran));
-  postMessage({ type: 'ready', bytes: bin.length });
+const ready = Promise.all([
+  load('harakat.bin'),
+  load('quran-simple.txt'),
+  hasWasm ? loadOptional('harakat.wasm') : Promise.resolve(null),
+  hasWasm ? import('./harakat-wasm.js').catch(() => null) : Promise.resolve(null),
+]).then(([bin, quran, wasmBytes, wasmMod]) => {
+  let engine = 'js';
+  if (wasmBytes && wasmMod) {
+    try {
+      if (WebAssembly.validate(wasmBytes)) {
+        const net = wasmMod.createWasmNet(bin, wasmBytes);
+        if (net.simd) { h = Harakat.fromNet(net); engine = 'wasm'; } else net.dispose();
+      }
+    } catch {}
+  }
+  if (!h) h = Harakat.from(bin);
+  h.useQuran(new TextDecoder().decode(quran));
+  postMessage({ type: 'ready', bytes: bin.length, engine });
 }).catch((e) => postMessage({ type: 'error', message: String((e && e.message) || e) }));
 
 const pause = () => new Promise((r) => setTimeout(r, 0));

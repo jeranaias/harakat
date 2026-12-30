@@ -1894,8 +1894,8 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
 
             <div class="files">
                 <div class="file"><code>harakat.js</code><code style="color:var(--gray-light)"> + quran.js</code>
-                    <p class="en">The engine: reads the model and writes the marks.</p>
-                    <p class="ar">المحرك: يقرأ النموذج ويكتب العلامات.</p></div>
+                    <p class="en">The engine: reads the model and writes the marks. Uses <code>harakat-wasm.js</code> and <code>harakat.wasm</code> (68,897 bytes) when WebAssembly SIMD is available.</p>
+                    <p class="ar">المحرك: يقرأ النموذج ويكتب العلامات. يستخدم <code>harakat-wasm.js</code> و <code>harakat.wasm</code> (٦٨٬٨٩٧ بايت) عند توفّر WebAssembly SIMD.</p></div>
                 <div class="file"><code>harakat.bin</code>
                     <p class="en">The model, 2,494,460 bytes.</p>
                     <p class="ar">النموذج، ٢٬٤٩٤٬٤٦٠ بايت.</p></div>
@@ -1939,7 +1939,8 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
         const MARKS = /[\u064B-\u0652\u0670]/g, AR = /[\u0621-\u064A\u0671]/;
         const bare = (s) => s.replace(MARKS, '');
-        const BYTES = 3832550;                       // harakat.bin + quran-simple.txt
+        const forceJs = new URLSearchParams(location.search).get('engine') === 'js';
+        const BYTES = forceJs ? 3832550 : 3901447;   // harakat.bin + quran-simple.txt (+ harakat.wasm)
         let lang = 'en';
         // Arabic mode writes numbers in Arabic-Indic digits, with the Arabic decimal, thousands and percent signs
         const arNum = (x) => String(x).replace(/(\d),(?=\d)/g, '$1\u066C').replace(/(\d)\.(?=\d)/g, '$1\u066B')
@@ -2090,9 +2091,25 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         // Where module workers are missing, the engine runs in the page itself.
         async function local() {
             try {
-                const { Harakat } = await import('./harakat.js');
-                const [bin, quran] = await Promise.all(['harakat.bin', 'quran-simple.txt'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); })));
-                const h = Harakat.from(bin).useQuran(new TextDecoder().decode(quran));
+                const hasWasm = !forceJs && typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function';
+                const [{ Harakat }, bin, quran, wasmBytes, wasmMod] = await Promise.all([
+                    import('./harakat.js'),
+                    fetch('harakat.bin').then((r) => { if (!r.ok) throw new Error('harakat.bin'); return r.arrayBuffer(); }),
+                    fetch('quran-simple.txt').then((r) => { if (!r.ok) throw new Error('quran-simple.txt'); return r.arrayBuffer(); }),
+                    hasWasm ? fetch('harakat.wasm').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : Promise.resolve(null),
+                    hasWasm ? import('./harakat-wasm.js').catch(() => null) : Promise.resolve(null),
+                ]);
+                let h = null;
+                if (wasmBytes && wasmMod) {
+                    try {
+                        if (WebAssembly.validate(wasmBytes)) {
+                            const net = wasmMod.createWasmNet(bin, wasmBytes);
+                            if (net.simd) h = Harakat.fromNet(net); else net.dispose();
+                        }
+                    } catch {}
+                }
+                if (!h) h = Harakat.from(bin);
+                h.useQuran(new TextDecoder().decode(quran));
                 engine.worker = { postMessage({ key, id, text }) {
                     const t0 = performance.now();
                     text.split('\n').forEach((line, k) => { const r = line.trim() ? h.mark(line, { details: true }) : { text: line, quran: [] }; on({ type: 'line', key, id, k, text: r.text, quran: r.quran }); });
@@ -2109,7 +2126,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         panes.get('main').typed();
 
         try {
-            engine.worker = new Worker('worker.js', { type: 'module' });
+            engine.worker = new Worker(forceJs ? 'worker.js?engine=js' : 'worker.js', { type: 'module' });
             engine.worker.onmessage = (e) => on(e.data);
             engine.worker.onerror = (e) => { e.preventDefault(); if (!engine.ready) { engine.worker = null; local(); } };
         } catch { local(); }
