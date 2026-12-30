@@ -325,11 +325,13 @@ function allowed(X, t) {
 // ---- the whole thing --------------------------------------------------------------------------------------------------------
 
 export class Harakat {
-  constructor(model) { this.net = new Net(model); this.cfg = model.cfg; this.quran = null; }
+  constructor(model) { this.net = model.net || new Net(model); this.cfg = model.cfg; this.quran = null; }
 
   // the verified Quran text (Tanzil's file, verbatim): every quotation of four or more words is then written with its marks
   useQuran(tanzilText) { this.quran = new Quran(tanzilText); return this; }
   static from(bytes) { return new Harakat(unpack(bytes)); }
+  // use another network with the same probs(X) contract, such as the WebAssembly one (wasm/harakat-wasm.js)
+  static fromNet(net) { return new Harakat({ cfg: net.cfg, net }); }
   static async load(url) { const r = await fetch(url); if (!r.ok) throw new Error(`could not load ${url}`); return Harakat.from(await r.arrayBuffer()); }
 
   // the 15 class probabilities of every letter position of a text without marks
