@@ -17,10 +17,14 @@ A new engine and model replace the Python package of version 3.5.1. [README.md](
 
 ### Added
 - `engine/harakat.js`, an ES module with no dependencies, and its model `engine/harakat.bin` (2,494,460 bytes). They run in a web page or in Node. No Tashkeela was used, either in the model or in its teachers.
-- The Quran lookup, `engine/quran.js`. Four or more words in a row that stand in the Quran, and a text that is a whole short verse, are written from the Tanzil Project's verified text, `engine/quran-simple.txt` (CC BY 3.0), not by the network.
+- The Quran lookup, `engine/quran.js`. Four or more words in a row that stand in the Quran, and a text that is a whole short verse (the first verse of a sura also without its basmala), are written from the Tanzil Project's verified text, `engine/quran-simple.txt` (CC BY 3.0), not by the network.
 - `engine/mark.mjs`, a command line for Node, and `engine/test_quran.mjs`, the test of the Quran lookup.
 - Optional WebAssembly (SIMD128) forward pass in `wasm/`, copied to `docs/harakat-wasm.js` and `docs/harakat.wasm`. The site loads it in parallel and falls back silently to the JavaScript engine when WebAssembly SIMD is unavailable or loading fails, or when `?engine=js` is in the URL.
 - `bench/`: the scorer, the result logs, and the 2026 test with its two keys and their SHA-256 hashes.
+- `SCOREBOARD.md`: Harakat and 24 other systems on every public test, counted by us and with the programs of six other groups, beside the figures that others published: who is ahead, where, by how much and why.
+- `CLAIMS.md`: what this repository claims, how to check each claim, and what it does not claim.
+- `bench/check.py` marks every public test again and compares every count with the published one; with `--wasm` it does so with the network that the demo page runs, in a few minutes. `bench/rivals.py` runs the other systems, `bench/check_scorers.py` compares our copies of other people's scorers with the originals, and `bench/scoreboard.py` makes the tables from the counts and works out the claims.
+- Two workflows: "Check our claims", on every change and every Friday, and "Run the other systems". Anyone can start them in a fork.
 
 ### Changed
 - The site at <https://jeranaias.github.io/harakat/> runs the new engine in the browser.

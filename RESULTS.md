@@ -8,7 +8,9 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
 
 # Results and method
 
-Harakat is a prototype. This file gives, for every test it was measured on, what kind of text the test is, its licence and whether it may be republished, what the lab's review of the test found, and the numbers. Every number comes from a file in [bench/results/](bench/results/), named beside it. The measurements were made on 29 December 2026.
+Harakat is a prototype. How it stands against every other system is in [SCOREBOARD.md](SCOREBOARD.md), and how to check that is in [CLAIMS.md](CLAIMS.md). This file holds the lab's own measurements: for every test, what kind of text it is, its licence and whether it may be republished, what the lab's review of it found, and the numbers. Every number comes from a file in [bench/results/](bench/results/), named beside it. The measurements were made on 29 December 2026.
+
+On 30 December 2026 the public tests were marked and counted again with the programs in this repository: [bench/check.py](bench/check.py) for Harakat, [bench/rivals.py](bench/rivals.py) for the others. For Harakat and rawi-ensemble the shares of words wrong are the same as in the table below, and those of letters are the same to 0.05 points.
 
 ## What was measured
 
@@ -33,7 +35,7 @@ Other systems appear in some logs; see *Names in the logs* at the end.
 - Where the public keys disagree with one another, both writings count, for every system: the sukun of a word read alone or the connecting vowel before a joining alef (قَرَّرَتْ / قَرَّرَتِ الشَّرِكَةُ), and the article's helping kasra on the lam or on the alef (الِاسْتِقْلَالُ / الْاِسْتِقْلَالُ).
 - "Letters wrong" is the share of judged letters with a wrong mark. "No endings" leaves out the last letter of every word. The 95% ranges in the logs come from 400 resamples of the lines.
 - The scorer is [bench/score.py](bench/score.py), the lab's scorer with its own command line. On the 2026 test it gives the numbers of the lab's logs exactly, for both keys and both systems.
-- The logs also have a "strict" column: text2tashkeel's own scorer (its `benchmarks/suite.py`, Apache-2.0), which judges every letter, including those the key leaves bare. It is not used in the tables here.
+- The logs also have a "strict" column: text2tashkeel's own scorer (its `benchmarks/suite.py`, Apache-2.0), which judges every letter, including those the key leaves bare. It is not used in the tables here; SCOREBOARD.md has tables with it.
 
 ## All numbers
 
@@ -102,17 +104,7 @@ Both keys are reported. The review covered only the places where those three sys
 
 **Review verdict.** None: the review that made key v1.1 takes its place.
 
-**Other systems on the 2026 test**, % of words wrong, every writing (`exam-fresh-2026.txt` for key v1.0, `exam-fresh-2026v11.txt` for key v1.1):
-
-| System | Key v1.0 | Key v1.1 |
-|---|--:|--:|
-| rawi-v3-int8 (text2tashkeel) | 9.0 | 8.4 |
-| Tashkeel-v3 (`v3`) | 13.2 | 13.0 |
-| CATT, encoder-decoder (`catt-ed`) | 13.4 | 12.9 |
-| CATT, encoder only (`catt-eo`) | 14.7 | 14.4 |
-| libtashkeel | 18.8 | 18.5 |
-| `bilstm` | 30.2 | 30.0 |
-| Harakat 3.5.1, the earlier version of this repository (`old-harakat`) | 45.2 | 45.1 |
+**Other systems on the 2026 test.** They are all in [SCOREBOARD.md](SCOREBOARD.md). The lab ran some of them first (`exam-fresh-2026.txt` for key v1.0, `exam-fresh-2026v11.txt` for key v1.1). Its numbers for CATT and Tashkeel-v3 are up to 0.7 points lower than those of the scoreboard, which come from a program that anyone can run and that gives these systems the figures their makers publish. Harakat 3.5.1, the earlier version of this repository (`old-harakat` in those logs), gets 45.2% of the words wrong with key v1.0 and 45.1% with key v1.1.
 
 ## Public tests
 
@@ -138,7 +130,7 @@ Both keys are reported. The review covered only the places where those three sys
 | The previous model (`js-b9h+j`) | 8.8 | 5.6 | 9.0 | 10.6 | 25.2 | 12.6 | 12.0 |
 | rawi-ensemble | 15.2 | 16.6 | 19.2 | 27.6 | 35.6 | 31.8 | 24.3 |
 
-**WikiNewsMax** (the same lab and licence). The WikiNews 2014 text marked again, in full. The lab put its key on its own copy of WikiNews 2014; words whose letters the new key corrects are not judged. libtashkeel is not compared on it, because it was trained on this text.
+**WikiNewsMax** (the same lab and licence). The WikiNews 2014 text marked again, in full. The lab put its key on its own copy of WikiNews 2014; words whose letters the new key corrects are not judged. libtashkeel is not compared on it, because it was almost certainly trained on this text.
 
 **WikiNews 2014** (released by QCRI with Farasa). News from Arabic WikiNews. The review found the key clean, but much of what strong systems "get wrong" is foreign and proper names that the key writes with a bare sukun and no case. libtashkeel was almost certainly trained on this key and is never compared on it.
 
@@ -148,7 +140,7 @@ Both keys are reported. The review covered only the places where those three sys
 
 **CATT** (the CATT project's test). 742 sentences taken from a news site in 2023, marked by two experts and checked by a third. The key mixes two marking styles and leaves foreign names bare, and 35 sentences appear twice with different marks: the two copies disagree on 8 to 10% of their words. It should not rank systems that are within about 3 points of each other.
 
-**SadeedDiac-25** (Misraj AI; arXiv 2504.21635; Hugging Face `Misraj/SadeedDiac-25`). The modern part is 454 paragraphs of web articles, first marked by a language model and then corrected by two experts; about 2% of its words are noise. The classical part is 600 paragraphs from the Fadel test set of Tashkeela, with its marks almost unchanged, so it inherits that test's errors and its overlap with Tashkeela. Only its lines that share no run of 8 words with Tashkeela's training file are reported here, since Tashkeela is in the training text of many systems.
+**SadeedDiac-25** (Misraj AI; arXiv 2504.21635; Hugging Face `Misraj/SadeedDiac-25`). The modern part is 454 paragraphs of web articles, first marked by a language model and then corrected by two experts; about 2% of its words are noise. The classical part is 600 paragraphs from the Fadel test set of Tashkeela, with its marks almost unchanged, so it inherits that test's errors and its overlap with Tashkeela. Only its lines that share no run of 8 words with Tashkeela's training file are reported here, since Tashkeela is in the training text of many systems. Which lines those are cannot be checked from this repository, so SCOREBOARD.md counts all 600.
 
 On classical text, other systems still do better than this model. On those clean lines (`exam-sadeed-classic-clean.txt`, `exam-c7nbq.txt`, % of words wrong): Tashkeel-v3 2.9, CATT 4.1 (encoder only) and 4.6 (encoder-decoder), the lab's earlier model trained with Tashkeela (b8q, not released) 4.7, the same design trained without it (b8nbq) 7.6, Harakat 5.2, the previous model 7.4, rawi-ensemble 8.7, libtashkeel 20.9. Part of the gain from 7.4 to 5.2 may come from the training text: Arabic Wikisource and the web carry the same classical books as this test, though none of these lines shares a run of 8 words with the training text (`overlap-c7nbq.txt`).
 
@@ -158,7 +150,7 @@ On classical text, other systems still do better than this model. On those clean
 
 **ClArTTS** (arXiv 2303.00069). 205 transcripts of a speech corpus recorded from one classical book. That book is in the training text of every system tested, this one included, so its numbers are not reported, and its rows were removed from the copies of the logs.
 
-**Reviewed but not run.** The Fadel Tashkeela test: drawn from Tashkeela (GPL), and about 40% of its lines stand word for word in the Tashkeela training file that other systems learned from; SadeedDiac-25's classical part covers the same ground. CamelProp, a test of proper names (CC BY-SA according to its paper): suitable only as a side test of names. Not available: ATB3 (LDC, paid, non-commercial), MultiDiac, KSAA 2026 (key hidden), the Fanar poetry test (not released), Dia2 (gated, and not a test). NADI 2025 has no licence tag.
+**Reviewed but not run by the lab.** The Fadel Tashkeela test: drawn from Tashkeela (GPL), and about 40% of its lines stand word for word in the Tashkeela training file that other systems learned from; SadeedDiac-25's classical part covers the same ground. It has been run since, and is in SCOREBOARD.md. CamelProp, a test of proper names (CC BY-SA according to its paper): suitable only as a side test of names. Not available: ATB3 (LDC, paid, non-commercial), MultiDiac, KSAA 2026 (key hidden), the Fanar poetry test (not released), Dia2 (gated, and not a test). NADI 2025 has no licence tag.
 
 ## Training text and the tests
 
@@ -166,7 +158,7 @@ The model was trained in two stages. The first is the previous model's: Arabic w
 
 Tashkeela is a collection of public-domain classical books (hadith, fiqh, sira and more), mostly from al-Maktaba al-Shamila, and the same books are copied on many websites, Islamic libraries above all, and on Wikisource. Many of the new lines therefore share words with Tashkeela without coming from it. Of the classical web lines, 27% share a run of 8 words with Tashkeela (443,643 of 1,656,580); of the modern web lines, 3%; of the fully marked Wikisource lines, 9% (28,097 of 303,871). These lines came from FineWeb-2 and Wikisource, not from Tashkeela, and none of the sites they come from looked like a copy of Tashkeela's files. The share was not measured for the partly marked web lines, or for the Wikisource lines that were partly marked or bare.
 
-The test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. Before the second stage, every new line was checked against every test: none shares a run of 8 words with a test line, and no test line of 4 to 7 words stands whole in one. A check over all of the model's training text (`overlap-c7nbq.txt`) found the same for the new text. The text of the first stage shares a run of 8 words with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs, 3 lines of SadeedDiac-25's modern part (two of them Quran quotations) and 5 of the everyday web text, and from 1 to 8 test lines of 4 to 7 words stand whole in it in each of six tests. Test lines of one to three words stand whole in both stages, as such short lines do in any large text.
+The test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. Before the second stage, every new line was checked against every test: none shares a run of 8 words with a test line, and no test line of 4 to 7 words stands whole in one. A check over all of the model's training text (`overlap-c7nbq.txt`) found the same for the new text. The text of the first stage shares a run of 8 words with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs, 3 lines of SadeedDiac-25's modern part (two of them Quran quotations) and 5 of the everyday web text, and from 1 to 8 test lines of 4 to 7 words stand whole in it in each of six tests. Test lines of one to three words stand whole in both stages, as such short lines do in any large text. Fadel's test is not in that file, nor are the 262 classical lines of SadeedDiac-25 that share words with Tashkeela.
 
 For Wild2MaxDiacs the result without the touched sentences is above. In the 2026 test, 9 of the 332 lines share a run of 8 words with one or more of the lab's training materials, the 4 above among them. Without those 9 lines this model gets 4.2% of words wrong instead of 4.3%, and rawi-ensemble 9.0% as with them (`fresh-report-c7nbq.txt`, key v1.0, every writing).
 
@@ -181,7 +173,7 @@ For Wild2MaxDiacs the result without the touched sentences is above. In the 2026
 
 ## The Quran
 
-The Tanzil text is not used as a test of the network. The review of it found the text exact, and the lookup writes every quotation from it verbatim, so a score on it would measure the lookup. The lookup has its own test, `node engine/test_quran.mjs engine/quran-simple.txt`, which puts every verse and every run of 4, 5, 6 and 8 words through it, also typed without hamzas. Its output (`bench/results/quran-test.txt`): all 6,236 verses come out verbatim, 6,234 from their own place and 2 from another verse with the same letters, and no run comes out wrong.
+The Tanzil text is not used as a test of the network. The review of it found the text exact, and the lookup writes every quotation from it verbatim, so a score on it would measure the lookup. The lookup has its own test, `node engine/test_quran.mjs engine/quran-simple.txt`, which puts every verse and every run of 4, 5, 6 and 8 words through it, also typed without hamzas. Its output (`bench/results/quran-test.txt`): all 6,236 verses come out verbatim, 6,234 from their own place and 2 (15:5 and 80:32) from another verse with the same letters (23:43 and 79:33); the 112 first verses that Tanzil's file writes after a basmala come out exactly without it too; and no run comes out wrong.
 
 The Quran text is the Tanzil Quran Text (Simple, version 1.1), Copyright (C) 2007-2026 Tanzil Project, CC BY 3.0, from <https://tanzil.net>, used unchanged with its notice.
 
