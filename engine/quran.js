@@ -16,6 +16,7 @@ const MARKS_G = new RegExp(MARKS.source, 'g');
 const FOLD = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه', 'ی': 'ي', 'ک': 'ك' };
 const LEAD = /^[^\u0621-\u064a\u0671-\u06d3]+/, TRAIL = /[^\u0621-\u064a\u0671-\u06d3\u064b-\u0652\u0670]+$/;
 export const LEAST = 4;                                          // so many words in a row make a quotation
+const BASMALA = 'بسم الله الرحمن الرحيم';
 
 const bare = (w) => w.replace(MARKS_G, '');
 export const key = (w) => [...bare(w)].map((c) => FOLD[c] || c).join('');
@@ -48,7 +49,10 @@ export class Quran {
     this.at = new Map(); this.verse = new Map();
     const put = (m, g, i) => { const a = m.get(g); if (a) a.push(i); else m.set(g, [i]); };
     for (let i = 0; i + least <= this.K.length; i++) put(this.at, this.K.slice(i, i + least).join(' '), i);
-    this.V.forEach((a, j) => { const b = j + 1 < this.V.length ? this.V[j + 1] : this.W.length; if (b - a < least) put(this.verse, this.K.slice(a, b).join(' '), a); });
+    this.V.forEach((v, j) => {                                          // Tanzil's file writes the basmala before the first verse of a sura; people quote that verse without it
+      const b = j + 1 < this.V.length ? this.V[j + 1] : this.W.length, a = b - v > 4 && this.K.slice(v, v + 4).join(' ') === BASMALA ? v + 4 : v;
+      if (b - a < least) put(this.verse, this.K.slice(a, b).join(' '), a);
+    });
   }
 
   // keys of the words of a text ('' for no word) -> [[first word, number of words, places in the Quran]], longest runs first come, never overlapping
