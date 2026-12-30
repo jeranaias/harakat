@@ -845,7 +845,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
             display: block;
             height: 12px;
             border-radius: 6px;
-            width: calc(var(--v) * 3.6%);
+            width: calc(var(--v) * 5%);
             flex: none;
         }
 
@@ -853,6 +853,17 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         .bar.us span { color: var(--primary-dark); }
         .bar.them i { background: #cbd5e1; }
         .bar.them span { color: var(--gray); font-weight: 500; }
+
+        .res-note {
+            max-width: 1000px;
+            margin: 18px auto 0;
+            text-align: center;
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: var(--gray);
+        }
+
+        .res-note a { display: inline-block; padding: 8px 12px; font-weight: 600; color: var(--primary-dark); }
 
         .notes {
             max-width: 1000px;
@@ -1253,6 +1264,12 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
             .closing .ar-line { font-size: 16px; }
         }
 
+        /* The two pills at the top stay apart on narrow phones */
+        @media (max-width: 430px) {
+            .lang-btn { padding: 8px 9px; }
+            .hero-badge { padding: 6px 10px; gap: 6px; font-size: 11px; }
+        }
+
         /* Extra small screens */
         @media (max-width: 380px) {
             .arabic-title { font-size: 84px; }
@@ -1323,6 +1340,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         html[data-theme="dark"] .res-key,
         html[data-theme="dark"] .res-name small,
         html[data-theme="dark"] .note p,
+        html[data-theme="dark"] .res-note,
         html[data-theme="dark"] .step p { color: var(--gray-light); }
         html[data-theme="dark"] .showcase { background: var(--dark); border-top: 1px solid rgba(255, 255, 255, 0.06); }
         html[data-theme="dark"] .showcase-card { background: var(--dark-soft); }
@@ -1331,6 +1349,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         html[data-theme="dark"] .note { background: var(--dark); }
         html[data-theme="dark"] .res-key .k-them,
         html[data-theme="dark"] .bar.them i { background: #475569; }
+        html[data-theme="dark"] .res-note a,
         html[data-theme="dark"] .bar.us span { color: var(--primary-light); }
         html[data-theme="dark"] .bar.them span { color: var(--gray-light); }
         html[data-theme="dark"] .note .ar-word,
@@ -1452,30 +1471,30 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
 
                     <div class="hero-stats">
                         <div class="stat-card">
-                            <div class="stat-value n">4.3%</div>
+                            <div class="stat-value n" data-is="2026 harakat">4.3%</div>
                             <div class="stat-label en">Words wrong, 2026 text</div>
                             <div class="stat-label ar">نسبة الكلمات الخاطئة في نصوص ٢٠٢٦</div>
-                            <div class="stat-vs en">5 MB rival: 9.0%</div>
-                            <div class="stat-vs ar">المنافس (٥ ميغابايت): ٩٫٠٪</div>
+                            <div class="stat-vs en">next best, <span data-is="next name">HAT-803M</span>: <span data-is="next">5.6%</span></div>
+                            <div class="stat-vs ar">يليه <span data-is="next name">HAT-803M</span>: <span data-is="next">٥٫٦٪</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-value"><span class="n">2.5</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></div>
                             <div class="stat-label en">Model size</div>
                             <div class="stat-label ar">حجم النموذج</div>
-                            <div class="stat-vs en">rival: 4.9 MB</div>
-                            <div class="stat-vs ar">المنافس: ٤٫٩ ميغابايت</div>
+                            <div class="stat-vs en"><span data-is="next name">HAT-803M</span>: <span data-is="next size">1.6</span> GB</div>
+                            <div class="stat-vs ar">حجم <span data-is="next name">HAT-803M</span>: <span data-is="next size">١٫٦</span> غيغابايت</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value n">9 / 9</div>
-                            <div class="stat-label en">Tests where it beats the rival</div>
-                            <div class="stat-label ar">اختبارات تفوّق فيها على المنافس</div>
+                            <div class="stat-value n" data-is="beaten">24 / 24</div>
+                            <div class="stat-label en">Other systems it beats there</div>
+                            <div class="stat-label ar">أنظمة أخرى تفوّق عليها في هذه النصوص</div>
                             <div class="stat-vs en">same text, same scorer</div>
                             <div class="stat-vs ar">النصوص نفسها والمقياس نفسه</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-value n">6,236</div>
-                            <div class="stat-label en">Quran verses, every one exact</div>
-                            <div class="stat-label ar">آية قرآنية، جميعها مطابقة</div>
+                            <div class="stat-label en">Quran verses, copied, never guessed</div>
+                            <div class="stat-label ar">آية قرآنية تُنقل نقلًا ولا تُخمَّن</div>
                             <div class="stat-vs en">from Tanzil's verified text</div>
                             <div class="stat-vs ar">من نص تنزيل الموثّق</div>
                         </div>
@@ -1665,16 +1684,16 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         <div class="container">
             <div class="section-header">
                 <div class="section-badge"><span class="en-inline">Measured</span><span class="ar-inline">القياس</span></div>
-                <h2 class="en">Tested Against a Model Twice Its Size</h2>
-                <h2 class="ar">مقارنة بنموذج ضعف حجمه</h2>
-                <p class="en">Percent of words with a wrong mark; lower is better. Harakat and rawi-ensemble, the strongest small model we found, get the same plain text, and one scorer judges both.</p>
-                <p class="ar">نسبة الكلمات التي فيها علامة خاطئة، والأقل أفضل. يُعطى حَرَكَات و rawi-ensemble، أقوى نموذج صغير وجدناه، النصَّ نفسه بلا تشكيل، ويحكم عليهما مقياس واحد.</p>
+                <h2 class="en">Tested Against <span data-is="others">24</span> Other Systems</h2>
+                <h2 class="ar">مقارنة بـ<span data-is="others">٢٤</span> نظامًا آخر</h2>
+                <p class="en">Percent of words with a wrong mark; lower is better. The second bar is BARQ, the strongest other system under 10 MB that we found. Both get the same plain text, and one scorer judges both.</p>
+                <p class="ar">نسبة الكلمات التي فيها علامة خاطئة، والأقل أفضل. الشريط الثاني لنظام BARQ، أقوى ما وجدناه من الأنظمة الأخرى التي يقل حجمها عن ١٠ ميغابايت. يُعطى الاثنان النصَّ نفسه بلا تشكيل، ويحكم عليهما مقياس واحد.</p>
             </div>
 
             <div class="res-table">
                 <div class="res-key">
-                    <span><i class="k-us"></i><b><span class="en-inline">Harakat</span><span class="ar-inline">حَرَكَات</span></b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n">2,494,460</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
-                    <span><i class="k-them"></i><b>rawi-ensemble</b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n">4,943,114</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
+                    <span><i class="k-us"></i><b><span class="en-inline">Harakat</span><span class="ar-inline">حَرَكَات</span></b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n" data-is="bytes harakat">2,494,460</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
+                    <span><i class="k-them"></i><b>BARQ</b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n" data-is="bytes barq">4,079,176</span> <span class="en-inline">bytes with its program</span><span class="ar-inline">بايت مع برنامجه</span></span>
                 </div>
 
                 <div class="res-row">
@@ -1684,8 +1703,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٣٢ سطرًا نُشرت في ٢٠٢٦، وأُقفل مفتاح الإجابة قبل تشغيل أي نموذج.</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:4.3"><i></i><span class="n">4.3%</span></div>
-                        <div class="bar them" style="--v:9.0"><i></i><span class="n">9.0%</span></div>
+                        <div class="bar us" style="--v:4.3"><i></i><span class="n" data-is="2026 harakat">4.3%</span></div>
+                        <div class="bar them" style="--v:6.0"><i></i><span class="n" data-is="2026 barq">6.0%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
@@ -1695,8 +1714,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٠٠٠ كلمة صعبة من إجابات روبوتات المحادثة وكتب الأطفال والأخبار والروايات والشعر ونصوص الأمم المتحدة</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:11.0"><i></i><span class="n">11.0%</span></div>
-                        <div class="bar them" style="--v:24.3"><i></i><span class="n">24.3%</span></div>
+                        <div class="bar us" style="--v:11.0"><i></i><span class="n" data-is="wild2max harakat">11.0%</span></div>
+                        <div class="bar them" style="--v:16.9"><i></i><span class="n" data-is="wild2max barq">16.9%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
@@ -1706,8 +1725,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٩٣ سطرًا إخباريًا، بمفتاح WikiNewsMax المصحَّح</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:6.2"><i></i><span class="n">6.2%</span></div>
-                        <div class="bar them" style="--v:14.3"><i></i><span class="n">14.3%</span></div>
+                        <div class="bar us" style="--v:6.2"><i></i><span class="n" data-is="wikinewsmax harakat">6.2%</span></div>
+                        <div class="bar them" style="--v:7.5"><i></i><span class="n" data-is="wikinewsmax barq">7.5%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
@@ -1717,19 +1736,19 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٥٦ سطرًا إخباريًا</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:5.6"><i></i><span class="n">5.6%</span></div>
-                        <div class="bar them" style="--v:12.4"><i></i><span class="n">12.4%</span></div>
+                        <div class="bar us" style="--v:5.6"><i></i><span class="n" data-is="wikinews-2024 harakat">5.6%</span></div>
+                        <div class="bar them" style="--v:6.2"><i></i><span class="n" data-is="wikinews-2024 barq">6.2%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
                     <div class="res-name">
                         <b>PADT</b>
-                        <small class="en">Prague Arabic Dependency Treebank, 1,493 news lines</small>
-                        <small class="ar">بنك براغ للأشجار النحوية العربية، ١٤٩٣ سطرًا إخباريًا</small>
+                        <small class="en">Prague Arabic Dependency Treebank, 1,589 news lines</small>
+                        <small class="ar">بنك براغ للأشجار النحوية العربية، ١٥٨٩ سطرًا إخباريًا</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:6.4"><i></i><span class="n">6.4%</span></div>
-                        <div class="bar them" style="--v:9.0"><i></i><span class="n">9.0%</span></div>
+                        <div class="bar us" style="--v:6.4"><i></i><span class="n" data-is="padt harakat">6.4%</span></div>
+                        <div class="bar them" style="--v:6.3"><i></i><span class="n" data-is="padt barq">6.3%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
@@ -1739,8 +1758,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">مجموعة الاختبار في معيار CATT، ‏٧٤٢ سطرًا</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:8.7"><i></i><span class="n">8.7%</span></div>
-                        <div class="bar them" style="--v:15.8"><i></i><span class="n">15.8%</span></div>
+                        <div class="bar us" style="--v:8.7"><i></i><span class="n" data-is="catt harakat">8.7%</span></div>
+                        <div class="bar them" style="--v:9.1"><i></i><span class="n" data-is="catt barq">9.1%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
@@ -1750,58 +1769,64 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٤٥٤ سطرًا من العربية الفصحى المعاصرة</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:6.3"><i></i><span class="n">6.3%</span></div>
-                        <div class="bar them" style="--v:13.7"><i></i><span class="n">13.7%</span></div>
+                        <div class="bar us" style="--v:6.3"><i></i><span class="n" data-is="sadeed-modern harakat">6.3%</span></div>
+                        <div class="bar them" style="--v:9.2"><i></i><span class="n" data-is="sadeed-modern barq">9.2%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
                     <div class="res-name">
-                        <b class="en">Everyday web text</b><b class="ar">نصوص الويب اليومية</b>
-                        <small class="en">227 sentences: ads, advice, sport, stories, technology, travel and news</small>
-                        <small class="ar">٢٢٧ جملة: إعلانات ونصائح ورياضة وقصص وتقنية وسفر وأخبار</small>
+                        <b class="en">Sadeed, classical</b><b class="ar">سديد، العربية التراثية</b>
+                        <small class="en">600 lines from old books</small>
+                        <small class="ar">٦٠٠ سطر من كتب التراث</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:3.0"><i></i><span class="n">3.0%</span></div>
-                        <div class="bar them" style="--v:7.8"><i></i><span class="n">7.8%</span></div>
+                        <div class="bar us" style="--v:4.7"><i></i><span class="n" data-is="sadeed-old harakat">4.7%</span></div>
+                        <div class="bar them" style="--v:4.4"><i></i><span class="n" data-is="sadeed-old barq">4.4%</span></div>
                     </div>
                 </div>
                 <div class="res-row">
                     <div class="res-name">
-                        <b class="en">Classical Arabic</b><b class="ar">العربية التراثية</b>
-                        <small class="en">Sadeed's classical test, the 338 lines found in no training text</small>
-                        <small class="ar">اختبار سديد التراثي، الأسطر الـ٣٣٨ التي لا ترد في أي نص تدريب</small>
+                        <b>Fadel</b>
+                        <small class="en">2,500 lines from old books</small>
+                        <small class="ar">٢٥٠٠ سطر من كتب التراث</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:5.2"><i></i><span class="n">5.2%</span></div>
-                        <div class="bar them" style="--v:8.7"><i></i><span class="n">8.7%</span></div>
+                        <div class="bar us" style="--v:5.1"><i></i><span class="n" data-is="fadel harakat">5.1%</span></div>
+                        <div class="bar them" style="--v:4.7"><i></i><span class="n" data-is="fadel barq">4.7%</span></div>
                     </div>
                 </div>
+            </div>
+            <div class="res-note" data-level="wikinews-2024 padt catt sadeed-old" data-behind="fadel">
+                <p class="en">On WikiNews 2024, PADT, CATT and Sadeed's classical part the difference is small enough to be chance. On Fadel BARQ is ahead, and on the other four Harakat is.</p>
+                <p class="ar">الفرق صغير قد يكون مصادفة في ويكي الأخبار ٢٠٢٤ و PADT و CATT والجزء التراثي من سديد. ويتقدّم BARQ في Fadel، ويتقدّم حَرَكَات في الاختبارات الأربعة الباقية.</p>
+                <p><a href="https://github.com/jeranaias/harakat/blob/main/SCOREBOARD.md" target="_blank" rel="noopener"><span class="en-inline">Every system on every test</span><span class="ar-inline">كل الأنظمة في كل الاختبارات</span></a>
+                <a href="https://github.com/jeranaias/harakat/blob/main/CLAIMS.md" target="_blank" rel="noopener"><span class="en-inline">Check the numbers yourself</span><span class="ar-inline">تحقّق من الأرقام بنفسك</span></a></p>
             </div>
 
             <div class="notes">
                 <div class="note">
                     <h3 class="en">How a word is judged</h3>
-                    <h3 class="ar">كيف تُحكم الكلمة</h3>
+                    <h3 class="ar">كيف يُحكم على الكلمة</h3>
                     <p class="en">A word is wrong if any mark the answer key gives it is wrong, case endings included. Letters the key leaves bare are not judged, nor is the sukun. Where a key lists more than one right writing, any of them counts.</p>
-                    <p class="ar">تُعدّ الكلمة خاطئة إذا أخطأت أي علامة وضعها مفتاح الإجابة عليها، بما في ذلك علامات الإعراب. ولا تُحتسب الحروف التي تركها المفتاح بلا علامة، ولا السكون. وإذا ذكر المفتاح أكثر من كتابة صحيحة قُبلت أيٌّ منها.</p>
+                    <p class="ar">تُعدّ الكلمة خاطئة إذا كانت أي علامة وضعها مفتاح الإجابة عليها خاطئة، بما في ذلك علامات الإعراب. ولا تُحتسب الحروف التي تركها المفتاح بلا علامة، ولا السكون. وإذا ذكر المفتاح أكثر من كتابة صحيحة قُبلت أيٌّ منها.</p>
                 </div>
                 <div class="note">
                     <h3 class="en">The 2026 answer key</h3>
                     <h3 class="ar">مفتاح إجابة ٢٠٢٦</h3>
-                    <p class="en">The key was locked before any model ran on the text. Later, every word where a model disagreed with it was reviewed without knowing which model wrote it, and the key changed only where two review rounds agreed. Locked key: 4.3% against 9.0%. Reviewed key: 3.9% against 8.5%. The author, who taught Arabic at the Defense Language Institute (DLI), checked 100 random words of the key: 99 were right.</p>
-                    <p class="ar">أُقفل المفتاح قبل أن يعمل أي نموذج على النص. ثم رُوجعت كل كلمة خالف فيها نموذجٌ المفتاحَ دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: ٤٫٣٪ مقابل ٩٫٠٪. المفتاح بعد المراجعة: ٣٫٩٪ مقابل ٨٫٥٪. وراجع مؤلفُ المشروع، وقد درّس العربية في معهد اللغات التابع لوزارة الدفاع الأمريكية (DLI)، عيّنةً عشوائية من ١٠٠ كلمة من المفتاح، فوجد ٩٩ منها صحيحة.</p>
+                    <p class="en">An AI marked the key by written rules, and it was locked before any model ran on the text. Later, AI reviewers judged every word where one of three models disagreed with it, without knowing which model wrote it, and the key changed only where two rounds agreed. Locked key: <span data-is="2026 harakat">4.3%</span> against <span data-is="2026 barq">6.0%</span>. Reviewed key: <span data-is="2026-v1.1 harakat">3.9%</span> against <span data-is="2026-v1.1 barq">5.5%</span>. The author, who taught Arabic at the Defense Language Institute (DLI), checked 100 random words of the key: 99 were right.</p>
+                    <p class="ar">شكّل المفتاحَ ذكاءٌ اصطناعي وفق قواعد مكتوبة، وأُقفل قبل أن يعمل أي نموذج على النص. ثم راجع الذكاء الاصطناعي أيضًا كل كلمة خالف فيها أحدُ ثلاثة نماذج المفتاحَ، دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: <span data-is="2026 harakat">٤٫٣٪</span> مقابل <span data-is="2026 barq">٦٫٠٪</span>. المفتاح بعد المراجعة: <span data-is="2026-v1.1 harakat">٣٫٩٪</span> مقابل <span data-is="2026-v1.1 barq">٥٫٥٪</span>. وراجع مؤلفُ المشروع، وقد درّس العربية في معهد اللغات التابع لوزارة الدفاع الأمريكية (DLI)، عيّنةً عشوائية من ١٠٠ كلمة من المفتاح، فوجد ٩٩ منها صحيحة.</p>
                 </div>
                 <div class="note">
-                    <h3 class="en">No test text in training</h3>
-                    <h3 class="ar">لا نصوص اختبار في التدريب</h3>
-                    <p class="en">Lines of a public test that also appear in training text were taken out of the classical test and checked apart in Wild2Max, where 316 lines were touched. The lead holds without them.</p>
-                    <p class="ar">الأسطر من الاختبارات العامة التي ترد أيضًا في نصوص التدريب حُذفت من الاختبار التراثي، وفُحصت على حدة في Wild2Max حيث مسّت ٣١٦ سطرًا. ويبقى التفوق قائمًا من دونها.</p>
+                    <h3 class="en">Test text in the training text</h3>
+                    <h3 class="ar">نصوص الاختبار في نصوص التدريب</h3>
+                    <p class="en">The training text was compared with these tests. What was added last shares no run of 8 words with any of them. The older text shares one with 4 of the 332 lines from 2026, 207 of the 3,000 sentences of Wild2Max and 3 of Sadeed's modern lines. Without every line that touches any of our texts, Harakat gets 4.2% and 11.3% of the words wrong instead of <span data-is="2026 harakat">4.3%</span> and <span data-is="wild2max harakat">11.0%</span>. Not compared: Fadel, and the 262 classical lines of Sadeed that share words with Tashkeela.</p>
+                    <p class="ar">قورنت نصوص التدريب بهذه الاختبارات. ما أُضيف منها أخيرًا لا يشترك مع أي سطر فيها في ٨ كلمات متتالية، والنصوص الأقدم تشترك في ذلك مع ٤ من أسطر ٢٠٢٦ الـ٣٣٢، و٢٠٧ من جمل Wild2Max الـ٣٠٠٠، و٣ من أسطر سديد المعاصرة. وإذا استُبعد كل سطر يمسّ أيًّا من نصوصنا أخطأ حَرَكَات في ٤٫٢٪ و١١٫٣٪ من الكلمات بدلًا من <span data-is="2026 harakat">٤٫٣٪</span> و<span data-is="wild2max harakat">١١٫٠٪</span>. ولم يُقارَن اختبار Fadel، ولا أسطر سديد التراثية الـ٢٦٢ التي تشترك في كلمات مع «تشكيلة».</p>
                 </div>
                 <div class="note">
                     <h3 class="en">Classical text</h3>
                     <h3 class="ar">النص التراثي</h3>
-                    <p class="en">Part of the result there may come from the training text: Arabic Wikisource and the web carry the same classical books as Sadeed's test, though no line of the test shares 8 words in a row with the training text. A sister model that also learned from Tashkeela's classical books gets 4.7% there. Tashkeela's GPL licence would bind the model, so the one on this page is trained without it.</p>
-                    <p class="ar">قد يرجع جزء من النتيجة هناك إلى نصوص التدريب: ففي ويكي مصدر وعلى الويب الكتبُ التراثية نفسها التي أُخذ منها اختبار سديد، وإن لم يشترك أي سطر من الاختبار مع نصوص التدريب في ٨ كلمات متتالية. ونموذج شقيق تعلّم أيضًا من كتب «تشكيلة» التراثية يخطئ في ٤٫٧٪ فقط هناك، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذج، فدُرّب النموذج الذي في هذه الصفحة من دونها.</p>
+                    <p class="en">On old books larger systems still do better: Tashkeel-v3, 275 times the size, gets <span data-is="sadeed-old tashkeel-v3">2.7%</span> of the words of Sadeed's classical part wrong and <span data-is="fadel tashkeel-v3">3.0%</span> of Fadel's. A sister of this model that also learned from Tashkeela's classical books gets 4.1% on Sadeed's. Tashkeela's GPL licence would bind the model, so the one on this page is trained without it. Part of its result there may still come from the training text: Arabic Wikisource and the web carry the same books.</p>
+                    <p class="ar">في كتب التراث ما زالت أنظمة أكبر تتفوّق: فنظام Tashkeel-v3، وحجمه ٢٧٥ ضعف حجم هذا النموذج، يخطئ في <span data-is="sadeed-old tashkeel-v3">٢٫٧٪</span> من كلمات الجزء التراثي من سديد و<span data-is="fadel tashkeel-v3">٣٫٠٪</span> من كلمات Fadel. ونموذج شقيق تعلّم أيضًا من كتب «تشكيلة» التراثية يخطئ في ٤٫١٪ من كلمات الجزء التراثي من سديد، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذج، فدُرّب النموذج الذي في هذه الصفحة من دونها. وقد يرجع جزء من نتيجته هناك إلى نصوص التدريب: ففي ويكي مصدر وعلى الويب الكتبُ نفسها.</p>
                 </div>
             </div>
         </div>
@@ -1834,8 +1859,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     <div class="num n">3</div>
                     <h3 class="en">Write the Quran from Tanzil</h3>
                     <h3 class="ar">كتابة القرآن من نص تنزيل</h3>
-                    <p class="en">Four or more words in a row, or a whole short verse, that match the Quran are written exactly as Tanzil's verified text writes them, with sura and verse. All 6,236 verses come back exact.</p>
-                    <p class="ar">إذا طابقت أربع كلمات متتالية أو أكثر، أو آية قصيرة كاملة، نصَّ القرآن، كُتبت كما في نص تنزيل الموثّق تمامًا مع رقم السورة والآية. والآيات الـ٦٢٣٦ كلها تعود مطابقة.</p>
+                    <p class="en">Four or more words in a row, or a whole short verse, that match the Quran are written exactly as Tanzil's verified text writes them, with sura and verse. All 6,236 verses were tried. Each comes back word for word; two (15:5 and 80:32) in the marks of the same words in another verse (23:43 and 79:33).</p>
+                    <p class="ar">إذا طابقت أربع كلمات متتالية أو أكثر، أو آية قصيرة كاملة، نصَّ القرآن، كُتبت كما في نص تنزيل الموثّق تمامًا مع رقم السورة والآية. جُرّبت الآيات الـ٦٢٣٦ كلها فعادت كما هي في المصحف، غير أن آيتين (الحجر ٥ وعبس ٣٢) عادتا بضبط الكلمات نفسها في آيتين أخريين (المؤمنون ٤٣ والنازعات ٣٣).</p>
                 </div>
             </div>
         </div>
@@ -1924,8 +1949,8 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
                     <a href="https://ar.wikisource.org/" target="_blank" rel="noopener"><span class="en-inline">Wikisource</span><span class="ar-inline">ويكي مصدر</span></a>
                 </div>
             </div>
-            <p class="credit en">Quran text: Tanzil Quran Text (Simple, version 1.1), copyright 2007-2026 Tanzil Project, used unchanged under the Creative Commons Attribution 3.0 licence. Check for updates at <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>. Training text: Arabic web text from FineWeb-2 (ODC-By 1.0), and lines from Arabic Wikipedia, Wiktionary and Arabic Wikisource (CC BY-SA 4.0; Wikisource text by the Arabic Wikisource contributors, <a href="https://ar.wikisource.org/" target="_blank" rel="noopener">ar.wikisource.org</a>). Public test sets are used only to measure, never to train.</p>
-            <p class="credit ar">نص القرآن: نص تنزيل للقرآن (البسيط، الإصدار ١٫١)، حقوق النشر ٢٠٠٧-٢٠٢٦ لمشروع تنزيل، مستخدم دون تغيير وفق رخصة المشاع الإبداعي (نسب المصنف ٣٫٠). تابع التحديثات على <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>. نصوص التدريب: نصوص الويب العربية من FineWeb-2&rlm; (ODC-By ١٫٠)، وأسطر من ويكيبيديا العربية وويكاموس وويكي مصدر العربية (CC BY-SA ٤٫٠؛ ونصوص ويكي مصدر من عمل المساهمين في ويكي مصدر العربية، <a href="https://ar.wikisource.org/" target="_blank" rel="noopener">ar.wikisource.org</a>). تُستخدم مجموعات الاختبار العامة للقياس فقط، ولا تُستخدم للتدريب أبدًا.</p>
+            <p class="credit en">Quran text: Tanzil Quran Text (Simple, version 1.1), copyright 2007-2026 Tanzil Project, used unchanged under the Creative Commons Attribution 3.0 licence. Check for updates at <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>. Training text: Arabic web text from FineWeb-2 (ODC-By 1.0), and lines from Arabic Wikipedia, Wiktionary and Arabic Wikisource (CC BY-SA 4.0; Wikisource text by the Arabic Wikisource contributors, <a href="https://ar.wikisource.org/" target="_blank" rel="noopener">ar.wikisource.org</a>). Public test sets are never used to train. One setting of the engine, worth 0.08 points, was chosen on most of them.</p>
+            <p class="credit ar">نص القرآن: نص تنزيل للقرآن (البسيط، الإصدار ١٫١)، حقوق النشر ٢٠٠٧-٢٠٢٦ لمشروع تنزيل، مستخدم دون تغيير وفق رخصة المشاع الإبداعي (نسب المصنف ٣٫٠). تابع التحديثات على <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>. نصوص التدريب: نصوص الويب العربية من FineWeb-2&rlm; (ODC-By ١٫٠)، وأسطر من ويكيبيديا العربية وويكاموس وويكي مصدر العربية (CC BY-SA ٤٫٠؛ ونصوص ويكي مصدر من عمل المساهمين في ويكي مصدر العربية، <a href="https://ar.wikisource.org/" target="_blank" rel="noopener">ar.wikisource.org</a>). لا تُستخدم مجموعات الاختبار العامة للتدريب أبدًا. واختير إعداد واحد في المحرّك بالنظر إلى معظمها، وأثره ٠٫٠٨ نقطة.</p>
 
             <div class="closing">
                 <div class="ar-line" lang="ar">سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div>
@@ -1950,7 +1975,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
             en: {
                 loading: (a, b) => `Loading the model: ${a} of ${b} MB`,
                 badgeLoading: 'Loading the model',
-                badgeReady: 'Model ready on this device',
+                badgeReady: innerWidth < 380 ? 'Model ready' : 'Model ready on this device',
                 badgeError: 'The model could not load',
                 ready: 'Ready. Type or paste Arabic; the marks come when you pause.',
                 marking: 'Marking…',
@@ -1962,7 +1987,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
             ar: {
                 loading: (a, b) => `جارٍ تحميل النموذج: ${arNum(a)} من ${arNum(b)} ميغابايت`,
                 badgeLoading: 'جارٍ تحميل النموذج',
-                badgeReady: 'النموذج جاهز على جهازك',
+                badgeReady: innerWidth < 380 ? 'النموذج جاهز' : 'النموذج جاهز على جهازك',
                 badgeError: 'تعذّر تحميل النموذج',
                 ready: 'جاهز. اكتب أو الصق نصًّا عربيًّا، ويأتي التشكيل حين تتوقف.',
                 marking: 'جارٍ التشكيل…',
