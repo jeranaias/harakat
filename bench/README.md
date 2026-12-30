@@ -1,5 +1,20 @@
 # bench
 
+How the numbers on our pages are made, and how to make them again. Everything needs Python 3.10 and numpy; `check.py` also needs Node 18.
+
+| Program | What it does |
+|---|---|
+| [`check.py`](check.py) | marks the public tests with the engine in this repository, counts the mistakes and compares every count with the published one; `--wasm` does it with the WebAssembly network of the demo page ([`mark_page.mjs`](mark_page.mjs)), about ten times as fast; `--write` publishes new ones |
+| [`scoreboard.py`](scoreboard.py) | makes the tables of [SCOREBOARD.md](../SCOREBOARD.md), [README.md](../README.md) and [CLAIMS.md](../CLAIMS.md) from the counts, and works out every claim; `--check` only compares |
+| [`rivals.py`](rivals.py) | runs the other systems, each as its makers publish it, and counts them the same way. These are other people's programs: read them first, or let the workflow "Run the other systems" do it on GitHub's machines |
+| [`check_scorers.py`](check_scorers.py) | compares our copies of other people's scorers with their own programs, line by line |
+| [`overlap.py`](overlap.py) | finds the test lines that stand in the training text that the CATT authors published |
+| [`score.py`](score.py) | our scorer, for any text and key (below) |
+| [`tests.py`](tests.py), [`scorers.py`](scorers.py) | where every test comes from and how its lines are read; our copies of other people's scorers |
+| [`published.json`](published.json) | what other people published about their systems, with the source of every figure |
+
+## score.py
+
 `score.py` scores a system's marked text against an answer key, the way every number in [RESULTS.md](../RESULTS.md) was counted:
 
 ```sh
@@ -8,6 +23,10 @@ python bench/score.py KEY-any.txt PRED    # every accepted writing (form1/form2)
 ```
 
 It needs Python 3 and numpy. It prints the share of judged letters with a wrong mark (with a 95% range), the same without word endings, the share of words wrong, and the share of words wrong without endings.
+
+## scores/
+
+One file a system, made by `check.py` (Harakat) and `rivals.py` (the others). For every test and every scorer it holds five numbers: words judged, words wrong, letters judged, letters wrong, and lines that the scorer left out. `reader` is our scorer with every accepted writing and `first` with the key's first writing only; the other names are in `scorers.py`. For `reader` there are also the words judged and the words wrong of every line, so that two systems can be compared line by line. The SHA-256 of the text and of the model, and the address of the run on GitHub, stand beside the counts. No line of a test is in these files. `overlap.json` is written by `overlap.py`.
 
 ## results/
 
