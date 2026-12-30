@@ -1,0 +1,17 @@
+Test lines that the training text of c7nbq touches (release/overlap8.py, stream mode; release/overlap_table.py).
+8+: lines of 8 words or more that share a run of 8 words with the text. 4-7, 1-3: shorter lines that stand whole in it.
+                                                   second stage (new text)    first stage (b9nbq text)
+test                                       lines       8+     4-7     1-3         8+     4-7     1-3
+the 2026 test                                332        0       0       0          4       0       0
+Wild2MaxDiacs (the input sentences)         3000        0       0       6        207       0       6
+WikiNews 2014 / WikiNewsMax                  393        0       0       1          0       0       1
+WikiNews 2024                                356        0       0       5          0       1       5
+PADT                                        1493        0       0       0          0       2       0
+CATT                                         742        0       0       0          0       2       0
+SadeedDiac-25, modern                        454        0       0       1          3       2       1
+SadeedDiac-25, classical, clean lines        338        0       0      19          0       8      14
+everyday web text                            227        0       0       0          5       0       0
+Arabic Speech Corpus news                    310        0       0       0          0       4       0
+
+The 2026 test: lines [8, 197, 199, 236] of fresh-2026.txt (from 1) are touched, input lines [8, 198, 200, 238] in fresh-2026.meta.tsv; all of them among the 9 that fresh_report.py leaves out (found over all the lab's materials): True.
+Wild2MaxDiacs: 213 sentences are touched, 0 of them outside the 316 of the lab's earlier check over all its materials (exam/log/overlap-wild2max-all.txt), which the scores without the touched sentences leave out.

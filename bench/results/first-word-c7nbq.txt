@@ -1,0 +1,27 @@
+set                   model                  first words  wrong %  last words  wrong % other words  wrong %
+padt-news             js-c7nbq+j                    1493      9.6        1493      8.2       37124      6.2
+padt-news             js-c7nbq-lead+j               1493      8.8        1493      8.2       37124      6.2
+catt-gt               js-c7nbq+j                     742      8.9         742     13.3        9557      8.5
+catt-gt               js-c7nbq-lead+j                742      8.1         742     12.9        9557      8.4
+sadeed-modern         js-c7nbq+j                     454     12.8         454      5.3       20938      6.2
+sadeed-modern         js-c7nbq-lead+j                454     11.7         454      5.3       20938      6.2
+wikinews-2024         js-c7nbq+j                     356     13.8         353      2.3        8373      8.1
+wikinews-2024         js-c7nbq-lead+j                356     11.5         353      2.3        8373      8.0
+wikinews-2014         js-c7nbq+j                     393     14.5         392      3.3       15417      6.6
+wikinews-2014         js-c7nbq-lead+j                393     14.0         392      3.6       15417      6.5
+speech-news           js-c7nbq+j                     310     14.8         310     15.2        2772     10.6
+speech-news           js-c7nbq-lead+j                310     14.2         310     15.2        2772     10.6
+varied                js-c7nbq+j                     227      8.4         227      3.5        2913      3.7
+varied                js-c7nbq-lead+j                227      7.9         227      3.5        2913      3.7
+
+test                     words        js-c7nbq+j   js-c7nbq-lead+j    B - A
+sadeed-classic-clean      7729      404 (5.227%)      401 (5.188%)   -0.039
+padt-news                40110     2576 (6.422%)     2550 (6.358%)   -0.065
+wild2max                  2999     338 (11.270%)     330 (11.004%)   -0.267
+wikinews-2024-any         9082      527 (5.803%)      512 (5.638%)   -0.165
+catt-gt                  11041      974 (8.822%)      956 (8.659%)   -0.163
+sadeed-modern            21846     1388 (6.354%)     1383 (6.331%)   -0.023
+speech-news               3392     387 (11.409%)     385 (11.350%)   -0.059
+wikinewsmax-any          16201     1019 (6.290%)     1005 (6.203%)   -0.086
+varied                    3367      136 (4.039%)      133 (3.950%)   -0.089
+all, pooled             115767     7749 (6.694%)     7655 (6.612%)   -0.081   95% range -0.115 .. -0.049 (7313 lines, 2,000 draws); B better in 100.0% of draws

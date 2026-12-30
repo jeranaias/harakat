@@ -1,0 +1,76 @@
+test              model                   strict    real     (95% range)  no endings  words wrong  no endings
+fresh-2026        js-c7nbq-lead+j          2.61%   2.10%     (1.89-2.32)       1.33%         6.8%        3.3%
+fresh-2026        js-c7nbq+j               2.63%   2.14%     (1.91-2.35)       1.34%         6.9%        3.4%
+fresh-2026        js-b9h+j                 2.87%   2.44%     (2.20-2.66)       1.59%         7.7%        4.0%
+fresh-2026        rawi-ensemble            3.65%   3.37%     (3.12-3.62)       2.32%        10.7%        5.8%
+
+fresh-2026-any    js-c7nbq-lead+j          2.61%   1.35%     (1.18-1.52)       1.13%         4.3%        2.8%
+fresh-2026-any    js-c7nbq+j               2.63%   1.37%     (1.20-1.54)       1.14%         4.4%        2.8%
+fresh-2026-any    js-b9h+j                 2.87%   1.62%     (1.42-1.81)       1.37%         5.1%        3.4%
+fresh-2026-any    rawi-ensemble            3.65%   2.82%     (2.59-3.04)       2.02%         9.0%        5.0%
+
+wikinews-2024     js-c7nbq-lead+j          8.07%   2.27%     (2.08-2.51)       1.39%         7.9%        3.7%
+wikinews-2024     js-c7nbq+j               8.11%   2.31%     (2.11-2.56)       1.41%         8.1%        3.8%
+wikinews-2024     js-b9h+j                 8.15%   2.35%     (2.12-2.59)       1.52%         8.2%        4.2%
+wikinews-2024     rawi-ensemble           10.44%   4.47%     (4.15-4.82)       3.02%        14.7%        7.9%
+
+wikinews-2024-any js-c7nbq-lead+j          8.07%   1.63%     (1.48-1.82)       1.21%         5.6%        3.2%
+wikinews-2024-any js-c7nbq+j               8.11%   1.68%     (1.53-1.88)       1.24%         5.8%        3.2%
+wikinews-2024-any js-b9h+j                 8.15%   1.75%     (1.58-1.95)       1.34%         6.1%        3.5%
+wikinews-2024-any rawi-ensemble           10.44%   3.68%     (3.41-4.01)       2.81%        12.4%        7.3%
+
+padt-news         js-c7nbq-lead+j         25.86%   2.21%     (2.10-2.31)       1.75%         6.4%        3.9%
+padt-news         js-c7nbq+j              25.87%   2.23%     (2.12-2.33)       1.74%         6.4%        3.8%
+padt-news         js-b9h+j                25.96%   2.33%     (2.22-2.44)       1.81%         6.6%        3.9%
+padt-news         rawi-ensemble           26.44%   3.22%     (3.11-3.35)       2.26%         9.0%        4.7%
+
+catt-gt           js-c7nbq-lead+j          8.04%   2.87%     (2.65-3.08)       2.19%         8.7%        4.9%
+catt-gt           js-c7nbq+j               8.09%   2.93%     (2.70-3.13)       2.21%         8.8%        5.0%
+catt-gt           js-b9h+j                 8.51%   3.47%     (3.21-3.72)       2.62%        10.2%        5.9%
+catt-gt           rawi-ensemble           10.33%   5.36%     (5.08-5.65)       4.02%        15.8%        9.2%
+
+sadeed-modern     js-c7nbq-lead+j          1.78%   2.14%     (1.96-2.30)       1.50%         6.3%        3.3%
+sadeed-modern     js-c7nbq+j               1.79%   2.15%     (1.97-2.31)       1.50%         6.4%        3.3%
+sadeed-modern     js-b9h+j                 1.91%   2.30%     (2.10-2.48)       1.60%         6.8%        3.6%
+sadeed-modern     rawi-ensemble            4.05%   4.74%     (4.49-5.03)       3.34%        13.7%        7.4%
+
+sadeed-classic-cleanjs-c7nbq-lead+j          2.11%   1.99%     (1.77-2.27)       1.60%         5.2%        3.1%
+sadeed-classic-cleanjs-c7nbq+j               2.15%   2.04%     (1.81-2.30)       1.66%         5.2%        3.2%
+sadeed-classic-cleanjs-b9h+j                 2.91%   2.90%     (2.58-3.26)       2.43%         7.4%        4.6%
+sadeed-classic-cleanrawi-ensemble            3.00%   3.33%     (3.06-3.61)       2.87%         8.7%        5.8%
+
+varied            js-c7nbq-lead+j          3.14%   1.21%     (0.99-1.47)       0.86%         4.0%        2.0%
+varied            js-c7nbq+j               3.19%   1.25%     (1.02-1.51)       0.87%         4.0%        2.0%
+varied            js-b9h+j                 3.35%   1.42%     (1.17-1.71)       0.98%         4.5%        2.3%
+varied            rawi-ensemble            5.17%   3.25%     (2.79-3.69)       2.50%         9.2%        5.5%
+
+speech-news       js-c7nbq-lead+j          6.13%   3.67%     (3.20-4.18)       2.86%        11.4%        7.2%
+speech-news       js-c7nbq+j               6.18%   3.73%     (3.27-4.23)       2.93%        11.4%        7.3%
+speech-news       js-b9h+j                 6.34%   3.95%     (3.47-4.49)       3.10%        12.2%        7.8%
+speech-news       rawi-ensemble            7.79%   5.38%     (4.83-5.99)       4.17%        16.7%       10.6%
+
+wikinewsmax       js-c7nbq-lead+j          2.07%   2.14%     (1.98-2.30)       1.54%         6.6%        3.7%
+wikinewsmax       js-c7nbq+j               2.09%   2.17%     (2.00-2.32)       1.53%         6.7%        3.7%
+wikinewsmax       js-b9h+j                 2.30%   2.41%     (2.25-2.60)       1.82%         7.5%        4.5%
+wikinewsmax       rawi-ensemble            5.06%   5.16%     (4.85-5.48)       3.60%        15.0%        8.5%
+
+wikinewsmax-any   js-c7nbq-lead+j          2.07%   2.00%     (1.85-2.15)       1.36%         6.2%        3.3%
+wikinewsmax-any   js-c7nbq+j               2.09%   2.03%     (1.87-2.18)       1.35%         6.3%        3.3%
+wikinewsmax-any   js-b9h+j                 2.30%   2.22%     (2.07-2.40)       1.58%         6.9%        3.9%
+wikinewsmax-any   rawi-ensemble            5.06%   4.91%     (4.59-5.26)       3.30%        14.3%        7.6%
+
+wild2max          js-c7nbq-lead+j          2.01%   4.32%     (3.90-4.84)       3.81%        11.0%        8.3%   letters changed in 1 words
+wild2max          js-c7nbq+j               2.09%   4.51%     (4.07-5.00)       3.92%        11.3%        8.3%   letters changed in 1 words
+wild2max          js-b9h+j                 2.16%   4.68%     (4.19-5.17)       4.01%        12.0%        8.8%   letters changed in 1 words
+wild2max          rawi-ensemble            5.00%  10.24%    (9.54-10.98)       9.17%        24.3%       19.1%   letters changed in 1 words
+
+wikinews-2014     js-c7nbq-lead+j          2.19%   2.16%     (2.00-2.33)       1.57%         6.6%        3.8%
+wikinews-2014     js-c7nbq+j               2.21%   2.18%     (2.02-2.34)       1.56%         6.7%        3.8%
+wikinews-2014     js-b9h+j                 2.42%   2.43%     (2.26-2.63)       1.85%         7.5%        4.5%
+wikinews-2014     rawi-ensemble            5.09%   5.18%     (4.86-5.50)       3.63%        15.0%        8.5%
+
+wikinews-2014-any js-c7nbq-lead+j          2.17%   2.03%     (1.88-2.18)       1.42%         6.3%        3.5%
+wikinews-2014-any js-c7nbq+j               2.18%   2.06%     (1.90-2.22)       1.42%         6.4%        3.5%
+wikinews-2014-any js-b9h+j                 2.40%   2.31%     (2.15-2.49)       1.72%         7.1%        4.2%
+wikinews-2014-any rawi-ensemble            5.05%   5.07%     (4.77-5.41)       3.53%        14.8%        8.3%
+

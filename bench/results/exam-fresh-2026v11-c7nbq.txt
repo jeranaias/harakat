@@ -1,0 +1,11 @@
+test              model                   strict    real     (95% range)  no endings  words wrong  no endings
+fresh-2026v11     js-c7nbq-lead+j          2.61%   2.10%     (1.88-2.32)       1.32%         6.8%        3.3%
+fresh-2026v11     js-c7nbq+j               2.64%   2.13%     (1.90-2.34)       1.33%         6.9%        3.4%
+fresh-2026v11     js-b9h+j                 2.88%   2.44%     (2.19-2.66)       1.58%         7.7%        4.0%
+fresh-2026v11     rawi-ensemble            3.66%   3.36%     (3.11-3.60)       2.31%        10.7%        5.7%
+
+fresh-2026v11-any js-c7nbq-lead+j          2.61%   1.18%     (1.03-1.35)       0.94%         3.9%        2.4%
+fresh-2026v11-any js-c7nbq+j               2.64%   1.21%     (1.05-1.36)       0.96%         3.9%        2.4%
+fresh-2026v11-any js-b9h+j                 2.88%   1.40%     (1.20-1.57)       1.12%         4.5%        2.8%
+fresh-2026v11-any rawi-ensemble            3.66%   2.68%     (2.45-2.89)       1.87%         8.5%        4.5%
+

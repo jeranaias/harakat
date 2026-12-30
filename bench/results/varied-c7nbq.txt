@@ -1,0 +1,28 @@
+                                 js-c7nbq-lead+j          js-c7nbq+j            js-b9h+j       rawi-ensemble
+ALL                                 0.93/3.0/1.4        0.96/3.1/1.4        1.12/3.6/1.8        2.78/7.8/4.4
+advertisement or product            4.7% of  128        4.7% of  128        4.7% of  128        9.4% of  128
+advice or self help                 6.2% of   97        6.2% of   97        4.1% of   97        8.2% of   97
+beauty or fashion                   1.5% of  135        1.5% of  135        1.5% of  135       14.1% of  135
+biography                           0.8% of  118        0.8% of  118        1.7% of  118        6.8% of  118
+business or money                   4.9% of  143        4.9% of  143        4.9% of  143        4.2% of  143
+cars or transport                   1.5% of  136        0.7% of  136        1.5% of  136        6.6% of  136
+children or parenting               4.1% of  145        4.8% of  145        4.1% of  145        6.9% of  145
+education or study tips             3.0% of  132        3.0% of  132        6.1% of  132        5.3% of  132
+film, music or art                  3.8% of  104        2.9% of  104        3.8% of  104       12.5% of  104
+food or recipe                      3.3% of  150        4.0% of  150        4.7% of  150        7.3% of  150
+health or medicine                  1.9% of  159        1.9% of  159        3.1% of  159        8.2% of  159
+history                             0.0% of  162        0.0% of  162        0.6% of  162        4.9% of  162
+home, garden or repair              4.1% of  146        4.1% of  146        4.1% of  146        5.5% of  146
+instructions or how-to              4.0% of  124        3.2% of  124        4.8% of  124       10.5% of  124
+law or official notice              3.1% of  130        3.1% of  130        2.3% of  130        5.4% of  130
+nature or animals                   5.6% of  161        5.6% of  161        5.6% of  161        8.7% of  161
+personal opinion or blog            1.4% of  145        0.7% of  145        2.8% of  145        8.3% of  145
+politics or government              3.9% of  154        5.2% of  154        5.8% of  154       10.4% of  154
+religion (not scripture)            3.5% of  144        3.5% of  144        4.9% of  144        8.3% of  144
+science                             6.2% of  145        6.2% of  145        4.8% of  145       13.8% of  145
+sport                               2.1% of  140        2.1% of  140        2.9% of  140        6.4% of  140
+story or fiction                    2.6% of  114        2.6% of  114        5.3% of  114       10.5% of  114
+technology or computers             0.0% of  120        0.0% of  120        0.0% of  120        3.3% of  120
+travel or places                    0.9% of  107        2.8% of  107        1.9% of  107        1.9% of  107
+world or local news                 1.6% of  128        1.6% of  128        2.3% of  128        7.8% of  128
+ALL = letters wrong / words wrong / words wrong without the ending, in %. Kinds: words wrong of words judged.

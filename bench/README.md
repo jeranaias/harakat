@@ -15,18 +15,28 @@ The logs behind every number in README.md and RESULTS.md, copied from the lab. E
 
 | File | What it holds |
 |---|---|
-| `exam-b9h.txt` | Harakat as in `engine/` (`js-b9h+j`), the same model in other forms, an earlier lab model and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
-| `wild2max-score-b9h.txt` | Wild2MaxDiacs, words wrong by kind of writing |
-| `varied-b9h.txt` | the everyday web text with every writing the key lists, words wrong by kind of page |
-| `wild2max-leak-b9.json` | the Wild2MaxDiacs sentences that share a run of 8 words with the training text, and the scores without them (model without the guard) |
-| `exam-b9nbq-packed.txt` | the model without the guard, run by the lab's Python code, with WikiNews 2014 and all of SadeedDiac-25's classical part |
+| `exam-c7nbq.txt` | Harakat as in `engine/` (`js-c7nbq-lead+j`), the same model without the empty sign before a line (`js-c7nbq+j`), the previous model (`js-b9h+j`) and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
+| `exam-fresh-2026v11-c7nbq.txt` | the same four on the 2026 test, key v1.1 |
+| `wild2max-score-c7nbq.txt` | Wild2MaxDiacs, words wrong by kind of writing |
+| `varied-c7nbq.txt` | the everyday web text with every writing the key lists, words wrong by kind of page |
+| `wild2max-leak-c7nbq.json` | the Wild2MaxDiacs sentences that share a run of 8 words with the lab's training materials, and the scores without them |
+| `fresh-report-c7nbq.txt` | the 2026 test (key v1.0, every writing) by publisher and kind of text, and without the lines that share a run of 8 words with the lab's training materials |
+| `bootstrap-c7nbq.txt` | this model against the previous one, line by line: the difference in words wrong, with a 95% range |
+| `first-word-c7nbq.txt` | the empty sign before a line: words wrong at the start of a line and over all words, with and without it |
+| `overlap-c7nbq.txt` | the test lines that this model's training text touches |
+| `exam-b9h.txt` | the previous model (`js-b9h+j`), the same model in other forms, an earlier lab model and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
+| `exam-fresh-2026v11-b9.txt` | the previous model, earlier lab models and rawi-ensemble on the 2026 test, key v1.1 |
+| `wild2max-score-b9h.txt` | the previous model on Wild2MaxDiacs, words wrong by kind of writing |
+| `varied-b9h.txt` | the previous model on the everyday web text with every writing the key lists, words wrong by kind of page |
+| `wild2max-leak-b9.json` | the Wild2MaxDiacs sentences that share a run of 8 words with the training text, and the scores without them (the previous model without the guard) |
+| `exam-b9nbq-packed.txt` | the previous model without the guard, run by the lab's Python code, with WikiNews 2014 and all of SadeedDiac-25's classical part |
 | `exam-fresh-2026.txt`, `exam-fresh-2026v11.txt` | every system on the 2026 test, key v1.0 and key v1.1 |
 | `fresh-report.txt` | the 2026 test as first scored (key v1.0, earlier lab models): by publisher and kind of text, and without the lines that share a run of 8 words with the training materials |
 | `exam-wild2max.txt` | every system on Wild2MaxDiacs |
 | `exam-sadeed-classic-clean.txt` | every system on SadeedDiac-25's classical part, all of it and the lines that share no run of 8 words with Tashkeela |
 | `quran-test.txt` | the output of `node engine/test_quran.mjs engine/quran-simple.txt` |
 
-The rows for ClArTTS were taken out of `exam-b9h.txt` and `exam-b9nbq-packed.txt`: the book that test reads is in the training text. In the two Wild2MaxDiacs files, the kind of writing that the test names after the chatbot that wrote it is labelled `Chatbot`. Nothing else in the logs was changed.
+The rows for ClArTTS were taken out of `exam-b9h.txt` and `exam-b9nbq-packed.txt`, and the logs of this model were made without it: the book that test reads is in the training text. In the four Wild2MaxDiacs files, the kind of writing that the test names after the chatbot that wrote it is labelled `Chatbot`. Nothing else in the logs was changed.
 
 ## fresh-2026/
 

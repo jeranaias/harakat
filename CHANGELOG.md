@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 A new engine and model replace the Python package of version 3.5.1. [README.md](README.md) describes them, and [RESULTS.md](RESULTS.md) gives every test.
 
 ### Added
-- `engine/harakat.js`, an ES module with no dependencies, and its model `engine/harakat.bin` (2,494,439 bytes). They run in a web page or in Node. No Tashkeela was used, either in the model or in its teachers.
+- `engine/harakat.js`, an ES module with no dependencies, and its model `engine/harakat.bin` (2,494,460 bytes). They run in a web page or in Node. No Tashkeela was used, either in the model or in its teachers.
 - The Quran lookup, `engine/quran.js`. Four or more words in a row that stand in the Quran, and a text that is a whole short verse, are written from the Tanzil Project's verified text, `engine/quran-simple.txt` (CC BY 3.0), not by the network.
 - `engine/mark.mjs`, a command line for Node, and `engine/test_quran.mjs`, the test of the Quran lookup.
 - `bench/`: the scorer, the result logs, and the 2026 test with its two keys and their SHA-256 hashes.
@@ -26,6 +26,11 @@ A new engine and model replace the Python package of version 3.5.1. [README.md](
 - CI tests the new engine: the Quran lookup on the whole Tanzil text, and a short marking test. The tests of version 3.5.1 run from `legacy/`.
 - The files of version 3.5.1 moved to `legacy/`; tag `v3.5.1` has them in their original places. Its examples stay in `examples/`, and its image `docs/demo.gif` stays where it is, because pages outside this repository link to them.
 - CONTRIBUTING.md moved to `.github/`.
+- The model `engine/harakat.bin` is now the lab's run c7nbq (2,494,460 bytes): the previous model (run b9nbq, 2,494,439 bytes) trained further on new text, 45% of it classical, from Arabic Wikisource (CC BY-SA 4.0, by the Arabic Wikisource contributors) and FineWeb-2. On the 2026 test it gets 4.3% of words wrong (key v1.0, every writing), against 5.1% for the previous model and 9.0% for rawi-ensemble. [RESULTS.md](RESULTS.md) compares the two models on every test.
+- `engine/harakat.js` puts one empty sign in front of every line before the network reads it, as in most of its training. The first word of a line comes out better.
+
+### Fixed
+- `mark()` takes off only Arabic marks before marking, so the marks of other scripts (Hebrew points, Devanagari signs, a Latin accent that has no precomposed letter) pass through unchanged.
 
 > **The figures in the entries below** are the ones versions 1.0.0 to 3.5.1 reported. Version 3.5.1's README gave a 2.29% character error rate, measured on a test drawn from the same collection as its training text. On the 2026 test (key v1.0, every writing) that model gets 45.2% of words wrong (`bench/results/exam-fresh-2026.txt`, row `old-harakat`); see [Earlier versions](README.md#earlier-versions) in README.md.
 

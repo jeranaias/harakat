@@ -60,30 +60,30 @@ Harakat is a prototype. The numbers below come from the result files in [bench/r
 
 The table gives the share of words with at least one wrong mark, the ending included. Lower is better. Where a key accepts two writings of a word, "every writing" counts either one as right, and "first writing" counts only the key's first.
 
-- **Harakat**: `engine/harakat.js` with `engine/harakat.bin` and the default options (rules and guard on, see below), with the Quran lookup off. The logs call this run `js-b9h+j`.
+- **Harakat**: `engine/harakat.js` with `engine/harakat.bin` and the default options (rules and guard on, see below), with the Quran lookup off. The logs call this run `js-c7nbq-lead+j`.
 - **rawi-ensemble**: `rawi_ensemble.int8.onnx` from [text2tashkeel](https://github.com/TigreGotico/text2tashkeel), run as its authors publish it, without our rules.
 
 | Test | Text | Harakat | rawi-ensemble | Result file (bench/results/) |
 |---|---|--:|--:|---|
-| 2026 test, key v1.0, every writing | news, official statements and encyclopedia articles published in 2026 | 5.1 | 9.0 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| 2026 test, key v1.0, first writing | same | 7.7 | 10.7 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| 2026 test, key v1.1, every writing | same | 4.5 | 8.5 | [exam-fresh-2026v11-b9.txt](bench/results/exam-fresh-2026v11-b9.txt) |
-| 2026 test, key v1.1, first writing | same | 7.7 | 10.7 | [exam-fresh-2026v11-b9.txt](bench/results/exam-fresh-2026v11-b9.txt) |
-| Wild2MaxDiacs | chatbot text, children's books, news, novels, poetry, UN documents | 12.0 | 24.3 | [wild2max-score-b9h.txt](bench/results/wild2max-score-b9h.txt) |
-| Wild2MaxDiacs, without the 316 sentences that share a run of 8 words with our training text | same | pending | 24.6 | [wild2max-leak-b9.json](bench/results/wild2max-leak-b9.json) |
-| WikiNewsMax, every writing | news | 6.9 | 14.3 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| WikiNews 2014, every writing | news | pending | 14.8 | [exam-b9nbq-packed.txt](bench/results/exam-b9nbq-packed.txt) |
-| WikiNews 2024, every writing | news | 6.1 | 12.4 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| WikiNews 2024, first writing | news | 8.2 | 14.7 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| PADT | news | 6.6 | 9.0 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| CATT | news, 2023 | 10.2 | 15.8 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| SadeedDiac-25, modern | web articles | 6.8 | 13.7 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| SadeedDiac-25, classical, the lines that share no run of 8 words with Tashkeela | classical prose | 7.4 | 8.7 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| Everyday web text, every writing | 25 kinds of web page | 3.6 | 7.8 | [varied-b9h.txt](bench/results/varied-b9h.txt) |
-| Arabic Speech Corpus news (its key is not reliable) | one speaker reading the news | 12.2 | 16.7 | [exam-b9h.txt](bench/results/exam-b9h.txt) |
-| Model file, bytes | | 2,494,439 | 4,943,114 | `engine/harakat.bin`; `rawi_ensemble.int8.onnx` |
+| 2026 test, key v1.0, every writing | news, official statements and encyclopedia articles published in 2026 | 4.3 | 9.0 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| 2026 test, key v1.0, first writing | same | 6.8 | 10.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| 2026 test, key v1.1, every writing | same | 3.9 | 8.5 | [exam-fresh-2026v11-c7nbq.txt](bench/results/exam-fresh-2026v11-c7nbq.txt) |
+| 2026 test, key v1.1, first writing | same | 6.8 | 10.7 | [exam-fresh-2026v11-c7nbq.txt](bench/results/exam-fresh-2026v11-c7nbq.txt) |
+| Wild2MaxDiacs | chatbot text, children's books, news, novels, poetry, UN documents | 11.0 | 24.3 | [wild2max-score-c7nbq.txt](bench/results/wild2max-score-c7nbq.txt) |
+| Wild2MaxDiacs, without the 316 sentences that share a run of 8 words with our training text | same | 11.3 | 24.6 | [wild2max-leak-c7nbq.json](bench/results/wild2max-leak-c7nbq.json) |
+| WikiNewsMax, every writing | news | 6.2 | 14.3 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| WikiNews 2014, every writing | news | 6.3 | 14.8 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| WikiNews 2024, every writing | news | 5.6 | 12.4 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| WikiNews 2024, first writing | news | 7.9 | 14.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| PADT | news | 6.4 | 9.0 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| CATT | news, 2023 | 8.7 | 15.8 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| SadeedDiac-25, modern | web articles | 6.3 | 13.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| SadeedDiac-25, classical, the lines that share no run of 8 words with Tashkeela | classical prose | 5.2 | 8.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| Everyday web text, every writing | 25 kinds of web page | 3.0 | 7.8 | [varied-c7nbq.txt](bench/results/varied-c7nbq.txt) |
+| Arabic Speech Corpus news (its key is not reliable) | one speaker reading the news | 11.4 | 16.7 | [exam-c7nbq.txt](bench/results/exam-c7nbq.txt) |
+| Model file, bytes | | 2,494,460 | 4,943,114 | `engine/harakat.bin`; `rawi_ensemble.int8.onnx` |
 
-On classical text the two systems are close, and a model trained on classical text does better there; RESULTS.md gives the figures. One public test is left out: ClArTTS, because the book it reads is in the training text.
+The model before this one (`js-b9h+j`, 2,494,439 bytes) got 5.1% of the words of the 2026 test wrong (key v1.0, every writing) and 4.5% with key v1.1; RESULTS.md compares the two on every test. On classical text, other systems still do better, and part of this model's gain there may come from classical books that its training text shares with that test; RESULTS.md gives the figures. One public test is left out: ClArTTS, because the book it reads is in the training text.
 
 ## Using the engine
 
@@ -129,7 +129,7 @@ Marking a long text keeps the page busy for a while, so a page can run the engin
 
 ### Functions and options
 
-`mark(text, options)` returns the text with its marks. Marks already in the text are taken off first, and anything that is not Arabic passes through unchanged. The options:
+`mark(text, options)` returns the text with its marks. Arabic marks already in the text are taken off first, and anything that is not Arabic passes through unchanged. The options:
 
 - `rules` (default `true`): the rules where words meet, such as the helping vowel before a joining alef. `false` gives the network alone.
 - `guard` (default `true`): no mark that Arabic never writes. A word of two letters or more does not start with a sukun, a shadda or tanwin, and tanwin stands only at the end of a word (or before a final alif or alif maqsura, or the silent waw of عمرو). The exception is بن, ibn written without its alif between two names, which does start on a silent letter. Where the network's first choice breaks one of these, its most likely allowed choice is written.
@@ -175,7 +175,7 @@ In short; the details are in [RESULTS.md](RESULTS.md).
    python bench/score.py bench/fresh-2026/exam/fresh-2026-any.txt pred.txt
    ```
 
-   The first line scores the first writing, the second every writing. They give the `js-b9h+j` rows for the 2026 test in `bench/results/exam-b9h.txt`.
+   The first line scores the first writing, the second every writing. They give the `js-c7nbq-lead+j` rows for the 2026 test in `bench/results/exam-c7nbq.txt`.
 4. The rival: text2tashkeel at commit bf263a3 (version 6.1.0a3), `Diacritizer('rawi-ensemble').diacritize(line)` on every line with its marks taken off, scored the same way.
 
 The training itself cannot be repeated from this repository: the training code and the lists of training text are not part of it.
@@ -184,8 +184,8 @@ The training itself cannot be repeated from this repository: the training code a
 
 - **Code**: MIT, see [LICENSE](LICENSE).
 - **Model** (`engine/harakat.bin`): released under the same MIT licence.
-- **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0) and fully marked lines from Arabic Wikipedia and Wiktionary (CC BY-SA 4.0). The model learned from those lines and from marks that larger teacher models, built on CAMeLBERT-Mix (Apache-2.0), wrote on the web text. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence.
-- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. Before training, every training line that shared a run of 8 words with a test line was dropped. Wild2MaxDiacs and the 2026 test came after that, so their overlap with the training text was measured instead; RESULTS.md gives the results.
+- **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0), fully marked lines from Arabic Wikipedia and Wiktionary (CC BY-SA 4.0), and lines from Arabic Wikisource (CC BY-SA 4.0; text by the Arabic Wikisource contributors). The model learned from those lines and from marks that larger teacher models, built on CAMeLBERT-Mix (Apache-2.0), wrote on the web text and on the Wikisource lines that were not fully marked. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
+- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines.
 - **The 2026 test**: CC BY-SA 4.0, with the source of every line; see [bench/fresh-2026/README.md](bench/fresh-2026/README.md).
 - **Quran text**: the Tanzil Project, CC BY 3.0; see the last section.
 

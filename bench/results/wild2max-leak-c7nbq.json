@@ -1,0 +1,55 @@
+{
+ "materials": 24,
+ "touched": 316,
+ "by_genre": {
+  "Novels": 100,
+  "News": 27,
+  "Children": 98,
+  "Chatbot": 12,
+  "UN": 32,
+  "Poetry": 47
+ },
+ "clean": {
+  "js-c7nbq-lead+j": {
+   "Chatbot": 7.581967213114754,
+   "Children": 6.467661691542289,
+   "News": 9.957627118644067,
+   "Novels": 9.25,
+   "Poetry": 20.309050772626932,
+   "UN": 13.461538461538462,
+   "all": 11.256056653000373,
+   "judged": 2683
+  },
+  "rawi-ensemble": {
+   "Chatbot": 14.959016393442623,
+   "Children": 17.412935323383085,
+   "News": 19.491525423728813,
+   "Novels": 27.25,
+   "Poetry": 36.42384105960265,
+   "UN": 32.47863247863248,
+   "all": 24.636600819977637,
+   "judged": 2683
+  },
+  "js-c7nbq+j": {
+   "Chatbot": 7.786885245901639,
+   "Children": 6.7164179104477615,
+   "News": 10.169491525423728,
+   "Novels": 8.75,
+   "Poetry": 21.85430463576159,
+   "UN": 13.675213675213675,
+   "all": 11.591502049944092,
+   "judged": 2683
+  },
+  "js-b9h+j": {
+   "Chatbot": 9.01639344262295,
+   "Children": 6.467661691542289,
+   "News": 9.533898305084746,
+   "Novels": 11.25,
+   "Poetry": 25.607064017660043,
+   "UN": 12.606837606837606,
+   "all": 12.486023108460678,
+   "judged": 2683
+  }
+ },
+ "sentence": "316 of the 3,000 sentences share a run of 8 words with our training text; without them Harakat gets 11.3% of the words wrong and rawi 24.6%."
+}
