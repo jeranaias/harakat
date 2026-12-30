@@ -14,19 +14,26 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         // light or dark: the visitor's last choice, else the system setting; set before the page paints so it never flashes
         try { document.documentElement.dataset.theme = localStorage.getItem('harakat-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
         catch { document.documentElement.dataset.theme = 'dark'; }
+        // the engine starts to load before fonts and page do, in a worker beside the page; what it says until then is kept
+        const early = { worker: null, said: [], lost: false };
+        try {
+            early.worker = new Worker(new URLSearchParams(location.search).get('engine') === 'js' ? 'worker.js?engine=js' : 'worker.js', { type: 'module' });
+            early.worker.onmessage = (e) => early.said.push(e.data);
+            early.worker.onerror = (e) => { e.preventDefault(); early.lost = true; };
+        } catch {}
     </script>
     <title>Harakat: Arabic diacritization in your browser | حَرَكَات</title>
-    <meta name="description" content="Harakat writes the vowel marks onto Arabic text. A 2.5 MB model that runs in your browser, so your text never leaves the page. Quran quotations are written from Tanzil's verified text.">
+    <meta name="description" content="Harakat writes the vowel marks onto Arabic text. A 1.15 MB model that runs in your browser, so your text never leaves the page. Quran quotations are written from Tanzil's verified text.">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jeranaias.github.io/harakat/">
     <meta property="og:title" content="Harakat: Arabic diacritization in your browser | حَرَكَات">
-    <meta property="og:description" content="Paste Arabic without vowel marks and Harakat writes them in. A 2.5 MB model that runs on your device; Quran quotations are written from Tanzil's verified text.">
+    <meta property="og:description" content="Paste Arabic without vowel marks and Harakat writes them in. A 1.15 MB model that runs on your device; Quran quotations are written from Tanzil's verified text.">
     <meta property="og:image" content="https://jeranaias.github.io/harakat/social-preview.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Harakat: Arabic diacritization in your browser">
-    <meta name="twitter:description" content="A 2.5 MB Arabic diacritization model that runs in the browser.">
+    <meta name="twitter:description" content="A 1.15 MB Arabic diacritization model that runs in the browser.">
     <meta name="twitter:image" content="https://jeranaias.github.io/harakat/social-preview.png">
 
     <!-- Favicon -->
@@ -34,7 +41,9 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lateef:wght@600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Lateef:wght@600&text=%D8%AD%D9%8E%D8%B1%D9%83%D8%A7%D8%AA%D9%92" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Lateef:wght@600&text=%D8%AD%D9%8E%D8%B1%D9%83%D8%A7%D8%AA%D9%92" rel="stylesheet"></noscript>
     <style>
         :root {
             --primary: #0ea5e9;
@@ -1466,8 +1475,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     <div class="arabic-title" lang="ar">حَرَكَاتْ</div>
                     <h1 class="en">Arabic Diacritization <span class="highlight">in Your Browser</span></h1>
                     <h1 class="ar">التشكيل العربي <span class="highlight">في متصفحك</span></h1>
-                    <p class="hero-subtitle en">Paste Arabic without vowel marks and Harakat writes them in. The 2.5 MB model runs on your device: no server, no sign-up, and your text never leaves this page.</p>
-                    <p class="hero-subtitle ar">الصق نصًّا عربيًّا بلا تشكيل، ويضع حَرَكَات علامات التشكيل عليه. النموذج بحجم ٢٫٥ ميغابايت ويعمل على جهازك: لا خادم ولا تسجيل، ونصّك لا يغادر هذه الصفحة.</p>
+                    <p class="hero-subtitle en">Paste Arabic without vowel marks and Harakat writes them in. The <span data-is="mb harakat">1.15</span> MB model runs on your device: no server, no sign-up, and your text never leaves this page.</p>
+                    <p class="hero-subtitle ar">الصق نصًّا عربيًّا بلا تشكيل، ويضع حَرَكَات علامات التشكيل عليه. النموذج بحجم <span data-is="mb harakat">١٫١٥</span> ميغابايت ويعمل على جهازك: لا خادم ولا تسجيل، ونصّك لا يغادر هذه الصفحة.</p>
 
                     <div class="hero-stats">
                         <div class="stat-card">
@@ -1478,7 +1487,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                             <div class="stat-vs ar">يليه <span data-is="next name">HAT-803M</span>: <span data-is="next">٥٫٦٪</span></div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value"><span class="n">2.5</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></div>
+                            <div class="stat-value"><span class="n" data-is="mb harakat">1.15</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></div>
                             <div class="stat-label en">Model size</div>
                             <div class="stat-label ar">حجم النموذج</div>
                             <div class="stat-vs en"><span data-is="next name">HAT-803M</span>: <span data-is="next size">1.6</span> GB</div>
@@ -1797,8 +1806,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                 </div>
             </div>
             <div class="res-note" data-level=" " data-behind="sadeed-old fadel">
-                <p class="en">At 1.15 MB — smaller than every other system on the scoreboard — Harakat is ahead of BARQ (4.08 MB) on all seven modern tests shown here; BARQ is ahead on the two classical book tests (Sadeed's classical part and Fadel).</p>
-                <p class="ar">بحجم ١٫١٥ ميجابايت — أصغر من كل نظام آخر في لوحة النتائج — يتقدّم حَرَكَات على BARQ (٤٫٠٨ ميجابايت) في الاختبارات الحديثة السبعة المعروضة هنا، ويتقدّم BARQ في اختبارَي الكتب التراثية (الجزء التراثي من سديد و Fadel).</p>
+                <p class="en">Harakat is the smallest system on the scoreboard, <span data-is="mb harakat">1.15</span> MB against <span data-is="mb barq">4.08</span> for BARQ, and ahead of BARQ on the seven modern tests here. On the two tests of old books (Sadeed's classical part and Fadel) BARQ is ahead.</p>
+                <p class="ar">حَرَكَات أصغر الأنظمة في لوحة النتائج، <span data-is="mb harakat">١٫١٥</span> ميغابايت مقابل <span data-is="mb barq">٤٫٠٨</span> لنظام BARQ، ويتقدّم على BARQ في الاختبارات الحديثة السبعة هنا. وفي اختبارَي كتب التراث (الجزء التراثي من سديد وFadel) يتقدّم BARQ.</p>
                 <p><a href="https://github.com/jeranaias/harakat/blob/main/SCOREBOARD.md" target="_blank" rel="noopener"><span class="en-inline">Every system on every test</span><span class="ar-inline">كل الأنظمة في كل الاختبارات</span></a>
                 <a href="https://github.com/jeranaias/harakat/blob/main/CLAIMS.md" target="_blank" rel="noopener"><span class="en-inline">Check the numbers yourself</span><span class="ar-inline">تحقّق من الأرقام بنفسك</span></a></p>
             </div>
@@ -1813,20 +1822,20 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                 <div class="note">
                     <h3 class="en">The 2026 answer key</h3>
                     <h3 class="ar">مفتاح إجابة ٢٠٢٦</h3>
-                    <p class="en">An AI marked the key by written rules, and it was locked before any model ran on the text. Later, AI reviewers judged every word where one of three models disagreed with it, without knowing which model wrote it, and the key changed only where two rounds agreed. Locked key: <span data-is="2026 harakat">4.1%</span> against <span data-is="2026 barq">6.0%</span>. Reviewed key: <span data-is="2026-v1.1 harakat">3.7%</span> against <span data-is="2026-v1.1 barq">5.5%</span>. The author, who taught Arabic at the Defense Language Institute (DLI), checked 100 random words of the key: 99 were right.</p>
-                    <p class="ar">شكّل المفتاحَ ذكاءٌ اصطناعي وفق قواعد مكتوبة، وأُقفل قبل أن يعمل أي نموذج على النص. ثم راجع الذكاء الاصطناعي أيضًا كل كلمة خالف فيها أحدُ ثلاثة نماذج المفتاحَ، دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: <span data-is="2026 harakat">٤٫١٪</span> مقابل <span data-is="2026 barq">٦٫٠٪</span>. المفتاح بعد المراجعة: <span data-is="2026-v1.1 harakat">٣٫٧٪</span> مقابل <span data-is="2026-v1.1 barq">٥٫٥٪</span>. وراجع مؤلفُ المشروع، وقد درّس العربية في معهد اللغات التابع لوزارة الدفاع الأمريكية (DLI)، عيّنةً عشوائية من ١٠٠ كلمة من المفتاح، فوجد ٩٩ منها صحيحة.</p>
+                    <p class="en">An AI marked the key by written rules, and it was locked before any model ran on the text. When the lab planned this model, it knew how its earlier ones did on it. Later, AI reviewers judged every word where one of three models disagreed with it, without knowing which model wrote it, and the key changed only where two rounds agreed. Locked key: <span data-is="2026 harakat">4.1%</span> against <span data-is="2026 barq">6.0%</span>. Reviewed key: <span data-is="2026-v1.1 harakat">3.7%</span> against <span data-is="2026-v1.1 barq">5.5%</span>. The author, who taught Arabic at the Defense Language Institute (DLI), checked 100 random words of the key: 99 were right.</p>
+                    <p class="ar">شكّل المفتاحَ ذكاءٌ اصطناعي وفق قواعد مكتوبة، وأُقفل قبل أن يعمل أي نموذج على النص. وحين خُطّط لهذا النموذج كانت نتائج النماذج السابقة على هذا النص معروفة. ثم راجع الذكاء الاصطناعي أيضًا كل كلمة خالف فيها أحدُ ثلاثة نماذج المفتاحَ، دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: <span data-is="2026 harakat">٤٫١٪</span> مقابل <span data-is="2026 barq">٦٫٠٪</span>. المفتاح بعد المراجعة: <span data-is="2026-v1.1 harakat">٣٫٧٪</span> مقابل <span data-is="2026-v1.1 barq">٥٫٥٪</span>. وراجع مؤلفُ المشروع، وقد درّس العربية في معهد اللغات التابع لوزارة الدفاع الأمريكية (DLI)، عيّنةً عشوائية من ١٠٠ كلمة من المفتاح، فوجد ٩٩ منها صحيحة.</p>
                 </div>
                 <div class="note">
                     <h3 class="en">Test text in the training text</h3>
                     <h3 class="ar">نصوص الاختبار في نصوص التدريب</h3>
-                    <p class="en">The training text was compared with these tests. What was added last shares no run of 8 words with any of them. The older text shares one with 4 of the 332 lines from 2026, 207 of the 3,000 sentences of Wild2Max and 3 of Sadeed's modern lines. Without every line that touches any of our texts, Harakat gets 4.2% and 11.3% of the words wrong instead of <span data-is="2026 harakat">4.1%</span> and <span data-is="wild2max harakat">11.0%</span>. Not compared: Fadel, and the 262 classical lines of Sadeed that share 8 words in a row with Tashkeela, punctuation counted (344 if only letters count).</p>
-                    <p class="ar">قورنت نصوص التدريب بهذه الاختبارات. ما أُضيف منها أخيرًا لا يشترك مع أي سطر فيها في ٨ كلمات متتالية، والنصوص الأقدم تشترك في ذلك مع ٤ من أسطر ٢٠٢٦ الـ٣٣٢، و٢٠٧ من جمل Wild2Max الـ٣٠٠٠، و٣ من أسطر سديد المعاصرة. وإذا استُبعد كل سطر يمسّ أيًّا من نصوصنا أخطأ حَرَكَات في ٤٫٢٪ و١١٫٣٪ من الكلمات بدلًا من <span data-is="2026 harakat">٤٫١٪</span> و<span data-is="wild2max harakat">١١٫٠٪</span>. ولم يُقارَن اختبار Fadel، ولا أسطر سديد التراثية الـ٢٦٢ التي تشترك مع «تشكيلة» في ثماني كلمات متتالية إذا حُسبت علامات الترقيم (و٣٤٤ إذا حُسبت الحروف وحدها).</p>
+                    <p class="en">The training text was compared with these tests. What this model itself was trained on shares nothing with any of them: no run of 8 words, and no whole line of 4 to 7 words. The models that it grew from had read text that touches <span data-is="read 2026">4</span> of the 332 lines from 2026, <span data-is="read wild2max">207</span> of the 3,000 sentences of Wild2Max, <span data-is="read fadel">498</span> of Fadel's 2,500 lines and <span data-is="read others">23</span> lines of the others. Words wrong without those lines, and with them in brackets: <span data-is="without 2026">4.1%</span> (<span data-is="2026 harakat">4.1%</span>) on the text from 2026, <span data-is="without wild2max">11.4%</span> (<span data-is="wild2max harakat">11.0%</span>) on Wild2Max, <span data-is="without fadel">5.4%</span> (<span data-is="fadel harakat">5.5%</span>) on Fadel.</p>
+                    <p class="ar">قورنت نصوص التدريب بهذه الاختبارات. ما دُرّب عليه هذا النموذج نفسه لا يشترك معها في شيء: لا في ٨ كلمات متتالية، ولا في سطر كامل من ٤ إلى ٧ كلمات. أما النماذج التي تطوّر منها فقد قرأت نصوصًا تمسّ <span data-is="read 2026">٤</span> من أسطر ٢٠٢٦ الـ٣٣٢، و<span data-is="read wild2max">٢٠٧</span> من جمل Wild2Max الـ٣٠٠٠، و<span data-is="read fadel">٤٩٨</span> من أسطر Fadel الـ٢٥٠٠، و<span data-is="read others">٢٣</span> سطرًا من سائر الاختبارات. نسبة الكلمات الخاطئة من دون هذه الأسطر، وبين قوسين معها: <span data-is="without 2026">٤٫١٪</span> (<span data-is="2026 harakat">٤٫١٪</span>) في نصوص ٢٠٢٦، و<span data-is="without wild2max">١١٫٤٪</span> (<span data-is="wild2max harakat">١١٫٠٪</span>) في Wild2Max، و<span data-is="without fadel">٥٫٤٪</span> (<span data-is="fadel harakat">٥٫٥٪</span>) في Fadel.</p>
                 </div>
                 <div class="note">
                     <h3 class="en">Classical text</h3>
                     <h3 class="ar">النص التراثي</h3>
-                    <p class="en">On old books larger systems still do better: Tashkeel-v3, 275 times the size, gets <span data-is="sadeed-old tashkeel-v3">2.7%</span> of the words of Sadeed's classical part wrong and <span data-is="fadel tashkeel-v3">3.0%</span> of Fadel's. A sister of this model that also learned from Tashkeela's classical books gets 4.1% on Sadeed's. Tashkeela's GPL licence would bind the model, so the one on this page is trained without it. Part of its result there may still come from the training text: Arabic Wikisource and the web carry the same books.</p>
-                    <p class="ar">في كتب التراث ما زالت أنظمة أكبر تتفوّق: فنظام Tashkeel-v3، وحجمه ٢٧٥ ضعف حجم هذا النموذج، يخطئ في <span data-is="sadeed-old tashkeel-v3">٢٫٧٪</span> من كلمات الجزء التراثي من سديد و<span data-is="fadel tashkeel-v3">٣٫٠٪</span> من كلمات Fadel. ونموذج شقيق تعلّم أيضًا من كتب «تشكيلة» التراثية يخطئ في ٤٫١٪ من كلمات الجزء التراثي من سديد، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذج، فدُرّب النموذج الذي في هذه الصفحة من دونها. وقد يرجع جزء من نتيجته هناك إلى نصوص التدريب: ففي ويكي مصدر وعلى الويب الكتبُ نفسها.</p>
+                    <p class="en">On old books larger systems still do better: Tashkeel-v3, <span data-is="times tashkeel-v3">600</span> times the size, gets <span data-is="sadeed-old tashkeel-v3">2.7%</span> of the words of Sadeed's classical part wrong and <span data-is="fadel tashkeel-v3">3.0%</span> of Fadel's. Many of them learned from Tashkeela, a large collection of classical books. Its GPL licence would bind the model, so the one on this page is trained without it. Part of its result there may still come from the training text: Arabic Wikisource and the web carry the same books.</p>
+                    <p class="ar">في كتب التراث ما زالت أنظمة أكبر تتفوّق: فنظام Tashkeel-v3، وحجمه <span data-is="times tashkeel-v3">٦٠٠</span> ضعف حجم هذا النموذج، يخطئ في <span data-is="sadeed-old tashkeel-v3">٢٫٧٪</span> من كلمات الجزء التراثي من سديد و<span data-is="fadel tashkeel-v3">٣٫٠٪</span> من كلمات Fadel. وقد تعلّم كثير منها من «تشكيلة»، وهي مجموعة كبيرة من كتب التراث، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذج، فدُرّب النموذج الذي في هذه الصفحة من دونها. وقد يرجع جزء من نتيجته هناك إلى نصوص التدريب: ففي ويكي مصدر وعلى الويب الكتبُ نفسها.</p>
                 </div>
             </div>
         </div>
@@ -1845,8 +1854,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     <div class="num n">1</div>
                     <h3 class="en">Read each letter in its sentence</h3>
                     <h3 class="ar">قراءة كل حرف في جملته</h3>
-                    <p class="en">A small network of 4.86 million values, stored at 4 bits each, reads up to 400 letters at a time and gives every letter one of 15 mark patterns.</p>
-                    <p class="ar">شبكة صغيرة من ٤٫٨٦ مليون قيمة، تُخزَّن كل قيمة منها في ٤ بتات، تقرأ حتى ٤٠٠ حرف في المرة الواحدة وتعطي كل حرف واحدًا من ١٥ نمطًا للتشكيل.</p>
+                    <p class="en">A small network of <span data-is="values harakat">2.86</span> million values, stored at about <span data-is="bits harakat">3</span> bits each, reads up to 400 letters at a time and gives every letter one of 15 mark patterns.</p>
+                    <p class="ar">شبكة صغيرة من <span data-is="values harakat">٢٫٨٦</span> مليون قيمة، تُخزَّن كل قيمة منها في نحو <span data-is="bits harakat">٣</span> بتات، تقرأ حتى ٤٠٠ حرف في المرة الواحدة وتعطي كل حرف واحدًا من ١٥ نمطًا للتشكيل.</p>
                 </div>
                 <div class="step">
                     <div class="num n">2</div>
@@ -1919,11 +1928,11 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
 
             <div class="files">
                 <div class="file"><code>harakat.js</code><code style="color:var(--gray-light)"> + quran.js</code>
-                    <p class="en">The engine: reads the model and writes the marks. Uses <code>harakat-wasm.js</code> and <code>harakat.wasm</code> (68,897 bytes) when WebAssembly SIMD is available.</p>
-                    <p class="ar">المحرك: يقرأ النموذج ويكتب العلامات. يستخدم <code>harakat-wasm.js</code> و <code>harakat.wasm</code> (٦٨٬٨٩٧ بايت) عند توفّر WebAssembly SIMD.</p></div>
+                    <p class="en">The engine: reads the model and writes the marks. Uses <code>harakat-wasm.js</code> and <code>harakat.wasm</code> (<span data-is="bytes wasm">71,508</span> bytes) when WebAssembly SIMD is available.</p>
+                    <p class="ar">المحرك: يقرأ النموذج ويكتب العلامات. يستخدم <code>harakat-wasm.js</code> و <code>harakat.wasm</code> (<span data-is="bytes wasm">٧١٬٥٠٨</span> بايت) عند توفّر WebAssembly SIMD.</p></div>
                 <div class="file"><code>harakat.bin</code>
-                    <p class="en">The model, 2,494,460 bytes.</p>
-                    <p class="ar">النموذج، ٢٬٤٩٤٬٤٦٠ بايت.</p></div>
+                    <p class="en">The model, <span data-is="bytes harakat">1,146,933</span> bytes.</p>
+                    <p class="ar">النموذج، <span data-is="bytes harakat">١٬١٤٦٬٩٣٣</span> بايت.</p></div>
                 <div class="file"><code>quran-simple.txt</code>
                     <p class="en">Tanzil's Quran text, used unchanged. Optional.</p>
                     <p class="ar">نص القرآن من تنزيل، دون أي تغيير. اختياري.</p></div>
@@ -1965,7 +1974,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         const MARKS = /[\u064B-\u0652\u0670]/g, AR = /[\u0621-\u064A\u0671]/;
         const bare = (s) => s.replace(MARKS, '');
         const forceJs = new URLSearchParams(location.search).get('engine') === 'js';
-        const BYTES = forceJs ? 3832550 : 3901447;   // harakat.bin + quran-simple.txt (+ harakat.wasm)
+        const BYTES = forceJs ? 2485023 : 2556531;   // harakat.bin + quran-simple.txt (+ harakat.wasm)
         let lang = 'en';
         // Arabic mode writes numbers in Arabic-Indic digits, with the Arabic decimal, thousands and percent signs
         const arNum = (x) => String(x).replace(/(\d),(?=\d)/g, '$1\u066C').replace(/(\d)\.(?=\d)/g, '$1\u066B')
@@ -2088,6 +2097,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
             start() {
                 if (!this.main) { this.out.classList.remove('loading'); this.out.textContent = ''; this.rows = []; }
                 this.typed();
+                clearTimeout(this.timer); this.send();   // the text is already there: no pause to wait for
             }
             text() { return this.rows.map((r) => (r ? r.toks.join('') : '')).join('\n'); }
         }
@@ -2150,11 +2160,13 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         $('main-input').value = 'ذهب الطالب إلى المدرسة ليتعلم العلوم المفيدة\nكان أبي يردد دائما قوله تعالى: وقل رب زدني علما، ويشجعنا على القراءة كل مساء.';
         panes.get('main').typed();
 
-        try {
-            engine.worker = new Worker(forceJs ? 'worker.js?engine=js' : 'worker.js', { type: 'module' });
+        const lost = () => { if (!engine.ready) { engine.worker = null; local(); } };
+        if (early.worker && !early.lost) {
+            engine.worker = early.worker;
             engine.worker.onmessage = (e) => on(e.data);
-            engine.worker.onerror = (e) => { e.preventDefault(); if (!engine.ready) { engine.worker = null; local(); } };
-        } catch { local(); }
+            engine.worker.onerror = (e) => { e.preventDefault(); lost(); };
+            early.said.splice(0).forEach(on);
+        } else lost();
 
         // ---- buttons ----
         async function copy(text, button, label) {

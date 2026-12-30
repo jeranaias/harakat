@@ -10,8 +10,6 @@
 //   in:  { type: 'mark', key, id, text }
 //   out: { type: 'progress', got, total } | { type: 'ready', bytes, engine } | { type: 'error', message }
 //        | { type: 'line', key, id, k, text, quran } | { type: 'done', key, id, ms, letters }
-import { Harakat } from './harakat.js';
-
 const forceJs = new URL(import.meta.url).searchParams.get('engine') === 'js';
 const hasWasm = !forceJs && typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function';
 const got = new Map(), total = new Map();
@@ -38,12 +36,13 @@ async function loadOptional(url) {
 
 let h = null;
 const latest = new Map(), cache = new Map();                    // cache: line -> result, so retyping marks only the lines that changed
-const ready = Promise.all([
+const ready = Promise.all([                                   // all at once: the code does not hold up the model
+  import('./harakat.js'),
   load('harakat.bin'),
   load('quran-simple.txt'),
   hasWasm ? loadOptional('harakat.wasm') : Promise.resolve(null),
   hasWasm ? import('./harakat-wasm.js').catch(() => null) : Promise.resolve(null),
-]).then(([bin, quran, wasmBytes, wasmMod]) => {
+]).then(([{ Harakat }, bin, quran, wasmBytes, wasmMod]) => {
   let engine = 'js';
   if (wasmBytes && wasmMod) {
     try {
