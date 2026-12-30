@@ -1,0 +1,120 @@
+# بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+# In the name of Allah, the Most Gracious, the Most Merciful.
+#
+# الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
+# Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
+
+# Is what we say about Harakat true? This runs on every change and every Friday, on GitHub's machines, without a secret:
+#
+#   counts   marks every public test with the engine in this repository and counts it. Every count must be the one published
+#            in bench/scores/harakat.json. Then every scorer we took from somebody else is compared, line by line, with its
+#            authors' own program.
+#   page     counts every test once more with the WebAssembly network that the demo page runs: the same counts must come out.
+#   pages    makes the tables of SCOREBOARD.md, README.md and CLAIMS.md, the picture and the numbers of the demo page again
+#            from the counts, and works out every claim.
+#   overlap  looks for the lines of the tests in the training text that the CATT authors published.
+#
+# The other systems have a workflow of their own, rivals.yml.
+#
+# To run it yourself, fork this repository, open Actions, choose this workflow and press "Run workflow". The tests are fetched
+# from their publishers and checked against their SHA-256; no line of them is printed or kept.
+
+name: Check our claims
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+  - cron: '0 6 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pages:
+    name: The tables and the claims
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - run: pip install --quiet numpy==2.3.5
+    - run: |
+        python bench/scoreboard.py --check | tee claims.txt || bad=1
+        { echo '```'; cat claims.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit ${bad:-0}
+
+  page:
+    name: The same counts with the demo page's network
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - run: pip install --quiet numpy==2.3.5
+    - run: |
+        python bench/check.py --all --wasm | tee counts.txt || bad=1
+        { echo '```'; cat counts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit ${bad:-0}
+
+  overlap:
+    name: Test lines in the training text of others
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - run: pip install --quiet numpy==2.3.5
+    - run: python bench/overlap.py
+
+  counts:
+    name: ${{ matrix.tests }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tests:
+        - 2026 2026-v1.1 wikinews-2024
+        - wikinews-2014 wikinews-2014-one
+        - wikinewsmax wild2max
+        - padt
+        - catt
+        - sadeed-25
+        - fadel
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - run: pip install --quiet numpy==2.3.5
+    - name: Mark the tests and count them
+      run: |
+        python bench/check.py ${{ matrix.tests }} --keep marked | tee counts.txt || bad=1
+        { echo '```'; cat counts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit ${bad:-0}
+    - name: Install what the other people's scorers need
+      run: |
+        pip install --quiet kaldialign==0.12.0 pyarabic==0.6.15 rapidfuzz==4.0.1 emoji==2.16.0
+        pip install --quiet --no-deps camel-tools==1.6.0
+    - name: Compare our copies of their scorers with their own programs
+      run: python bench/check_scorers.py ${{ matrix.tests }} --marked marked
+
+# سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+# Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
