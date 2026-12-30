@@ -101,7 +101,11 @@ The earlier Python version is in `legacy/`; see [Testing](#testing) for its test
    ```bash
    node engine/test_quran.mjs engine/quran-simple.txt
    ```
-   If the change can move the scores, mark and score a test as in [Reproducing the results](../README.md#reproducing-the-results) in the README.
+   If the change can move the scores, count every test again, write the tables again, and look at what changed:
+   ```bash
+   python bench/check.py --all --write
+   python bench/scoreboard.py
+   ```
 
 6. **Submit the PR**:
    - Provide a clear description of the changes
@@ -160,7 +164,7 @@ python bench/score.py bench/fresh-2026/exam/fresh-2026.txt pred.txt
 cd legacy && python -m pytest tests -v
 ```
 
-CI runs the Quran lookup test, a short marking test and the earlier version's tests on every push and pull request to `main`.
+CI runs the Quran lookup test, a short marking test and the earlier version's tests on every push and pull request to `main`. The workflow "Check our claims" marks and counts every public test again and compares every number on our pages with the counts. To add another system to the comparison, see [SCOREBOARD.md](../SCOREBOARD.md#check-it-or-add-a-system).
 
 ### Writing Tests
 

@@ -1,0 +1,135 @@
+# بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+# In the name of Allah, the Most Gracious, the Most Merciful.
+#
+# الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
+# Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
+
+# Every other system in SCOREBOARD.md, run on GitHub's machines from its authors' own files and counted by bench/scorers.py.
+# To repeat it, fork this repository, open Actions, choose this workflow and press "Run workflow". It needs no secret and
+# costs nothing. At the end, "The numbers" lists every count and how far it is from the one published here.
+#
+# A change to bench/rivals.py, also in a pull request, runs only the systems that have no file in bench/scores/ yet.
+#
+# Only numbers leave these machines. Logs and files of a public repository can be read by anyone, and most of the tests may
+# not be passed on, so no line of them is printed or kept. The 2026 test is ours; two of its lines are printed as an example.
+
+name: Run the other systems
+
+on:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: Names from bench/rivals.py with spaces between them, or empty for all
+        default: ''
+      tests:
+        description: Names from bench/tests.py, or empty for all
+        default: ''
+  push:
+    branches: [main]
+    paths: [bench/rivals.py, .github/workflows/rivals.yml]
+  pull_request:
+    paths: [bench/rivals.py, .github/workflows/rivals.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rivals-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TESTS: ${{ inputs.tests }}
+
+jobs:
+  tests:
+    name: Fetch the tests
+    runs-on: ubuntu-24.04
+    outputs:
+      systems: ${{ steps.plan.outputs.systems }}
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: actions/cache@v6
+      with:
+        path: bench/.cache
+        key: tests-${{ hashFiles('bench/tests.py') }}
+    - run: pip install --quiet numpy==2.3.5
+    - run: python bench/tests.py
+    - id: plan
+      run: python bench/rivals.py plan $NEW $SYSTEMS | tee -a "$GITHUB_OUTPUT"
+      env:
+        SYSTEMS: ${{ inputs.systems }}
+        NEW: ${{ github.event_name != 'workflow_dispatch' && '--new' || '' }}
+
+  run:
+    name: ${{ matrix.name }} ${{ matrix.shard }}
+    needs: tests
+    if: ${{ needs.tests.outputs.systems }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.tests.outputs.jobs) }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: actions/cache/restore@v6
+      with:
+        path: bench/.cache
+        key: tests-${{ hashFiles('bench/tests.py') }}
+    - name: Install what it needs
+      run: |
+        pip install --quiet numpy==2.3.5
+        python bench/rivals.py install ${{ matrix.name }}
+        pip freeze
+    - name: Mark the tests and count
+      run: python bench/rivals.py run ${{ matrix.name }} --shard ${{ matrix.shard }} --out out ${TESTS:+--tests $TESTS}
+    - uses: actions/upload-artifact@v7
+      with:
+        name: ${{ matrix.id }}
+        path: out
+
+  numbers:
+    name: The numbers
+    needs: [tests, run]
+    if: ${{ !cancelled() && needs.tests.outputs.systems }}
+    runs-on: ubuntu-24.04
+    env:
+      SYSTEMS: ${{ needs.tests.outputs.systems }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+    - uses: actions/cache/restore@v6
+      with:
+        path: bench/.cache
+        key: tests-${{ hashFiles('bench/tests.py') }}
+    - run: pip install --quiet numpy==2.3.5
+    - uses: actions/download-artifact@v8
+      with:
+        path: out
+        merge-multiple: true
+    - name: Join the parts and compare with the published numbers
+      run: |
+        set -o pipefail
+        { python bench/rivals.py merge $SYSTEMS --out out --to scores --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || bad=1
+          python bench/rivals.py stored --to scores || bad=1
+          exit ${bad:-0}; } | tee numbers.txt
+    - name: Show them on the page of this run
+      if: ${{ always() }}
+      run: '{ echo ''```''; cat numbers.txt; echo ''```''; } >> "$GITHUB_STEP_SUMMARY"'
+    - uses: actions/upload-artifact@v7
+      if: ${{ always() }}
+      with:
+        name: scores
+        path: scores
+
+# سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+# Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
