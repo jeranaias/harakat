@@ -60,7 +60,7 @@ node wasm/bench.mjs
 ### Parity (`node wasm/test_parity.mjs`)
 
 - Sources: `bench/fresh-2026/exam/fresh-2026.txt` (verified identical to `exam-v1.1/fresh-2026.txt` after stripping combining marks; `fresh-2026-any.txt` holds `form1/form2` answer alternatives so it is not fed as input) and all non-Quran sample texts extracted from `docs/index.html` (`religious-input` excluded). Lines where `mark(text, { details: true }).quran` is non-empty are skipped.
-- Result: 338 lines compared (3 skipped for Quran quotations), 80,158 characters, **0 differing characters** (0.0000 per 10,000), max probability delta `2.325e-6`. **PASS**.
+- Result on the released model (`engine/harakat.bin`, SHA-256 `f879fb92c0033e0b…`), Node v22.22.2: 338 lines compared (3 skipped for Quran quotations), 80,166 characters, **0 differing characters** (0.0000 per 10,000), max probability delta `2.027e-6`. **PASS**.
 
 ### Speed and Size (`node wasm/bench.mjs`)
 
