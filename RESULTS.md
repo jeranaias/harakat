@@ -170,7 +170,7 @@ The model was trained in three stages, each starting from the weights of the one
 | 3 | text of the second stage, more of FineWeb-2, Wikisource and Wikipedia, and the grammar of Sibawayh | 13,295,271 | 311,849,217 |
 
 | Test | Lines | in stage 1 | in stage 2 | in stage 3 | Words wrong, % | without those lines, % |
-| --- | --: | --: | --: | --: | --: | --: | --: |
+| --- | --: | --: | --: | --: | --: | --: |
 | 2026 test | 332 | 4 | 0 | 0 | 4.13 | 4.12 |
 | WikiNews 2024 | 356 | 1 | 0 | 0 | 5.03 | 5.03 |
 | WikiNews 2014 | 393 | 0 | 0 | 0 | 5.98 | 5.98 |

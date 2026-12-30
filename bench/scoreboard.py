@@ -112,7 +112,7 @@ MARK = {'ahead': ' ▲', 'level': ' ≈', 'behind': ''}
 
 def table(head, rows, right=''):
     """a Markdown table; `right` has an r for every column that stands on the right"""
-    align = ['--:' if c == 'r' else '---' for c in right.ljust(len(head), 'l')]
+    align = ['--:' if c == 'r' else '---' for c in right.ljust(len(head), 'l')[:len(head)]]
     return '\n'.join('| ' + ' | '.join(map(str, r)) + ' |' for r in [head, align, *rows])
 
 
@@ -488,6 +488,16 @@ def files():
     return out
 
 
+def broken():
+    """the tables of our pages that GitHub would show as plain text: the second line must have as many cells as the first"""
+    cells = lambda line: len(re.split(r'(?<!\\)\|', line.strip().strip('|')))
+    out = []
+    for page in PAGES:
+        lines = (ROOT / page).read_text('utf-8').splitlines()
+        out += [f'{page}:{i}' for i in range(1, len(lines)) if re.fullmatch(r'\|( *:?-+:? *\|)+', lines[i].strip()) and not cells(lines[i - 1]) == cells(lines[i]) == cells(lines[min(i + 1, len(lines) - 1)])]
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('--check', action='store_true')
@@ -506,6 +516,7 @@ def main():
         new = fill(page, new)
         if a.check: print('ok   ' if new == old else 'ERROR', f'{page}: {n} tables are what the counts give'); good &= new == old
         else: (ROOT / page).write_text(new, 'utf-8', newline='\n'); print('wrote', page, f'({n} tables)')
+    bad = broken(); print('ERROR ' + ', '.join(bad) + ': not a table' if bad else 'ok    every table on the pages has as many columns in its second line as in its first'); good &= not bad
     print('\nEverything holds.' if good else '\nFAILED. If a count changed for a good reason, run python bench/scoreboard.py and look at what it changes.')
     sys.exit(not good)
 
