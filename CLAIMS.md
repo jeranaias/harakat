@@ -15,9 +15,9 @@ This page is for anyone, a person or an AI, who wants to know whether what this 
 | --: | --- | --- |
 | 1 | The model is one file of 2,494,460 bytes, `engine/harakat.bin`, SHA-256 `f879fb92c0033e0b83bca5dee7f64eca8ac0f74b08ee2cca4dab1fecb43c6242`, and every count here was made with it. | yes |
 | 2 | The engine has no dependencies: it imports nothing but its own files. | yes |
-| 3 | In our count, no smaller system that we found is as accurate, on any of the ten tests. (6 are smaller. Fadel's program, which knows one accepted writing only, puts four of them ahead on Fadel's test.) | yes |
+| 3 | In our count, no smaller system that we found is as accurate, on any of the ten tests. (6 are smaller. Fadel's program, which accepts only the writing of the test's key (a sukun where two words meet, for one), puts four of them ahead on Fadel's test.) | yes |
 | 4 | No system under 10 MB is ahead of Harakat on any of the eight tests that are not old books. (14 are under 10 MB.) | yes |
-| 5 | Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. (12 counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel. The smallest lead is 0.35 points, over BARQ on WikiNews 2024; so small a lead may be chance.) | yes |
+| 5 | Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. (12 counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel; on SadeedDiac-25 the count is of its modern part and its 146 lines of news. The smallest lead is 0.35 points, over BARQ on WikiNews 2024; so small a lead may be chance.) | yes |
 | 6 | On the 2026 test Harakat is ahead of every system that we ran, of any size. (24 systems, the largest 1.6 GB.) | yes |
 | 7 | So it is on Wild2MaxDiacs, with its six kinds of writing. | yes |
 <!-- end -->
@@ -61,7 +61,7 @@ Without a computer of your own: the [latest runs](https://github.com/jeranaias/h
 
 **Perhaps you ran the others badly.** They run as their makers publish them, at a fixed version, with their default settings. Where they publish a figure on one of these tests, ours stands next to it in [SCOREBOARD.md](SCOREBOARD.md#did-we-run-them-right). If a system drops digits or joins words, its marks are put back on the original letters, so that it loses nothing by that. If you know a better way to run one, open a pull request: GitHub runs it and shows the numbers.
 
-**Did Harakat learn from the tests?** This you cannot check from outside, because the training text is not published. The lab compared it with the tests. The text that was added last shares no run of 8 words with any of them; the older text shares one with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 3 lines of SadeedDiac-25. Without every line that touches any of the lab's texts, Harakat gets 4.2% of the 2026 test wrong instead of 4.3%, and 11.3% of Wild2MaxDiacs instead of 11.0% ([RESULTS.md](RESULTS.md#training-text-and-the-tests)). Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share words with Tashkeela. Both are old books, and only claim 3 speaks of them.
+**Did Harakat learn from the tests?** This you cannot check from outside, because the training text is not published. The lab compared it with the tests. The text that was added last shares no run of 8 words with any of them; the older text shares one with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 3 lines of SadeedDiac-25. Without every line that touches any of the lab's texts, Harakat gets 4.2% of the 2026 test wrong instead of 4.3%, and 11.3% of Wild2MaxDiacs instead of 11.0% ([RESULTS.md](RESULTS.md#training-text-and-the-tests)). Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share a run of 8 words with Tashkeela when punctuation counts (344 when only letters count, as in SCOREBOARD.md). Both are old books, and only claim 3 speaks of them.
 
 ## What we do not claim
 

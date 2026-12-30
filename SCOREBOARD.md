@@ -12,7 +12,8 @@ Harakat against every other system that we found, on every public test that we c
 
 - **▲** ahead of Harakat. **≈** level with it. No sign: behind it. We say "ahead" or "behind" only where the difference is not chance: the lines of a test are drawn 2,000 times with replacement, and 95% of the differences must lie on one side of zero.
 - **(in brackets)**: the system has seen this text, so it has no place there.
-- **MB**: the model, 1 MB = 1,000,000 bytes. BARQ's 4.08 are its model (2.86) and the library that reads it (1.22); Harakat's program is another 0.03.
+- **MB**: the model, 1 MB = 1,000,000 bytes. BARQ's 4.08 are its model (2.86) and the library that reads it (1.22); Harakat's program is another 0.03. Harakat's Quran lookup and the Tanzil text that it copies from (another 1.35) are off in every count here.
+- **SadeedDiac-25** has three parts: 600 lines from old books, 454 of web articles and 146 of news. The tables give the first two as tests of their own. Counted with Sadeed's program, as its makers count it, it is the whole test, and claim 5 in [CLAIMS.md](CLAIMS.md) counts the web articles and the news together.
 
 ## In short
 
@@ -825,10 +826,10 @@ Of 33 such figures, for 15 systems, 26 are within 0.2 points of ours. The larges
 - **HAT-803M** on Fadel's test: Its card says that 84% of the lines of Fadel's test stand almost word for word in its training text.
 - **The Rawi models and Fasih** on WikiNews 2014, in part: their makers say that 119 of its 393 lines share ten words in a row with Rawi's training text. Their numbers stand without brackets. ([source](https://github.com/TigreGotico/text2tashkeel/blob/bf263a357b4f9b9886dac57b49eb763a03d4d104/docs/14-regression-suite.md))
 - **Whoever learned from Tashkeela,** on the two tests of old books, which are drawn from it: 1,431 of the 2,500 lines of Fadel's test and 344 of the 600 classical lines of SadeedDiac-25 share a run of eight words, or the whole of a shorter line, with the training text that the CATT authors published (`python bench/overlap.py`). **That does not explain why these systems are ahead.** On the lines that share nothing with it, Harakat gets 5.5% and 5.3% of the words wrong, and still ahead of it are, on Fadel's test, CATT, encoder only (2.4%), CATT, encoder-decoder (2.9%), Tashkeel-v3 (3.1%), ichkil (4.9%), BARQ (4.9%) and Abdelsattar BiLSTM, large (5.0%), and on the classical part of SadeedDiac-25 Tashkeel-v3 (3.1%), HAT-803M (3.7%), CATT, encoder only (4.3%), BARQ (4.4%) and ichkil (4.5%). So their numbers stand in the tables without brackets.
-- **The tests that are not old books:** 30 of the 3,000 sentences of Wild2MaxDiacs share such a run with that training text, and no line of the others.
+- **The tests that are not old books:** 30 of the 3,000 sentences of Wild2MaxDiacs and 17 of the 454 lines of the modern part of SadeedDiac-25 share such a run with that training text, and no line of the others.
 <!-- end -->
 
-What Harakat's own training text shares with the tests is in [RESULTS.md](RESULTS.md#training-text-and-the-tests). It was not compared with Fadel's test, nor with the 262 classical lines of SadeedDiac-25 that share words with Tashkeela.
+What Harakat's own training text shares with the tests is in [RESULTS.md](RESULTS.md#training-text-and-the-tests). It was not compared with Fadel's test, nor with the 262 classical lines of SadeedDiac-25 that share a run of 8 words with Tashkeela when punctuation counts (344 when only letters count, as above).
 
 ## Not here
 

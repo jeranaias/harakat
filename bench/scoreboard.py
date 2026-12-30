@@ -212,7 +212,10 @@ def seen():
     rows.append(f"- **Whoever learned from Tashkeela,** on the two tests of old books, which are drawn from it: {o('fadel'):,} of the 2,500 lines of Fadel's test and {o('sadeed-25', 0, 600)} of the 600 classical lines of SadeedDiac-25 share a run of eight words, "
                 f"or the whole of a shorter line, with the training text that the CATT authors published (`python bench/overlap.py`). **That does not explain why these systems are ahead.** On the lines that share nothing with it, Harakat gets {NEW['fadel']['harakat'][0]:.1f}% and "
                 f"{NEW['sadeed-old']['harakat'][0]:.1f}% of the words wrong, and still ahead of it are, on Fadel's test, {still('fadel')}, and on the classical part of SadeedDiac-25 {still('sadeed-old')}. So their numbers stand in the tables without brackets.")
-    rows.append(f"- **The tests that are not old books:** {o('wild2max')} of the 3,000 sentences of Wild2MaxDiacs share such a run with that training text, and no line of the others.")
+    a, b = ROWS['sadeed-modern'][1]
+    rest = sum(len(OVERLAP[t]['shared']) for t in OVERLAP if t not in ('fadel', 'sadeed-25', 'wild2max')) + o('sadeed-25', b)
+    rows.append(f"- **The tests that are not old books:** {o('wild2max')} of the 3,000 sentences of Wild2MaxDiacs and {o('sadeed-25', a, b)} of the {b - a} lines of the modern part of SadeedDiac-25 share such a run with that training text, "
+                + ('and no line of the others.' if not rest else f'and {rest:,} lines of the others.'))
     return '\n'.join(rows)
 
 def left_out():
@@ -230,9 +233,9 @@ def claims():
     return [
         (f"The model is one file of {f['bytes']:,} bytes, `engine/harakat.bin`, SHA-256 `{f['sha256']}`, and every count here was made with it.", check.files()[0] == f),
         ('The engine has no dependencies: it imports nothing but its own files.', not foreign()),
-        (f"In our count, no smaller system that we found is as accurate, on any of the ten tests. ({len(SMALLER)} are smaller. Fadel's program, which knows one accepted writing only, puts {number(len(in_fadels_count()))} of them ahead on Fadel's test.)", not any(ahead(r, SMALLER, ('ahead', 'level')) for r in ROWS)),
+        (f"In our count, no smaller system that we found is as accurate, on any of the ten tests. ({len(SMALLER)} are smaller. Fadel's program, which accepts only the writing of the test's key (a sukun where two words meet, for one), puts {number(len(in_fadels_count()))} of them ahead on Fadel's test.)", not any(ahead(r, SMALLER, ('ahead', 'level')) for r in ROWS)),
         (f'No system under 10 MB is ahead of Harakat on any of the eight tests that are not old books. ({len(LITTLE)} are under 10 MB.)', not any(ahead(r, LITTLE) for r in MODERN)),
-        (f"Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. ({len(leads)} counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel. The smallest lead is {lead:.2f} points, over {name(close)} on {NAMES[where]}; so small a lead may be chance.)", lead > 0),
+        (f"Counted with other people's programs, on every test that is not old books, Harakat gets fewer words wrong than every other system under 10 MB. ({len(leads)} counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel; on SadeedDiac-25 the count is of its modern part and its {OVERLAP['sadeed-25']['lines'] - ROWS['sadeed-modern'][1][1]} lines of news. The smallest lead is {lead:.2f} points, over {name(close)} on {NAMES[where]}; so small a lead may be chance.)", lead > 0),
         (f'On the 2026 test Harakat is ahead of every system that we ran, of any size. ({len(RUN)} systems, the largest {max(S[s]["bytes"] for s in RUN) / 1e9:.1f} GB.)', not ahead('2026', RUN, ('ahead', 'level'))),
         ('So it is on Wild2MaxDiacs, with its six kinds of writing.', not ahead('wild2max', RUN, ('ahead', 'level'))),
     ]

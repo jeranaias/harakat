@@ -112,7 +112,8 @@ Everything the engine needs is in [engine/](engine/):
 | [`mark.mjs`](engine/mark.mjs) | a command line for Node |
 | [`test_quran.mjs`](engine/test_quran.mjs) | the test of the Quran lookup |
 | [`package.json`](engine/package.json) | tells Node that the folder holds ES modules |
-| [`wasm/`](wasm/) | optional WebAssembly (SIMD128) forward pass, copied to `docs/` for the live page (falls back to JavaScript; `?engine=js` forces JavaScript) |
+
+An optional WebAssembly (SIMD128) forward pass is in [wasm/](wasm/), beside engine/. The live page uses it, copied to `docs/`, and falls back to JavaScript; `?engine=js` forces JavaScript.
 
 ### In Node
 
@@ -199,7 +200,7 @@ The training itself cannot be repeated from this repository: the training code a
 - **Model** (`engine/harakat.bin`): under the same Apache 2.0 licence.
 - **The earlier Python package** (version 3.5.1 and before, in [legacy/](legacy/) and [examples/](examples/)): MIT, see [legacy/LICENSE](legacy/LICENSE). Until 30 December 2026 the whole repository was under MIT.
 - **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0), fully marked lines from Arabic Wikipedia and Wiktionary (CC BY-SA 4.0), and lines from Arabic Wikisource (CC BY-SA 4.0; text by the Arabic Wikisource contributors). The model learned from those lines and from marks that larger teacher models, built on CAMeLBERT-Mix (Apache-2.0), wrote on the web text and on the Wikisource lines that were not fully marked. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
-- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines. Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share words with Tashkeela.
+- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines. Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share a run of 8 words with Tashkeela when punctuation counts (344 when only letters count, as in SCOREBOARD.md).
 - **The 2026 test**: CC BY-SA 4.0, with the source of every line; see [bench/fresh-2026/README.md](bench/fresh-2026/README.md).
 - **Quran text**: the Tanzil Project, CC BY 3.0; see the last section.
 
