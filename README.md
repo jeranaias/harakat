@@ -97,6 +97,7 @@ Everything the engine needs is in [engine/](engine/):
 | [`mark.mjs`](engine/mark.mjs) | a command line for Node |
 | [`test_quran.mjs`](engine/test_quran.mjs) | the test of the Quran lookup |
 | [`package.json`](engine/package.json) | tells Node that the folder holds ES modules |
+| [`wasm/`](wasm/) | optional WebAssembly (SIMD128) forward pass, copied to `docs/` for the live page (falls back to JavaScript; `?engine=js` forces JavaScript) |
 
 ### In Node
 
