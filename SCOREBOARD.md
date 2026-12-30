@@ -114,7 +114,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 
 | System | Licence | Learned from |
 | --- | --- | --- |
-| **Harakat** | MIT | web text, Arabic Wikipedia, Wiktionary and Wikisource, marked by people or by larger models of our own; no Tashkeela |
+| **Harakat** | Apache-2.0 | web text, Arabic Wikipedia, Wiktionary and Wikisource, marked by people or by larger models of our own; no Tashkeela |
 | [HAT-803M](https://huggingface.co/nizarun/HAT-Tashkeel-803M) | CC BY-NC-SA 4.0 | classical text, Tashkeela among it, and the author's own text |
 | [Nutq](https://github.com/gomoodh-droid/nutq) | MIT | Tashkeela, the Quran and hadith, and 5 million words of Wikipedia that QCRI's 2025 model marked |
 | [BARQ](https://github.com/PlanetBlindTech/barq) | GPL-3.0 | not stated |

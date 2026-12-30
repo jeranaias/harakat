@@ -1,0 +1,20 @@
+Harakat
+Copyright 2025-2026 Jesse Morgan
+
+This product includes Harakat (https://github.com/jeranaias/harakat), Arabic
+diacritization by Jesse Morgan, under the Apache License, Version 2.0.
+
+Parts under their own licences:
+
+- engine/quran-simple.txt and docs/quran-simple.txt: Tanzil Quran Text (Simple,
+  version 1.1), Copyright (C) 2007-2026 Tanzil Project, under the Creative
+  Commons Attribution 3.0 licence, from https://tanzil.net. Only verbatim copies
+  may be made.
+- bench/fresh-2026/: the 2026 test, under CC BY-SA 4.0. The source of every line
+  is in bench/fresh-2026/README.md.
+- legacy/ and examples/: the earlier Python package, version 3.5.1 and before,
+  under the MIT licence in legacy/LICENSE.
+
+The model (engine/harakat.bin) learned from Arabic web text from FineWeb-2
+(ODC-By 1.0) and from lines of Arabic Wikipedia, Wiktionary and Wikisource
+(CC BY-SA 4.0).

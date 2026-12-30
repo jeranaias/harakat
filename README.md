@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/jeranaias/harakat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jeranaias/harakat/actions/workflows/ci.yml/badge.svg"></a>
   <a href="CLAIMS.md"><img alt="Check our claims" src="https://github.com/jeranaias/harakat/actions/workflows/claims.yml/badge.svg?branch=main"></a>
-  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-0ea5e9"></a>
+  <a href="LICENSE"><img alt="Licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-0ea5e9"></a>
   <a href="#in-node"><img alt="Tested with Node 22" src="https://img.shields.io/badge/tested%20with-Node%2022-10b981"></a>
   <a href="engine/"><img alt="Model: 2.5 MB" src="https://img.shields.io/badge/model-2.5%20MB-38bdf8"></a>
   <a href="#quran-quotations-and-the-tanzil-text"><img alt="Quran text: Tanzil" src="https://img.shields.io/badge/Quran%20text-Tanzil-fbbf24"></a>
@@ -195,8 +195,9 @@ The training itself cannot be repeated from this repository: the training code a
 
 ## Licences and training text
 
-- **Code**: MIT, see [LICENSE](LICENSE).
-- **Model** (`engine/harakat.bin`): released under the same MIT licence.
+- **Code**: the Apache License 2.0, see [LICENSE](LICENSE). Whoever passes Harakat on, changed or not, passes on the credit in [NOTICE](NOTICE) with it.
+- **Model** (`engine/harakat.bin`): under the same Apache 2.0 licence.
+- **The earlier Python package** (version 3.5.1 and before, in [legacy/](legacy/) and [examples/](examples/)): MIT, see [legacy/LICENSE](legacy/LICENSE). Until 30 December 2026 the whole repository was under MIT.
 - **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0), fully marked lines from Arabic Wikipedia and Wiktionary (CC BY-SA 4.0), and lines from Arabic Wikisource (CC BY-SA 4.0; text by the Arabic Wikisource contributors). The model learned from those lines and from marks that larger teacher models, built on CAMeLBERT-Mix (Apache-2.0), wrote on the web text and on the Wikisource lines that were not fully marked. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
 - **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. The text added for this model was checked against every test before training: none of it shares a run of 8 words with a test line. The earlier training text shares such a run with 4 lines of the 2026 test, 207 sentences of Wild2MaxDiacs and 8 lines of two other tests; RESULTS.md gives every count, and the scores of the 2026 test and Wild2MaxDiacs without those lines. Fadel's test was not compared, nor the 262 classical lines of SadeedDiac-25 that share words with Tashkeela.
 - **The 2026 test**: CC BY-SA 4.0, with the source of every line; see [bench/fresh-2026/README.md](bench/fresh-2026/README.md).

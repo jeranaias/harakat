@@ -142,7 +142,7 @@ def in_letters():
 
 def learned():
     """what each system learned from, by the word of its makers"""
-    rows = [[f'**{name(s)}**' if s == 'harakat' else f"[{name(s)}]({P['systems'][s]['source']})", S[s].get('licence') or 'MIT', P['systems'][s]['learned']] for s in ['harakat'] + sorted(RUN, key=lambda s: C['2026'][s][0])]
+    rows = [[f'**{name(s)}**' if s == 'harakat' else f"[{name(s)}]({P['systems'][s]['source']})", ('Apache-2.0' if s == 'harakat' else S[s].get('licence') or 'MIT'), P['systems'][s]['learned']] for s in ['harakat'] + sorted(RUN, key=lambda s: C['2026'][s][0])]
     return '<details>\n<summary>What each system learned from, as its makers say, and its licence</summary>\n\n' + table(['System', 'Licence', 'Learned from'], rows) + '\n\n</details>'
 
 

@@ -27,6 +27,7 @@ A new engine and model replace the Python package of version 3.5.1. [README.md](
 - Two workflows: "Check our claims", on every change and every Friday, and "Run the other systems". Anyone can start them in a fork.
 
 ### Changed
+- Licence: the Apache License 2.0, with a NOTICE file, in place of MIT. The earlier Python package in `legacy/` and `examples/` stays under MIT (`legacy/LICENSE`).
 - The site at <https://jeranaias.github.io/harakat/> runs the new engine in the browser.
 - CI tests the new engine: the Quran lookup on the whole Tanzil text, and a short marking test. The tests of version 3.5.1 run from `legacy/`.
 - The files of version 3.5.1 moved to `legacy/`; tag `v3.5.1` has them in their original places. Its examples stay in `examples/`, and its image `docs/demo.gif` stays where it is, because pages outside this repository link to them.
