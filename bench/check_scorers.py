@@ -121,7 +121,7 @@ def camel():
     settings = theirs.ProcessedArgs([], Path(), [], norm_consonants=True, norm_diac=True, use_gold_alt=True)
     def count(pairs):
         for key, line in pairs:
-            golds, out = [g.split('/') if len(scorers.ours.alts(g)) > 1 else [g] for g in key.split()], line.split()
+            golds, out = [g.split('/') if len(g) > 1 else [g] for g in key.split()], line.split()
             if len(out) != len(golds): out = [''] * len(golds)
             n = theirs.calculate_stats([{'is_oov': 'false', 'gold_diac': g[0], 'gold_diac_alt': (g + [''])[1], 'ctpp_diac_fullctx': o} for g, o in zip(golds, out)], settings)
             yield n.num_words, n.num_words - n.ctpp_fullctx, 0, 0
