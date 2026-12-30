@@ -5,7 +5,7 @@ In the name of Allah, the Most Gracious, the Most Merciful.
 الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ
 Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
 -->
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-model="harakat-mini">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,26 +14,32 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         // light or dark: the visitor's last choice, else the system setting; set before the page paints so it never flashes
         try { document.documentElement.dataset.theme = localStorage.getItem('harakat-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
         catch { document.documentElement.dataset.theme = 'dark'; }
+        // which of the two sizes: the address (?model=harakat), else the visitor's last choice, else Harakat mini
+        const asked = new URLSearchParams(location.search);
+        let chosen = asked.get('model');
+        if (!chosen) try { chosen = localStorage.getItem('harakat-model'); } catch {}
+        if (chosen !== 'harakat') chosen = 'harakat-mini';
+        document.documentElement.dataset.model = chosen;
         // the engine starts to load before fonts and page do, in a worker beside the page; what it says until then is kept
         const early = { worker: null, said: [], lost: false };
         try {
-            early.worker = new Worker(new URLSearchParams(location.search).get('engine') === 'js' ? 'worker.js?engine=js' : 'worker.js', { type: 'module' });
+            early.worker = new Worker(`worker.js?model=${chosen}${asked.get('engine') === 'js' ? '&engine=js' : ''}`, { type: 'module' });
             early.worker.onmessage = (e) => early.said.push(e.data);
             early.worker.onerror = (e) => { e.preventDefault(); early.lost = true; };
         } catch {}
     </script>
     <title>Harakat: Arabic diacritization in your browser | حَرَكَات</title>
-    <meta name="description" content="Harakat writes the vowel marks onto Arabic text. A 1.15 MB model that runs in your browser, so your text never leaves the page. Quran quotations are written from Tanzil's verified text.">
+    <meta name="description" content="Harakat writes the vowel marks onto Arabic text, on your own device: your text never leaves the page. Two sizes, 2.52 MB and 1.15 MB. Quran quotations are written from Tanzil's verified text.">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jeranaias.github.io/harakat/">
     <meta property="og:title" content="Harakat: Arabic diacritization in your browser | حَرَكَات">
-    <meta property="og:description" content="Paste Arabic without vowel marks and Harakat writes them in. A 1.15 MB model that runs on your device; Quran quotations are written from Tanzil's verified text.">
+    <meta property="og:description" content="Paste Arabic without vowel marks and Harakat writes them in, on your own device. Two sizes, 2.52 MB and 1.15 MB. Quran quotations are written from Tanzil's verified text.">
     <meta property="og:image" content="https://jeranaias.github.io/harakat/social-preview.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Harakat: Arabic diacritization in your browser">
-    <meta name="twitter:description" content="A 1.15 MB Arabic diacritization model that runs in the browser.">
+    <meta name="twitter:description" content="Arabic diacritization in the browser, on your own device. Two sizes, 2.52 MB and 1.15 MB.">
     <meta name="twitter:image" content="https://jeranaias.github.io/harakat/social-preview.png">
 
     <!-- Favicon -->
@@ -320,6 +326,35 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         .demo-dot.red { background: #ef4444; }
         .demo-dot.yellow { background: #f59e0b; }
         .demo-dot.green { background: #10b981; }
+
+        /* Harakat mini or Harakat */
+        .sizes {
+            display: flex;
+            flex: none;
+            padding: 3px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+        }
+
+        .sizes button {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: var(--gray-light);
+            font: 600 13px/1.4 'Inter', 'Tajawal', sans-serif;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .sizes button:hover { color: white; }
+        .sizes small { margin-inline-start: 6px; font-size: 12px; font-weight: 500; }
+        html[data-model="harakat-mini"] .sizes [data-model="harakat-mini"],
+        html[data-model="harakat"] .sizes [data-model="harakat"] { background: white; color: var(--dark); }
+        html[data-model="harakat-mini"] .of-full,
+        html[data-model="harakat"] .of-mini { display: none; }
 
         .demo-status {
             display: flex;
@@ -811,7 +846,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
             vertical-align: 0;
         }
 
-        .res-key .k-us { background: var(--gradient-3); }
+        .res-key .k-us { background: #0369a1; }
+        .res-key .k-mini { background: #38bdf8; }
         .res-key .k-them { background: #cbd5e1; }
 
         .res-row {
@@ -840,7 +876,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
             margin-top: 2px;
         }
 
-        .res-bars { display: grid; gap: 6px; }
+        .res-bars { display: grid; gap: 4px; }
 
         .bar {
             display: flex;
@@ -858,8 +894,9 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
             flex: none;
         }
 
-        .bar.us i { background: var(--gradient-3); }
-        .bar.us span { color: var(--primary-dark); }
+        .bar.us i { background: #0369a1; }
+        .bar.mini i { background: #38bdf8; }
+        .bar.us span, .bar.mini span { color: var(--primary-dark); }
         .bar.them i { background: #cbd5e1; }
         .bar.them span { color: var(--gray); font-weight: 500; }
 
@@ -1185,7 +1222,10 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
 
             /* Demo section */
             .demo-section { border-radius: 16px; }
-            .demo-header { padding: 12px 16px; }
+            .demo-header { flex-wrap: wrap; justify-content: center; gap: 10px 12px; padding: 12px 16px; }
+            .sizes { flex: 1; }
+            .sizes button { flex: 1; padding: 6px 8px; }
+            .sizes small { display: block; margin: 0; font-size: 11px; }
             .demo-dot { width: 10px; height: 10px; }
             .demo-status { font-size: 11px; }
             .demo-body { padding: 16px; }
@@ -1358,8 +1398,11 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         html[data-theme="dark"] .note { background: var(--dark); }
         html[data-theme="dark"] .res-key .k-them,
         html[data-theme="dark"] .bar.them i { background: #475569; }
+        html[data-theme="dark"] .res-key .k-us,
+        html[data-theme="dark"] .bar.us i { background: #0284c7; }
         html[data-theme="dark"] .res-note a,
-        html[data-theme="dark"] .bar.us span { color: var(--primary-light); }
+        html[data-theme="dark"] .bar.us span,
+        html[data-theme="dark"] .bar.mini span { color: var(--primary-light); }
         html[data-theme="dark"] .bar.them span { color: var(--gray-light); }
         html[data-theme="dark"] .note .ar-word,
         html[data-theme="dark"] .step .ar-word { color: var(--letter); }
@@ -1400,6 +1443,11 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
         html[data-theme="light"] .stat-card { background: white; border-color: var(--border); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
         html[data-theme="light"] .demo-section { background: white; border-color: var(--border); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08); }
         html[data-theme="light"] .demo-header { background: #f1f5f9; border-color: var(--border); }
+        html[data-theme="light"] .sizes { background: white; border-color: #cbd5e1; }
+        html[data-theme="light"] .sizes button { color: #475569; }
+        html[data-theme="light"] .sizes button:hover { color: var(--dark); }
+        html[data-theme="light"][data-model="harakat-mini"] .sizes [data-model="harakat-mini"],
+        html[data-theme="light"][data-model="harakat"] .sizes [data-model="harakat"] { background: var(--dark); color: white; }
         html[data-theme="light"] .demo-examples { border-top-color: var(--border); }
         html[data-theme="light"] .progress { background: var(--border); }
         html[data-theme="light"] .demo-input { background: var(--light); color: var(--dark); border-color: #cbd5e1; }
@@ -1475,19 +1523,19 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     <div class="arabic-title" lang="ar">حَرَكَاتْ</div>
                     <h1 class="en">Arabic Diacritization <span class="highlight">in Your Browser</span></h1>
                     <h1 class="ar">التشكيل العربي <span class="highlight">في متصفحك</span></h1>
-                    <p class="hero-subtitle en">Paste Arabic without vowel marks and Harakat writes them in. The <span data-is="mb harakat">1.15</span> MB model runs on your device: no server, no sign-up, and your text never leaves this page.</p>
-                    <p class="hero-subtitle ar">الصق نصًّا عربيًّا بلا تشكيل، ويضع حَرَكَات علامات التشكيل عليه. النموذج بحجم <span data-is="mb harakat">١٫١٥</span> ميغابايت ويعمل على جهازك: لا خادم ولا تسجيل، ونصّك لا يغادر هذه الصفحة.</p>
+                    <p class="hero-subtitle en">Paste Arabic without vowel marks and Harakat writes them in. The <span class="of-mini" data-is="mb harakat-mini">1.15</span><span class="of-full" data-is="mb harakat">2.52</span> MB model runs on your device: no server, no sign-up, and your text never leaves this page.</p>
+                    <p class="hero-subtitle ar">الصق نصًّا عربيًّا بلا تشكيل، ويضع حَرَكَات علامات التشكيل عليه. النموذج بحجم <span class="of-mini" data-is="mb harakat-mini">١٫١٥</span><span class="of-full" data-is="mb harakat">٢٫٥٢</span> ميغابايت ويعمل على جهازك: لا خادم ولا تسجيل، ونصّك لا يغادر هذه الصفحة.</p>
 
                     <div class="hero-stats">
                         <div class="stat-card">
-                            <div class="stat-value n" data-is="2026 harakat">4.1%</div>
+                            <div class="stat-value"><span class="n of-mini" data-is="2026 harakat-mini">4.1%</span><span class="n of-full" data-is="2026 harakat">3.8%</span></div>
                             <div class="stat-label en">Words wrong, 2026 text</div>
                             <div class="stat-label ar">نسبة الكلمات الخاطئة في نصوص ٢٠٢٦</div>
                             <div class="stat-vs en">next best, <span data-is="next name">HAT-803M</span>: <span data-is="next">5.6%</span></div>
                             <div class="stat-vs ar">يليه <span data-is="next name">HAT-803M</span>: <span data-is="next">٥٫٦٪</span></div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value"><span class="n" data-is="mb harakat">1.15</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></div>
+                            <div class="stat-value"><span class="n of-mini" data-is="mb harakat-mini">1.15</span><span class="n of-full" data-is="mb harakat">2.52</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></div>
                             <div class="stat-label en">Model size</div>
                             <div class="stat-label ar">حجم النموذج</div>
                             <div class="stat-vs en"><span data-is="next name">HAT-803M</span>: <span data-is="next size">1.6</span> GB</div>
@@ -1517,6 +1565,10 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                             <div class="demo-dot red"></div>
                             <div class="demo-dot yellow"></div>
                             <div class="demo-dot green"></div>
+                        </div>
+                        <div class="sizes" id="sizes" role="group" aria-label="Model">
+                            <button type="button" data-model="harakat-mini" aria-pressed="true"><span class="en-inline">Harakat mini</span><span class="ar-inline">حَرَكَات ميني</span><small><span class="n" data-is="mb harakat-mini">1.15</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></small></button>
+                            <button type="button" data-model="harakat" aria-pressed="false"><span class="en-inline">Harakat</span><span class="ar-inline">حَرَكَات</span><small><span class="n" data-is="mb harakat">2.52</span> <span class="en-inline">MB</span><span class="ar-inline">ميغابايت</span></small></button>
                         </div>
                         <div class="demo-status">
                             <span class="status-indicator loading" id="status-indicator"></span>
@@ -1695,13 +1747,14 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                 <div class="section-badge"><span class="en-inline">Measured</span><span class="ar-inline">القياس</span></div>
                 <h2 class="en">Tested Against <span data-is="others">24</span> Other Systems</h2>
                 <h2 class="ar">مقارنة بـ<span data-is="others">٢٤</span> نظامًا آخر</h2>
-                <p class="en">Percent of words with a wrong mark; lower is better. The second bar is BARQ, the strongest other system under 10 MB that we found. Both get the same plain text, and one scorer judges both.</p>
-                <p class="ar">نسبة الكلمات التي فيها علامة خاطئة، والأقل أفضل. الشريط الثاني لنظام BARQ، أقوى ما وجدناه من الأنظمة الأخرى التي يقل حجمها عن ١٠ ميغابايت. يُعطى الاثنان النصَّ نفسه بلا تشكيل، ويحكم عليهما مقياس واحد.</p>
+                <p class="en">Percent of words with a wrong mark; lower is better. The grey bar is BARQ, the strongest other system under 10 MB that we found. All three get the same plain text, and one scorer judges them.</p>
+                <p class="ar">نسبة الكلمات التي فيها علامة خاطئة، والأقل أفضل. الشريط الرمادي لنظام BARQ، أقوى ما وجدناه من الأنظمة الأخرى التي يقل حجمها عن ١٠ ميغابايت. تُعطى الأنظمة الثلاثة النصَّ نفسه بلا تشكيل، ويحكم عليها مقياس واحد.</p>
             </div>
 
             <div class="res-table">
                 <div class="res-key">
-                    <span><i class="k-us"></i><b><span class="en-inline">Harakat</span><span class="ar-inline">حَرَكَات</span></b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n" data-is="bytes harakat">1,146,933</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
+                    <span><i class="k-us"></i><b><span class="en-inline">Harakat</span><span class="ar-inline">حَرَكَات</span></b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n" data-is="bytes harakat">2,516,161</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
+                    <span><i class="k-mini"></i><b><span class="en-inline">Harakat mini</span><span class="ar-inline">حَرَكَات ميني</span></b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n" data-is="bytes harakat-mini">1,146,933</span> <span class="en-inline">bytes</span><span class="ar-inline">بايت</span></span>
                     <span><i class="k-them"></i><b>BARQ</b><span class="en-inline">,</span><span class="ar-inline">،</span> <span class="n" data-is="bytes barq">4,079,176</span> <span class="en-inline">bytes with its program</span><span class="ar-inline">بايت مع برنامجه</span></span>
                 </div>
 
@@ -1712,7 +1765,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٣٢ سطرًا نُشرت في ٢٠٢٦، وأُقفل مفتاح الإجابة قبل تشغيل أي نموذج.</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:4.1"><i></i><span class="n" data-is="2026 harakat">4.1%</span></div>
+                        <div class="bar us" style="--v:3.8"><i></i><span class="n" data-is="2026 harakat">3.8%</span></div>
+                        <div class="bar mini" style="--v:4.1"><i></i><span class="n" data-is="2026 harakat-mini">4.1%</span></div>
                         <div class="bar them" style="--v:6.0"><i></i><span class="n" data-is="2026 barq">6.0%</span></div>
                     </div>
                 </div>
@@ -1723,7 +1777,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٠٠٠ كلمة صعبة من إجابات روبوتات المحادثة وكتب الأطفال والأخبار والروايات والشعر ونصوص الأمم المتحدة</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:11.0"><i></i><span class="n" data-is="wild2max harakat">11.0%</span></div>
+                        <div class="bar us" style="--v:10.3"><i></i><span class="n" data-is="wild2max harakat">10.3%</span></div>
+                        <div class="bar mini" style="--v:11.0"><i></i><span class="n" data-is="wild2max harakat-mini">11.0%</span></div>
                         <div class="bar them" style="--v:16.9"><i></i><span class="n" data-is="wild2max barq">16.9%</span></div>
                     </div>
                 </div>
@@ -1734,7 +1789,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٣٩٣ سطرًا إخباريًا، بمفتاح WikiNewsMax المصحَّح</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:6.0"><i></i><span class="n" data-is="wikinewsmax harakat">6.0%</span></div>
+                        <div class="bar us" style="--v:5.7"><i></i><span class="n" data-is="wikinewsmax harakat">5.7%</span></div>
+                        <div class="bar mini" style="--v:6.0"><i></i><span class="n" data-is="wikinewsmax harakat-mini">6.0%</span></div>
                         <div class="bar them" style="--v:7.5"><i></i><span class="n" data-is="wikinewsmax barq">7.5%</span></div>
                     </div>
                 </div>
@@ -1746,6 +1802,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     </div>
                     <div class="res-bars">
                         <div class="bar us" style="--v:5.0"><i></i><span class="n" data-is="wikinews-2024 harakat">5.0%</span></div>
+                        <div class="bar mini" style="--v:5.0"><i></i><span class="n" data-is="wikinews-2024 harakat-mini">5.0%</span></div>
                         <div class="bar them" style="--v:6.2"><i></i><span class="n" data-is="wikinews-2024 barq">6.2%</span></div>
                     </div>
                 </div>
@@ -1757,6 +1814,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     </div>
                     <div class="res-bars">
                         <div class="bar us" style="--v:6.0"><i></i><span class="n" data-is="padt harakat">6.0%</span></div>
+                        <div class="bar mini" style="--v:6.0"><i></i><span class="n" data-is="padt harakat-mini">6.0%</span></div>
                         <div class="bar them" style="--v:6.3"><i></i><span class="n" data-is="padt barq">6.3%</span></div>
                     </div>
                 </div>
@@ -1767,7 +1825,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">مجموعة الاختبار في معيار CATT، ‏٧٤٢ سطرًا</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:8.6"><i></i><span class="n" data-is="catt harakat">8.6%</span></div>
+                        <div class="bar us" style="--v:8.4"><i></i><span class="n" data-is="catt harakat">8.4%</span></div>
+                        <div class="bar mini" style="--v:8.6"><i></i><span class="n" data-is="catt harakat-mini">8.6%</span></div>
                         <div class="bar them" style="--v:9.1"><i></i><span class="n" data-is="catt barq">9.1%</span></div>
                     </div>
                 </div>
@@ -1778,7 +1837,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٤٥٤ سطرًا من العربية الفصحى المعاصرة</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:6.1"><i></i><span class="n" data-is="sadeed-modern harakat">6.1%</span></div>
+                        <div class="bar us" style="--v:5.8"><i></i><span class="n" data-is="sadeed-modern harakat">5.8%</span></div>
+                        <div class="bar mini" style="--v:6.1"><i></i><span class="n" data-is="sadeed-modern harakat-mini">6.1%</span></div>
                         <div class="bar them" style="--v:9.2"><i></i><span class="n" data-is="sadeed-modern barq">9.2%</span></div>
                     </div>
                 </div>
@@ -1789,7 +1849,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٦٠٠ سطر من كتب التراث</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:5.1"><i></i><span class="n" data-is="sadeed-old harakat">5.1%</span></div>
+                        <div class="bar us" style="--v:4.7"><i></i><span class="n" data-is="sadeed-old harakat">4.7%</span></div>
+                        <div class="bar mini" style="--v:5.1"><i></i><span class="n" data-is="sadeed-old harakat-mini">5.1%</span></div>
                         <div class="bar them" style="--v:4.4"><i></i><span class="n" data-is="sadeed-old barq">4.4%</span></div>
                     </div>
                 </div>
@@ -1800,14 +1861,15 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                         <small class="ar">٢٥٠٠ سطر من كتب التراث</small>
                     </div>
                     <div class="res-bars">
-                        <div class="bar us" style="--v:5.5"><i></i><span class="n" data-is="fadel harakat">5.5%</span></div>
+                        <div class="bar us" style="--v:5.1"><i></i><span class="n" data-is="fadel harakat">5.1%</span></div>
+                        <div class="bar mini" style="--v:5.5"><i></i><span class="n" data-is="fadel harakat-mini">5.5%</span></div>
                         <div class="bar them" style="--v:4.7"><i></i><span class="n" data-is="fadel barq">4.7%</span></div>
                     </div>
                 </div>
             </div>
             <div class="res-note" data-level=" " data-behind="sadeed-old fadel">
-                <p class="en">Harakat is the smallest system on the scoreboard, <span data-is="mb harakat">1.15</span> MB against <span data-is="mb barq">4.08</span> for BARQ, and ahead of BARQ on the seven modern tests here. On the two tests of old books (Sadeed's classical part and Fadel) BARQ is ahead.</p>
-                <p class="ar">حَرَكَات أصغر الأنظمة في لوحة النتائج، <span data-is="mb harakat">١٫١٥</span> ميغابايت مقابل <span data-is="mb barq">٤٫٠٨</span> لنظام BARQ، ويتقدّم على BARQ في الاختبارات الحديثة السبعة هنا. وفي اختبارَي كتب التراث (الجزء التراثي من سديد وFadel) يتقدّم BARQ.</p>
+                <p class="en">Harakat mini is the smallest system on the scoreboard: <span data-is="mb harakat-mini">1.15</span> MB against <span data-is="mb barq">4.08</span> for BARQ. Harakat, <span data-is="mb harakat">2.52</span> MB, makes fewer mistakes. Both are ahead of BARQ on the seven modern tests here. On the two tests of old books (Sadeed's classical part and Fadel) BARQ is ahead.</p>
+                <p class="ar">حَرَكَات ميني أصغر الأنظمة في لوحة النتائج: <span data-is="mb harakat-mini">١٫١٥</span> ميغابايت مقابل <span data-is="mb barq">٤٫٠٨</span> لنظام BARQ. وحَرَكَات، وحجمه <span data-is="mb harakat">٢٫٥٢</span> ميغابايت، أقل أخطاءً منه. ويتقدّم كلاهما على BARQ في الاختبارات الحديثة السبعة هنا. وفي اختبارَي كتب التراث (الجزء التراثي من سديد وFadel) يتقدّم BARQ.</p>
                 <p><a href="https://github.com/jeranaias/harakat/blob/main/SCOREBOARD.md" target="_blank" rel="noopener"><span class="en-inline">Every system on every test</span><span class="ar-inline">كل الأنظمة في كل الاختبارات</span></a>
                 <a href="https://github.com/jeranaias/harakat/blob/main/CLAIMS.md" target="_blank" rel="noopener"><span class="en-inline">Check the numbers yourself</span><span class="ar-inline">تحقّق من الأرقام بنفسك</span></a></p>
             </div>
@@ -1822,20 +1884,20 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                 <div class="note">
                     <h3 class="en">The 2026 answer key</h3>
                     <h3 class="ar">مفتاح إجابة ٢٠٢٦</h3>
-                    <p class="en">An AI marked the key by written rules, and it was locked before any model ran on the text. When the lab planned this model, it knew how its earlier ones did on it. Later, AI reviewers judged every word where one of three models disagreed with it, without knowing which model wrote it, and the key changed only where two rounds agreed. Locked key: <span data-is="2026 harakat">4.1%</span> against <span data-is="2026 barq">6.0%</span>. Reviewed key: <span data-is="2026-v1.1 harakat">3.7%</span> against <span data-is="2026-v1.1 barq">5.5%</span>. The author, who taught Arabic at the Defense Language Institute (DLI), checked 100 random words of the key: 99 were right.</p>
-                    <p class="ar">شكّل المفتاحَ ذكاءٌ اصطناعي وفق قواعد مكتوبة، وأُقفل قبل أن يعمل أي نموذج على النص. وحين خُطّط لهذا النموذج كانت نتائج النماذج السابقة على هذا النص معروفة. ثم راجع الذكاء الاصطناعي أيضًا كل كلمة خالف فيها أحدُ ثلاثة نماذج المفتاحَ، دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: <span data-is="2026 harakat">٤٫١٪</span> مقابل <span data-is="2026 barq">٦٫٠٪</span>. المفتاح بعد المراجعة: <span data-is="2026-v1.1 harakat">٣٫٧٪</span> مقابل <span data-is="2026-v1.1 barq">٥٫٥٪</span>. وراجع مؤلفُ المشروع، وقد درّس العربية في معهد اللغات التابع لوزارة الدفاع الأمريكية (DLI)، عيّنةً عشوائية من ١٠٠ كلمة من المفتاح، فوجد ٩٩ منها صحيحة.</p>
+                    <p class="en">An AI marked the key by written rules, and it was locked before any model ran on the text. When the lab planned these two models, it knew how its earlier ones did on it. Later, AI reviewers judged every word where one of three models disagreed with it, without knowing which model wrote it, and the key changed only where two rounds agreed. Locked key: Harakat <span data-is="2026 harakat">3.8%</span>, mini <span data-is="2026 harakat-mini">4.1%</span>, BARQ <span data-is="2026 barq">6.0%</span>. Reviewed key: <span data-is="2026-v1.1 harakat">3.3%</span>, <span data-is="2026-v1.1 harakat-mini">3.7%</span> and <span data-is="2026-v1.1 barq">5.5%</span>. The author, who taught Arabic at the Defense Language Institute (DLI), checked 100 random words of the key: 99 were right.</p>
+                    <p class="ar">شكّل المفتاحَ ذكاءٌ اصطناعي وفق قواعد مكتوبة، وأُقفل قبل أن يعمل أي نموذج على النص. وحين خُطّط لهذين النموذجين كانت نتائج النماذج السابقة على هذا النص معروفة. ثم راجع الذكاء الاصطناعي أيضًا كل كلمة خالف فيها أحدُ ثلاثة نماذج المفتاحَ، دون معرفة النموذج الذي كتبها، ولم يتغير المفتاح إلا حيث اتفقت جولتا مراجعة. المفتاح المقفل: حَرَكَات <span data-is="2026 harakat">٣٫٨٪</span>، وميني <span data-is="2026 harakat-mini">٤٫١٪</span>، ونظام BARQ <span data-is="2026 barq">٦٫٠٪</span>. المفتاح بعد المراجعة: <span data-is="2026-v1.1 harakat">٣٫٣٪</span> و<span data-is="2026-v1.1 harakat-mini">٣٫٧٪</span> و<span data-is="2026-v1.1 barq">٥٫٥٪</span>. وراجع مؤلفُ المشروع، وقد درّس العربية في معهد اللغات التابع لوزارة الدفاع الأمريكية (DLI)، عيّنةً عشوائية من ١٠٠ كلمة من المفتاح، فوجد ٩٩ منها صحيحة.</p>
                 </div>
                 <div class="note">
                     <h3 class="en">Test text in the training text</h3>
                     <h3 class="ar">نصوص الاختبار في نصوص التدريب</h3>
-                    <p class="en">The training text was compared with these tests. What this model itself was trained on shares nothing with any of them: no run of 8 words, and no whole line of 4 to 7 words. The models that it grew from had read text that touches <span data-is="read 2026">4</span> of the 332 lines from 2026, <span data-is="read wild2max">207</span> of the 3,000 sentences of Wild2Max, <span data-is="read fadel">498</span> of Fadel's 2,500 lines and <span data-is="read others">23</span> lines of the others. Words wrong without those lines, and with them in brackets: <span data-is="without 2026">4.1%</span> (<span data-is="2026 harakat">4.1%</span>) on the text from 2026, <span data-is="without wild2max">11.4%</span> (<span data-is="wild2max harakat">11.0%</span>) on Wild2Max, <span data-is="without fadel">5.4%</span> (<span data-is="fadel harakat">5.5%</span>) on Fadel.</p>
-                    <p class="ar">قورنت نصوص التدريب بهذه الاختبارات. ما دُرّب عليه هذا النموذج نفسه لا يشترك معها في شيء: لا في ٨ كلمات متتالية، ولا في سطر كامل من ٤ إلى ٧ كلمات. أما النماذج التي تطوّر منها فقد قرأت نصوصًا تمسّ <span data-is="read 2026">٤</span> من أسطر ٢٠٢٦ الـ٣٣٢، و<span data-is="read wild2max">٢٠٧</span> من جمل Wild2Max الـ٣٠٠٠، و<span data-is="read fadel">٤٩٨</span> من أسطر Fadel الـ٢٥٠٠، و<span data-is="read others">٢٣</span> سطرًا من سائر الاختبارات. نسبة الكلمات الخاطئة من دون هذه الأسطر، وبين قوسين معها: <span data-is="without 2026">٤٫١٪</span> (<span data-is="2026 harakat">٤٫١٪</span>) في نصوص ٢٠٢٦، و<span data-is="without wild2max">١١٫٤٪</span> (<span data-is="wild2max harakat">١١٫٠٪</span>) في Wild2Max، و<span data-is="without fadel">٥٫٤٪</span> (<span data-is="fadel harakat">٥٫٥٪</span>) في Fadel.</p>
+                    <p class="en">The training text was compared with these tests. What these two models themselves were trained on shares nothing with any of them: no run of 8 words, and no whole line of 4 to 7 words. The models that they grew from had read text that touches <span data-is="read 2026">4</span> of the 332 lines from 2026, <span data-is="read wild2max">207</span> of the 3,000 sentences of Wild2Max, <span data-is="read fadel">498</span> of Fadel's 2,500 lines and <span data-is="read others">23</span> lines of the others. Words wrong without those lines, and with them in brackets: Harakat <span data-is="without 2026 harakat">3.8%</span> (<span data-is="2026 harakat">3.8%</span>) on the text from 2026, <span data-is="without wild2max harakat">10.6%</span> (<span data-is="wild2max harakat">10.3%</span>) on Wild2Max and <span data-is="without fadel harakat">5.0%</span> (<span data-is="fadel harakat">5.1%</span>) on Fadel; Harakat mini <span data-is="without 2026 harakat-mini">4.1%</span> (<span data-is="2026 harakat-mini">4.1%</span>), <span data-is="without wild2max harakat-mini">11.4%</span> (<span data-is="wild2max harakat-mini">11.0%</span>) and <span data-is="without fadel harakat-mini">5.4%</span> (<span data-is="fadel harakat-mini">5.5%</span>).</p>
+                    <p class="ar">قورنت نصوص التدريب بهذه الاختبارات. ما دُرّب عليه هذان النموذجان أنفسهما لا يشترك معها في شيء: لا في ٨ كلمات متتالية، ولا في سطر كامل من ٤ إلى ٧ كلمات. أما النماذج التي تطوّرا منها فقد قرأت نصوصًا تمسّ <span data-is="read 2026">٤</span> من أسطر ٢٠٢٦ الـ٣٣٢، و<span data-is="read wild2max">٢٠٧</span> من جمل Wild2Max الـ٣٠٠٠، و<span data-is="read fadel">٤٩٨</span> من أسطر Fadel الـ٢٥٠٠، و<span data-is="read others">٢٣</span> سطرًا من سائر الاختبارات. نسبة الكلمات الخاطئة من دون هذه الأسطر، وبين قوسين معها: حَرَكَات <span data-is="without 2026 harakat">٣٫٨٪</span> (<span data-is="2026 harakat">٣٫٨٪</span>) في نصوص ٢٠٢٦، و<span data-is="without wild2max harakat">١٠٫٦٪</span> (<span data-is="wild2max harakat">١٠٫٣٪</span>) في Wild2Max، و<span data-is="without fadel harakat">٥٫٠٪</span> (<span data-is="fadel harakat">٥٫١٪</span>) في Fadel؛ وحَرَكَات ميني <span data-is="without 2026 harakat-mini">٤٫١٪</span> (<span data-is="2026 harakat-mini">٤٫١٪</span>) و<span data-is="without wild2max harakat-mini">١١٫٤٪</span> (<span data-is="wild2max harakat-mini">١١٫٠٪</span>) و<span data-is="without fadel harakat-mini">٥٫٤٪</span> (<span data-is="fadel harakat-mini">٥٫٥٪</span>).</p>
                 </div>
                 <div class="note">
                     <h3 class="en">Classical text</h3>
                     <h3 class="ar">النص التراثي</h3>
-                    <p class="en">On old books larger systems still do better: Tashkeel-v3, <span data-is="times tashkeel-v3">600</span> times the size, gets <span data-is="sadeed-old tashkeel-v3">2.7%</span> of the words of Sadeed's classical part wrong and <span data-is="fadel tashkeel-v3">3.0%</span> of Fadel's. Many of them learned from Tashkeela, a large collection of classical books. Its GPL licence would bind the model, so the one on this page is trained without it. Part of its result there may still come from the training text: Arabic Wikisource and the web carry the same books.</p>
-                    <p class="ar">في كتب التراث ما زالت أنظمة أكبر تتفوّق: فنظام Tashkeel-v3، وحجمه <span data-is="times tashkeel-v3">٦٠٠</span> ضعف حجم هذا النموذج، يخطئ في <span data-is="sadeed-old tashkeel-v3">٢٫٧٪</span> من كلمات الجزء التراثي من سديد و<span data-is="fadel tashkeel-v3">٣٫٠٪</span> من كلمات Fadel. وقد تعلّم كثير منها من «تشكيلة»، وهي مجموعة كبيرة من كتب التراث، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذج، فدُرّب النموذج الذي في هذه الصفحة من دونها. وقد يرجع جزء من نتيجته هناك إلى نصوص التدريب: ففي ويكي مصدر وعلى الويب الكتبُ نفسها.</p>
+                    <p class="en">On old books larger systems still do better: Tashkeel-v3, <span data-is="times tashkeel-v3">270</span> times the size of Harakat, gets <span data-is="sadeed-old tashkeel-v3">2.7%</span> of the words of Sadeed's classical part wrong and <span data-is="fadel tashkeel-v3">3.0%</span> of Fadel's. Many of them learned from Tashkeela, a large collection of classical books. Its GPL licence would bind the models, so those on this page are trained without it. Part of their result there may still come from the training text: Arabic Wikisource and the web carry the same books.</p>
+                    <p class="ar">في كتب التراث ما زالت أنظمة أكبر تتفوّق: فنظام Tashkeel-v3، وحجمه <span data-is="times tashkeel-v3">٢٧٠</span> ضعف حجم حَرَكَات، يخطئ في <span data-is="sadeed-old tashkeel-v3">٢٫٧٪</span> من كلمات الجزء التراثي من سديد و<span data-is="fadel tashkeel-v3">٣٫٠٪</span> من كلمات Fadel. وقد تعلّم كثير منها من «تشكيلة»، وهي مجموعة كبيرة من كتب التراث، لكن رخصة GPL الخاصة بها كانت ستقيّد النموذجين، فدُرّب النموذجان اللذان في هذه الصفحة من دونها. وقد يرجع جزء من نتيجتهما هناك إلى نصوص التدريب: ففي ويكي مصدر وعلى الويب الكتبُ نفسها.</p>
                 </div>
             </div>
         </div>
@@ -1854,8 +1916,8 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
                     <div class="num n">1</div>
                     <h3 class="en">Read each letter in its sentence</h3>
                     <h3 class="ar">قراءة كل حرف في جملته</h3>
-                    <p class="en">A small network of <span data-is="values harakat">2.86</span> million values, stored at about <span data-is="bits harakat">3</span> bits each, reads up to 400 letters at a time and gives every letter one of 15 mark patterns.</p>
-                    <p class="ar">شبكة صغيرة من <span data-is="values harakat">٢٫٨٦</span> مليون قيمة، تُخزَّن كل قيمة منها في نحو <span data-is="bits harakat">٣</span> بتات، تقرأ حتى ٤٠٠ حرف في المرة الواحدة وتعطي كل حرف واحدًا من ١٥ نمطًا للتشكيل.</p>
+                    <p class="en">A small network of <span class="of-mini" data-is="values harakat-mini">2.86</span><span class="of-full" data-is="values harakat">4.86</span> million values, stored at about <span class="of-mini" data-is="bits harakat-mini">3</span><span class="of-full" data-is="bits harakat">4</span> bits each, reads up to 400 letters at a time and gives every letter one of 15 mark patterns.</p>
+                    <p class="ar">شبكة صغيرة من <span class="of-mini" data-is="values harakat-mini">٢٫٨٦</span><span class="of-full" data-is="values harakat">٤٫٨٦</span> مليون قيمة، تُخزَّن كل قيمة منها في نحو <span class="of-mini" data-is="bits harakat-mini">٣</span><span class="of-full" data-is="bits harakat">٤</span> بتات، تقرأ حتى ٤٠٠ حرف في المرة الواحدة وتعطي كل حرف واحدًا من ١٥ نمطًا للتشكيل.</p>
                 </div>
                 <div class="step">
                     <div class="num n">2</div>
@@ -1900,7 +1962,7 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
   <span class="keyword">import</span> { Harakat } <span class="keyword">from</span> <span class="string">'./harakat.js'</span>;
 
   <span class="keyword">const</span> [model, quran] = <span class="keyword">await</span> Promise.<span class="function">all</span>([
-    <span class="function">fetch</span>(<span class="string">'harakat.bin'</span>).<span class="function">then</span>((r) =&gt; r.<span class="function">arrayBuffer</span>()),
+    <span class="function">fetch</span>(<span class="string">'harakat-mini.bin'</span>).<span class="function">then</span>((r) =&gt; r.<span class="function">arrayBuffer</span>()),   <span class="comment">// or harakat.bin</span>
     <span class="function">fetch</span>(<span class="string">'quran-simple.txt'</span>).<span class="function">then</span>((r) =&gt; r.<span class="function">text</span>()),
   ]);
   <span class="keyword">const</span> h = Harakat.<span class="function">from</span>(model).<span class="function">useQuran</span>(quran);
@@ -1921,18 +1983,18 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
 <span class="keyword">const</span> h = Harakat.<span class="function">from</span>(<span class="function">readFileSync</span>(<span class="string">'harakat.bin'</span>))
   .<span class="function">useQuran</span>(<span class="function">readFileSync</span>(<span class="string">'quran-simple.txt'</span>, <span class="string">'utf8'</span>));
 
-<span class="keyword">const</span> r = h.<span class="function">mark</span>(<span class="string">'كان أبي يردد دائما قوله تعالى: وقل رب زدني علما'</span>, { details: <span class="keyword">true</span> });
-r.text;   <span class="comment">// كَانَ أَبِي يُرَدِّدُ دَائِمًا قَوْلَهُ تَعَالَى: وَقُل رَّبِّ زِدْنِي عِلْمًا</span>
-r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  the quotation: word 6 on, 4 words, Quran 20:114</span></pre>
+<span class="keyword">const</span> r = h.<span class="function">mark</span>(<span class="string">'قرأ الطالب قوله تعالى: وقل رب زدني علما'</span>, { details: <span class="keyword">true</span> });
+r.text;   <span class="comment">// قَرَأَ الطَّالِبُ قَوْلَهُ تَعَالَى: وَقُل رَّبِّ زِدْنِي عِلْمًا</span>
+r.quran;  <span class="comment">// [{ from: 4, words: 4, at: '20:114', ... }]  the quotation: word 4 on (the first is 0), 4 words, Quran 20:114</span></pre>
             </div>
 
             <div class="files">
                 <div class="file"><code>harakat.js</code><code style="color:var(--gray-light)"> + quran.js</code>
                     <p class="en">The engine: reads the model and writes the marks. Uses <code>harakat-wasm.js</code> and <code>harakat.wasm</code> (<span data-is="bytes wasm">71,508</span> bytes) when WebAssembly SIMD is available.</p>
                     <p class="ar">المحرك: يقرأ النموذج ويكتب العلامات. يستخدم <code>harakat-wasm.js</code> و <code>harakat.wasm</code> (<span data-is="bytes wasm">٧١٬٥٠٨</span> بايت) عند توفّر WebAssembly SIMD.</p></div>
-                <div class="file"><code>harakat.bin</code>
-                    <p class="en">The model, <span data-is="bytes harakat">1,146,933</span> bytes.</p>
-                    <p class="ar">النموذج، <span data-is="bytes harakat">١٬١٤٦٬٩٣٣</span> بايت.</p></div>
+                <div class="file"><code>harakat-mini.bin</code><code style="color:var(--gray-light)"> / harakat.bin</code>
+                    <p class="en">One of the two models: Harakat mini, <span data-is="bytes harakat-mini">1,146,933</span> bytes, or Harakat, <span data-is="bytes harakat">2,516,161</span> bytes, which makes fewer mistakes.</p>
+                    <p class="ar">أحد النموذجين: حَرَكَات ميني، <span data-is="bytes harakat-mini">١٬١٤٦٬٩٣٣</span> بايت، أو حَرَكَات، <span data-is="bytes harakat">٢٬٥١٦٬١٦١</span> بايت، وهو أقل أخطاءً.</p></div>
                 <div class="file"><code>quran-simple.txt</code>
                     <p class="en">Tanzil's Quran text, used unchanged. Optional.</p>
                     <p class="ar">نص القرآن من تنزيل، دون أي تغيير. اختياري.</p></div>
@@ -1973,8 +2035,9 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
         const MARKS = /[\u064B-\u0652\u0670]/g, AR = /[\u0621-\u064A\u0671]/;
         const bare = (s) => s.replace(MARKS, '');
-        const forceJs = new URLSearchParams(location.search).get('engine') === 'js';
-        const BYTES = forceJs ? 2485023 : 2556531;   // harakat.bin + quran-simple.txt (+ harakat.wasm)
+        const forceJs = asked.get('engine') === 'js';
+        const MODELS = { 'harakat-mini': 1146933, harakat: 2516161 };   // bytes
+        const REST = 1338090 + (forceJs ? 0 : 71508);                   // quran-simple.txt (+ harakat.wasm)
         let lang = 'en';
         // Arabic mode writes numbers in Arabic-Indic digits, with the Arabic decimal, thousands and percent signs
         const arNum = (x) => String(x).replace(/(\d),(?=\d)/g, '$1\u066C').replace(/(\d)\.(?=\d)/g, '$1\u066B')
@@ -1982,7 +2045,8 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
 
         const T = {
             en: {
-                loading: (a, b) => `Loading the model: ${a} of ${b} MB`,
+                name: { 'harakat-mini': 'Harakat mini', harakat: 'Harakat' },
+                loading: (m, a, b) => `Loading ${T.en.name[m]}: ${a} of ${b} MB`,
                 badgeLoading: 'Loading the model',
                 badgeReady: innerWidth < 380 ? 'Model ready' : 'Model ready on this device',
                 badgeError: 'The model could not load',
@@ -1990,11 +2054,13 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
                 marking: 'Marking…',
                 done: (n, s) => `Marked ${n} characters in ${s} s on this device`,
                 failed: (m) => `The model could not load (${m}). Reload the page to try again.`,
+                stays: (m, k, why) => `${T.en.name[m]} could not load (${why}). ${T.en.name[k]} goes on.`,
                 copied: 'Copied', select: 'Selected: press Ctrl+C', wait: 'Loading the model…',
                 ref: (at) => `Quran ${at}, written from Tanzil's verified text`,
             },
             ar: {
-                loading: (a, b) => `جارٍ تحميل النموذج: ${arNum(a)} من ${arNum(b)} ميغابايت`,
+                name: { 'harakat-mini': 'حَرَكَات ميني', harakat: 'حَرَكَات' },
+                loading: (m, a, b) => `جارٍ تحميل ${T.ar.name[m]}: ${arNum(a)} من ${arNum(b)} ميغابايت`,
                 badgeLoading: 'جارٍ تحميل النموذج',
                 badgeReady: innerWidth < 380 ? 'النموذج جاهز' : 'النموذج جاهز على جهازك',
                 badgeError: 'تعذّر تحميل النموذج',
@@ -2002,6 +2068,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
                 marking: 'جارٍ التشكيل…',
                 done: (n, s) => `شُكِّل النص في ${arNum(s)} ث على جهازك`,
                 failed: (m) => `تعذّر تحميل النموذج (${m}). أعد تحميل الصفحة للمحاولة مجددًا.`,
+                stays: (m, k, why) => `تعذّر تحميل ${T.ar.name[m]} (${why}). يستمر العمل بنموذج ${T.ar.name[k]}.`,
                 copied: 'نُسخ', select: 'حُدّد النص: اضغط Ctrl+C', wait: 'جارٍ تحميل النموذج…',
                 ref: (at) => `القرآن ${arNum(at)}، مكتوبًا من نص تنزيل الموثّق`,
             },
@@ -2009,7 +2076,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
         const t = (k, ...a) => { const v = T[lang][k]; return typeof v === 'function' ? v(...a) : v; };
 
         // ---- the engine, in a worker beside the page ----
-        const engine = { worker: null, ready: false, failed: false, post(m) { this.worker.postMessage(m); } };
+        const engine = { worker: null, model: null, ready: false, failed: false, post(m) { this.worker.postMessage(m); } };
         const panes = new Map();
         let status = { kind: 'loading', text: () => t('badgeLoading') };
 
@@ -2074,7 +2141,7 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
                 this.timer = setTimeout(() => this.send(), 280);
             }
             send() {
-                this.id++;
+                clearTimeout(this.timer); this.id++;
                 if (this.main) setStatus('marking', () => t('marking'));
                 engine.post({ type: 'mark', key: this.key, id: this.id, text: this.input.value });
             }
@@ -2096,22 +2163,28 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
             }
             start() {
                 if (!this.main) { this.out.classList.remove('loading'); this.out.textContent = ''; this.rows = []; }
-                this.typed();
-                clearTimeout(this.timer); this.send();   // the text is already there: no pause to wait for
+                this.typed(); this.send();   // the text is already there: no pause to wait for
             }
             text() { return this.rows.map((r) => (r ? r.toks.join('') : '')).join('\n'); }
         }
 
         function on(m) {
             if (m.type === 'progress') {
-                const got = Math.min(m.got, BYTES);
-                $('progress-fill').style.width = `${(100 * got / BYTES).toFixed(1)}%`;
-                setStatus('loading', () => t('loading', (got / 1e6).toFixed(1), (BYTES / 1e6).toFixed(1)));
+                if (m.model !== chosen) return;
+                const all = MODELS[m.model] + (m.rest ? REST : 0), got = Math.min(m.got, all);
+                $('progress').classList.remove('gone');
+                $('progress-fill').style.width = `${(100 * got / all).toFixed(1)}%`;
+                setStatus('loading', () => t('loading', m.model, (got / 1e6).toFixed(1), (all / 1e6).toFixed(1)));
             } else if (m.type === 'ready') {
-                engine.ready = true;
+                const first = !engine.ready;
+                Object.assign(engine, { model: m.model, ready: true, failed: false });
                 $('progress').classList.add('gone');
                 setStatus('ready', () => t('ready'));
-                for (const p of panes.values()) p.start();
+                for (const p of panes.values()) if (first) p.start(); else p.send();   // the other model: only words that change are drawn again
+            } else if (m.type === 'error' && engine.ready) {
+                show(engine.model);
+                $('progress').classList.add('gone');
+                setStatus('error', () => t('stays', m.model, engine.model, m.message));
             } else if (m.type === 'error') {
                 engine.failed = true;
                 setStatus('error', () => t('failed', m.message));
@@ -2125,34 +2198,24 @@ r.quran;  <span class="comment">// [{ from: 6, words: 4, at: '20:114', ... }]  t
 
         // Where module workers are missing, the engine runs in the page itself.
         async function local() {
-            try {
-                const hasWasm = !forceJs && typeof WebAssembly === 'object' && typeof WebAssembly.validate === 'function';
-                const [{ Harakat }, bin, quran, wasmBytes, wasmMod] = await Promise.all([
-                    import('./harakat.js'),
-                    fetch('harakat.bin').then((r) => { if (!r.ok) throw new Error('harakat.bin'); return r.arrayBuffer(); }),
-                    fetch('quran-simple.txt').then((r) => { if (!r.ok) throw new Error('quran-simple.txt'); return r.arrayBuffer(); }),
-                    hasWasm ? fetch('harakat.wasm').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : Promise.resolve(null),
-                    hasWasm ? import('./harakat-wasm.js').catch(() => null) : Promise.resolve(null),
-                ]);
-                let h = null;
-                if (wasmBytes && wasmMod) {
-                    try {
-                        if (WebAssembly.validate(wasmBytes)) {
-                            const net = wasmMod.createWasmNet(bin, wasmBytes);
-                            if (net.simd) h = Harakat.fromNet(net); else net.dispose();
-                        }
-                    } catch {}
-                }
-                if (!h) h = Harakat.from(bin);
-                h.useQuran(new TextDecoder().decode(quran));
-                engine.worker = { postMessage({ key, id, text }) {
-                    const t0 = performance.now();
-                    text.split('\n').forEach((line, k) => { const r = line.trim() ? h.mark(line, { details: true }) : { text: line, quran: [] }; on({ type: 'line', key, id, k, text: r.text, quran: r.quran }); });
-                    on({ type: 'done', key, id, ms: performance.now() - t0, letters: text.length });
-                } };
-                on({ type: 'ready' });
-            } catch (e) { on({ type: 'error', message: String((e && e.message) || e) }); }
+            try { const { serve } = await import('./worker.js'); engine.worker = { postMessage: serve(on, chosen, forceJs) }; }
+            catch (e) { on({ type: 'error', model: chosen, message: String((e && e.message) || e) }); }
         }
+
+        // ---- the two sizes ----
+        function show(m) {
+            document.documentElement.dataset.model = chosen = m;
+            for (const b of $('sizes').children) b.setAttribute('aria-pressed', String(b.dataset.model === m));
+        }
+        $('sizes').addEventListener('click', (e) => {
+            const b = e.target.closest('button'), m = b && b.dataset.model;
+            if (!m || (m === chosen && !engine.failed)) return;
+            show(m); engine.failed = false;
+            try { localStorage.setItem('harakat-model', m); } catch {}
+            if (asked.has('model')) { asked.set('model', m); history.replaceState(null, '', `?${asked}${location.hash}`); }
+            if (engine.worker) engine.post({ type: 'model', model: m });
+        });
+        show(chosen);
 
         new Pane('main', $('main-input'), $('main-output'), { main: true });
         for (const k of ['edu', 'religious', 'tts', 'pub']) new Pane(k, $(k + '-input'), $(k + '-output'));

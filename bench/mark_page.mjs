@@ -6,12 +6,13 @@
 
 // Marks standard input like `node engine/mark.mjs --no-quran`, but with the files that the demo page loads: docs/harakat.js
 // with the WebAssembly network docs/harakat.wasm. It is about ten times as fast. For `python bench/check.py --wasm`.
+//   node bench/mark_page.mjs [harakat.bin or harakat-mini.bin]
 import { readFileSync } from 'node:fs';
 import { Harakat } from '../docs/harakat.js';
 import { createWasmNet } from '../docs/harakat-wasm.js';
 
 const read = (f) => readFileSync(new URL(`../docs/${f}`, import.meta.url));
-const net = createWasmNet(read('harakat.bin'), read('harakat.wasm'));
+const net = createWasmNet(read(process.argv[2] ?? 'harakat.bin'), read('harakat.wasm'));
 if (!net.simd) throw new Error('this Node has no WebAssembly SIMD');
 const h = Harakat.fromNet(net), lines = readFileSync(0, 'utf8').split('\n');
 if (lines[lines.length - 1] === '') lines.pop();

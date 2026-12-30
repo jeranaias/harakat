@@ -15,6 +15,6 @@ Parts under their own licences:
 - legacy/ and examples/: the earlier Python package, version 3.5.1 and before,
   under the MIT licence in legacy/LICENSE.
 
-The model (engine/harakat.bin) learned from Arabic web text from FineWeb-2
-(ODC-By 1.0) and from lines of Arabic Wikipedia, Wiktionary and Wikisource
-(CC BY-SA 4.0).
+The models (engine/harakat.bin and engine/harakat-mini.bin) learned from Arabic
+web text from FineWeb-2 (ODC-By 1.0) and from lines of Arabic Wikipedia,
+Wiktionary and Wikisource (CC BY-SA 4.0).

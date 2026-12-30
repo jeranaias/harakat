@@ -11,7 +11,8 @@
 //   --no-guard     let the network write marks Arabic never writes (see allowed() in harakat.js)
 //   --no-quran     no Quran lookup; quotations are marked by the network like any other text
 //   --quotes       list every Quran quotation found on standard error: line, words, sura:verse
-//   --model=FILE   another model file (default: harakat.bin beside this script)
+//   --mini         Harakat mini (harakat-mini.bin) instead of Harakat (harakat.bin)
+//   --model=FILE   any other model file
 // Marks already in the text are taken off first. The scores in RESULTS.md were made with --no-quran (rules and guard on).
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +23,7 @@ const value = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); r
 const beside = (f) => fileURLToPath(new URL(f, import.meta.url));
 const [file] = args.filter((a) => !a.startsWith('--'));
 
-const h = Harakat.from(readFileSync(value('model', beside('./harakat.bin'))));
+const h = Harakat.from(readFileSync(value('model', beside(has('--mini') ? './harakat-mini.bin' : './harakat.bin'))));
 if (!has('--no-quran')) h.useQuran(readFileSync(beside('./quran-simple.txt'), 'utf8'));
 const lines = readFileSync(file ?? 0, 'utf8').split('\n');
 if (lines[lines.length - 1] === '') lines.pop();

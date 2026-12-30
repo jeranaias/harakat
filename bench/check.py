@@ -6,14 +6,15 @@
 
 """Check our numbers yourself.
 
-    python bench/check.py               the 2026 test and WikiNews 2024, a few minutes
-    python bench/check.py --all         every public test, half an hour on a fast computer, an hour and a half on a small one
-    python bench/check.py catt padt     only these tests
-    python bench/check.py --all --wasm  every test with the WebAssembly network that the demo page runs, a few minutes
+    python bench/check.py                       the 2026 test and WikiNews 2024, a few minutes
+    python bench/check.py --all                 every public test, an hour on a fast computer, three on a small one
+    python bench/check.py catt padt             only these tests
+    python bench/check.py --all --wasm          every test with the WebAssembly network that the demo page runs, a few minutes
+    python bench/check.py --model harakat-mini  one of the two models; without it both, one after the other
 
 It fetches the tests from their publishers, marks them with the engine in this repository, counts the mistakes with our
-scorer and with those of other people, and compares every count with the ones published here (bench/scores/harakat.json).
-It ends with an error if a test file is not the one we used or if one count differs by one.
+scorer and with those of other people, and compares every count with the ones published here (bench/scores/harakat.json
+and harakat-mini.json). It ends with an error if a test file is not the one we used or if one count differs by one.
 
 Needs Python 3.10, numpy and Node 18. Nothing is sent anywhere; the test files are kept in bench/.cache/.
 """
@@ -29,6 +30,7 @@ import tests, scorers
 ENGINE = HERE.parent / 'engine'
 SCORES = HERE / 'scores'
 QUICK = ['2026', 'wikinews-2024']
+MODELS = {'harakat': 'harakat.bin', 'harakat-mini': 'harakat-mini.bin'}   # the two sizes: the name in bench/scores/, the file in engine/
 
 # Who counts what. Our own count (reader; first: only the key's first writing) is on every test. Beside it stands the count
 # of the test's own makers, and any count that somebody's published number on that test was made with (strict: text2tashkeel;
@@ -49,9 +51,9 @@ COUNTS = {
 ONE_WRITING = {'sadeed', 'catt', 'fadel'}                             # these scorers know only one accepted writing
 
 
-def mark(lines, processes=0, wasm=False):
+def mark(lines, processes=0, wasm=False, model='harakat'):
     """the lines marked by engine/mark.mjs, or by the files of the demo page, without the Quran lookup, split over several Node processes"""
-    command = [str(HERE / 'mark_page.mjs')] if wasm else [str(ENGINE / 'mark.mjs'), '--no-quran']
+    command = [str(HERE / 'mark_page.mjs'), MODELS[model]] if wasm else [str(ENGINE / 'mark.mjs'), '--no-quran', f'--model={ENGINE / MODELS[model]}']
     n = processes or min(16, os.cpu_count() or 4)
     parts = [list(range(i, len(lines), n * 3)) for i in range(min(n * 3, len(lines)))]
 
@@ -127,10 +129,42 @@ def row(name, s, t):
 HEAD = f"{'test':<20}{'count':<9}{'words':>9}{'wrong':>8}{'':>9}{'letters':>10}{'wrong':>8}"
 
 
-def files():
+def files(model):
     """the model and the two programs, as they are in the repository (Git on Windows may have turned their line ends)"""
     read = lambda f: (ENGINE / f).read_bytes() if f.endswith('.bin') else (ENGINE / f).read_bytes().replace(b'\r\n', b'\n')
-    return [{'file': 'engine/' + f, 'bytes': len(read(f)), 'sha256': hashlib.sha256(read(f)).hexdigest()} for f in ('harakat.bin', 'harakat.js', 'mark.mjs')]
+    return [{'file': 'engine/' + f, 'bytes': len(read(f)), 'sha256': hashlib.sha256(read(f)).hexdigest()} for f in (MODELS[model], 'harakat.js', 'mark.mjs')]
+
+
+def one(model, names, a):
+    """mark and count these tests with one model; what is not as published"""
+    path = SCORES / f'{model}.json'
+    known = json.loads(path.read_text('utf-8')) if path.exists() else {'system': model, 'tests': {}}
+    bad, done = [], {}
+    for f in files(model):
+        print(f"{f['file']:<24}{f['bytes']:>11,} bytes  SHA-256 {f['sha256']}")
+        if f['file'].endswith('.bin') and not a.write and f != known['files'][0]: bad.append(f"{f['file']} is not the model these numbers belong to")
+    if a.wasm: b = (HERE.parent / 'docs/harakat.wasm').read_bytes(); print(f"{'docs/harakat.wasm':<24}{len(b):>11,} bytes  SHA-256 {hashlib.sha256(b).hexdigest()}  marks the tests, as on the demo page")
+    print('\n' + HEAD)
+    for name in names:
+        t0, items = time.time(), tests.load(name)
+        text = fingerprint(items)                                      # two tests with the same text are marked once
+        if text not in done:
+            done[text] = ((Path(a.marked) / model / f'{name}.txt').read_text('utf-8').split('\n')[:-1] if a.marked else mark([t.plain for t in items], a.processes, a.wasm, model))
+        if a.keep: (Path(a.keep) / model).mkdir(parents=True, exist_ok=True); (Path(a.keep) / model / f'{name}.txt').write_text('\n'.join(done[text]) + '\n', 'utf-8')
+        got, old = record(items, count(name, items, done[text])), known['tests'].get(name)
+        for s in COUNTS[name]:
+            same = a.write or old and old.get(s) == got[s]
+            if not same: bad.append(f'{model}, {name}, {s}: counted {got[s]}, published {old and old.get(s)}')
+            print(row(name, s, got[s]) + ('' if a.write else '   as published' if same else '   DIFFERENT'))
+        if not a.write and old and got != old and not any(b.startswith(f'{model}, {name},') for b in bad): bad.append(f'{model}, {name}: the counts of single lines differ')
+        if a.write: known['tests'][name] = got
+        print(f"{'':<20}{len(items):,} lines, {time.time() - t0:.0f} s", flush=True)
+    if a.write:
+        known |= {'system': model, 'files': files(model), 'bytes': files(model)[0]['bytes']}
+        known['tests'] = {n: known['tests'][n] for n in tests.TESTS if n in known['tests']}
+        SCORES.mkdir(exist_ok=True); path.write_text(json.dumps(known, ensure_ascii=False, indent=1) + '\n', 'utf-8', newline='\n')
+        print('written to', path)
+    return bad
 
 
 def main():
@@ -138,40 +172,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('test', nargs='*', help='names from bench/tests.py')
     ap.add_argument('--all', action='store_true'); ap.add_argument('--processes', type=int, default=0)
+    ap.add_argument('--model', choices=MODELS, help='only this one of the two models')
     ap.add_argument('--wasm', action='store_true', help='mark with the WebAssembly network that the demo page runs, about ten times as fast')
-    ap.add_argument('--write', action='store_true', help='write the counts to bench/scores/harakat.json instead of comparing')
-    ap.add_argument('--keep', metavar='FOLDER', help='write the marked text there, one file a test')
+    ap.add_argument('--write', action='store_true', help='write the counts to bench/scores/ instead of comparing')
+    ap.add_argument('--keep', metavar='FOLDER', help='write the marked text there: FOLDER/MODEL/TEST.txt')
     ap.add_argument('--marked', metavar='FOLDER', help='count text marked earlier (--keep) instead of marking it now')
     a = ap.parse_args()
     if a.wasm and a.write: ap.error('the published counts are made with engine/harakat.js, not with --wasm')
-    names = list(tests.TESTS) if a.all else a.test or QUICK
-    path = SCORES / 'harakat.json'
-    known = json.loads(path.read_text('utf-8')) if path.exists() else {'system': 'harakat', 'tests': {}}
-    bad, done = [], {}
-    for f in files():
-        print(f"{f['file']:<20}{f['bytes']:>11,} bytes  SHA-256 {f['sha256']}")
-        if f['file'].endswith('.bin') and not a.write and f != known['files'][0]: bad.append('engine/harakat.bin is not the model these numbers belong to')
-    if a.wasm: b = (HERE.parent / 'docs/harakat.wasm').read_bytes(); print(f"{'docs/harakat.wasm':<20}{len(b):>11,} bytes  SHA-256 {hashlib.sha256(b).hexdigest()}  marks the tests, as on the demo page")
-    print('\n' + HEAD)
-    for name in names:
-        t0, items = time.time(), tests.load(name)
-        text = fingerprint(items)                                      # two tests with the same text are marked once
-        if text not in done:
-            done[text] = ((Path(a.marked) / f'{name}.txt').read_text('utf-8').split('\n')[:-1] if a.marked else mark([t.plain for t in items], a.processes, a.wasm))
-        if a.keep: Path(a.keep).mkdir(parents=True, exist_ok=True); (Path(a.keep) / f'{name}.txt').write_text('\n'.join(done[text]) + '\n', 'utf-8')
-        got, old = record(items, count(name, items, done[text])), known['tests'].get(name)
-        for s in COUNTS[name]:
-            same = a.write or old and old.get(s) == got[s]
-            if not same: bad.append(f'{name}, {s}: counted {got[s]}, published {old and old.get(s)}')
-            print(row(name, s, got[s]) + ('' if a.write else '   as published' if same else '   DIFFERENT'))
-        if not a.write and old and got != old and not any(b.startswith(name + ',') for b in bad): bad.append(f'{name}: the counts of single lines differ')
-        if a.write: known['tests'][name] = got
-        print(f"{'':<20}{len(items):,} lines, {time.time() - t0:.0f} s", flush=True)
-    if a.write:
-        known |= {'system': 'harakat', 'files': files(), 'bytes': files()[0]['bytes']}
-        known['tests'] = {n: known['tests'][n] for n in tests.TESTS if n in known['tests']}
-        SCORES.mkdir(exist_ok=True); path.write_text(json.dumps(known, ensure_ascii=False, indent=1) + '\n', 'utf-8', newline='\n')
-        print('written to', path)
+    names, bad = list(tests.TESTS) if a.all else a.test or QUICK, []
+    for i, model in enumerate([a.model] if a.model else MODELS):
+        if i: print()
+        bad += one(model, names, a)
     for b in bad: print('ERROR', b)
     print('\n' + ('FAILED' if bad else 'Every count is as published.' if not a.write else ''))
     sys.exit(bool(bad))

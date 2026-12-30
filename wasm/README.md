@@ -1,6 +1,6 @@
 # Harakat WebAssembly (SIMD128) Forward Pass
 
-A dependency-free Rust crate compiled to `wasm32-unknown-unknown` with 128-bit WebAssembly SIMD (`+simd128`) that runs the same forward pass (`Net.probs(X)`) as `engine/harakat.js` on the same `harakat.bin` model file. Nothing is retrained or requantized.
+A dependency-free Rust crate compiled to `wasm32-unknown-unknown` with 128-bit WebAssembly SIMD (`+simd128`) that runs the same forward pass (`Net.probs(X)`) as `engine/harakat.js` on the same model files, `harakat.bin` (Harakat) and `harakat-mini.bin` (Harakat mini). Nothing is retrained or requantized.
 
 ## Files
 
@@ -10,7 +10,8 @@ A dependency-free Rust crate compiled to `wasm32-unknown-unknown` with 128-bit W
 - `build.cmd`: Builds `harakat.wasm` via `rustc` with `RUSTFLAGS="-C target-feature=+simd128"` by default (no `target/` directory or lockfile left behind).
 - `harakat.wasm`: the program (71,508 bytes), built from `src/lib.rs`. The workflow "Check our claims" builds it again and compares the bytes.
 - `harakat-wasm.js`: ES module loader for Node and browsers. Exposes `loadWasmNet(modelBytes, wasmSource?)` (async) and `createWasmNet(modelBytes, wasmBytesOrModule)` (sync).
-- `test_parity.mjs`: Parity check against `engine/harakat.js` with rules, guard, and Quran lookup enabled, skipping lines containing a Quran quotation.
+- `test_parity.mjs`: Parity check against `engine/harakat.js` for both models, with rules, guard, and Quran lookup enabled, skipping lines containing a Quran quotation.
+- `test_page.mjs`: The worker of the demo page (`docs/worker.js`) with both models: the same marks with WebAssembly and with JavaScript, a browser without SIMD, a model that does not come, and the switch.
 - `bench.mjs`: Same-process throughput, 148-character sentence latency (median, p90, min), and model load time comparison against `engine/harakat.js`.
 
 ## Using with `engine/harakat.js`
@@ -22,7 +23,7 @@ import { readFileSync } from 'node:fs';
 import { Harakat } from '../engine/harakat.js';
 import { loadWasmNet } from './harakat-wasm.js';
 
-const modelBytes = readFileSync('engine/harakat.bin');
+const modelBytes = readFileSync('engine/harakat.bin');   // or engine/harakat-mini.bin
 const wasmNet = await loadWasmNet(modelBytes);
 const h = Object.assign(Object.create(Harakat.prototype), {
   net: wasmNet,
@@ -54,20 +55,28 @@ rustc --edition 2021 --crate-type cdylib -C opt-level=3 -C lto=fat -C codegen-un
 
 ```sh
 node wasm/test_parity.mjs
-node wasm/bench.mjs
+node wasm/test_page.mjs
+node wasm/bench.mjs harakat.bin
+node wasm/bench.mjs harakat-mini.bin
 ```
 
 ### Parity (`node wasm/test_parity.mjs`)
 
 - Sources: `bench/fresh-2026/exam/fresh-2026.txt` (verified identical to `exam-v1.1/fresh-2026.txt` after stripping combining marks; `fresh-2026-any.txt` holds `form1/form2` answer alternatives so it is not fed as input) and all non-Quran sample texts extracted from `docs/index.html` (`religious-input` excluded). Lines where `mark(text, { details: true }).quran` is non-empty are skipped.
-- Result on the model in `engine/` (SHA-256 `50943062b2d82357…`), Node v25.1.0: 338 lines compared (3 skipped for Quran quotations), 80,166 characters, **0 differing characters**, largest difference of a probability `2.384e-6`. **PASS**.
+- Result with Harakat (SHA-256 `e3a298943a7c8300…`), Node v25.1.0: 338 lines compared (3 skipped for Quran quotations), 80,166 characters, **0 differing characters**, largest difference of a probability `2.325e-6`. **PASS**.
+- Result with Harakat mini (SHA-256 `50943062b2d82357…`): the same lines, **0 differing characters**, largest difference `2.384e-6`. **PASS**.
 
 ### Speed and Size (`node wasm/bench.mjs`)
 
-- Load time from bytes in memory: JS 23 ms | WASM 17 ms.
-- 49 lines without Quran quotations (10,203 characters): JS 380 characters a second | WASM 3,704, **9.7 times as fast** (limit `>= 3.0x`). **PASS**.
-- One sentence of 148 characters (median of 30 JS and 100 WASM runs): JS 323 ms | WASM 32 ms.
-- Measured with Node v25.1.0 on a desktop computer (Ryzen 9 9950X) that was doing other work. Other machines and versions give other times.
+One core of an AMD Ryzen 9 9950X, Node v25.1.0, two runs each on a quiet machine, 49 lines (10,203 characters):
+
+| | Harakat, JavaScript | Harakat, WebAssembly | Harakat mini, JavaScript | Harakat mini, WebAssembly |
+|---|---|---|---|---|
+| characters a second | 517 | 5,175 to 5,199 | 424 to 427 | 4,189 to 4,203 |
+| a sentence of 148 characters (median) | 249 to 250 ms | 25.0 to 25.5 ms | 299 to 303 ms | 30.3 to 30.5 ms |
+| unpacking the model | 20 to 26 ms | 11 to 13 ms | 22 to 25 ms | 17 to 18 ms |
+
+WebAssembly is about ten times as fast. Harakat is the faster of the two although its file is larger; Harakat mini is for a small download. `harakat.wasm` has 71,508 bytes and serves both.
 
 ## Floating-Point Differences vs `engine/harakat.js`
 

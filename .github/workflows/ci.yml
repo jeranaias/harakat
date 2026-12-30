@@ -6,7 +6,8 @@
 
 # Tests the engine in engine/ on every push and pull request to main:
 #   the Quran lookup on Tanzil's whole text, whose counts must match bench/results/quran-test.txt,
-#   a short marking through the command line, and the earlier Python version in legacy/.
+#   a short marking through the command line with both models, the examples on the README and the demo page,
+#   and the earlier Python version in legacy/.
 
 name: CI
 
@@ -44,9 +45,14 @@ jobs:
       run: |
         printf '%s\n' 'ذهب الولد إلى المدرسة' > smoke-in.txt
         printf '%s\n' 'ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ' > smoke-want.txt
-        node engine/mark.mjs smoke-in.txt | diff smoke-want.txt -
-        node engine/mark.mjs --no-quran smoke-want.txt | diff smoke-want.txt -
+        for size in '' --mini; do
+          node engine/mark.mjs $size smoke-in.txt | diff smoke-want.txt -
+          node engine/mark.mjs $size --no-quran smoke-want.txt | diff smoke-want.txt -
+        done
         echo 'smoke test passed'
+
+    - name: The examples on the pages are what the models write
+      run: node bench/check_examples.mjs
 
   legacy:
     name: Earlier Python version (legacy/), Python ${{ matrix.python-version }}

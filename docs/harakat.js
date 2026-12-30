@@ -7,12 +7,14 @@
 // Harakat: the short-vowel marks for plain Arabic text, in a web page or in Node. One file, no dependencies.
 //
 //   import { Harakat } from './harakat.js'
-//   const h = Harakat.from(bytesOfHarakatBin)        // ArrayBuffer or Uint8Array of harakat.bin
+//   const h = Harakat.from(bytesOfTheModel)          // ArrayBuffer or Uint8Array of harakat.bin or harakat-mini.bin
 //   h.mark('ذهب الولد إلى المدرسة')                  // -> 'ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ'
 //
-// The network reads letters and gives each one of 15 mark classes; the rules after it (joins) are the same as code/joins.py.
-// The model file: b'HRKT', header length (4 bytes, little endian), a JSON header, then the arrays in header order
-// (q4: a 16-bit scale per row, then two 4-bit codes to a byte; i8: a 16-bit scale per row, then a byte per value; f16).
+// The network reads letters and gives each one of 15 mark classes; a few rules after it mend the places where words meet.
+// The model file: b'HRKT', header length (4 bytes, little endian), a JSON header, then the arrays in header order. How an
+// array is stored: f16, a 16-bit number per value. i8, a 16-bit scale per row, then a byte per value. q4, a 16-bit scale per
+// row, then two values of 15 levels to a byte; q4g, the same with ng scales per row, each for an equal part of it. q7g, ng
+// scales per row, then 14 values of seven levels in 5 bytes. ref, nothing: it is the array of another layer once more.
 
 import { Quran } from './quran.js';
 
@@ -216,7 +218,7 @@ function write(text, at, codes) {
   return out;
 }
 
-// ---- the rules after the network (code/joins.py, rules 1-4) ----------------------------------------------------------------
+// ---- the rules after the network: where words meet ----------------------------------------------------------------
 
 const VOW = new Set(['\u064e', '\u064f', '\u0650', '\u064b', '\u064c', '\u064d']);
 const NOUNS = new Set(['ابن', 'ابنة', 'ابنه', 'ابنها', 'ابني', 'ابنك', 'ابنتي', 'ابنته', 'ابنتها', 'ابنان', 'ابنين', 'ابنتان', 'ابنتين',

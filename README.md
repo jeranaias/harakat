@@ -11,14 +11,16 @@
   </picture>
 </h1>
 
-<p align="center"><b>Harakat</b> writes the short-vowel marks on Arabic text, in a web page or in Node, with a 1.15&nbsp;MB model: the smallest of the 25 systems on our <a href="SCOREBOARD.md">scoreboard</a>, and the one that makes the fewest mistakes on text from 2026.</p>
+<p align="center">Harakat writes the short-vowel marks on Arabic text, in a web page or in Node. It comes in two sizes.<br>
+<b>Harakat</b>, 2.52&nbsp;MB, makes fewer mistakes on text from 2026 than all 24 other systems on our <a href="SCOREBOARD.md">scoreboard</a>, which go up to 1.6&nbsp;GB.<br>
+<b>Harakat mini</b>, 1.15&nbsp;MB, does so too, and is smaller than every one of them.</p>
 
 <p align="center">
   <a href="https://github.com/jeranaias/harakat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jeranaias/harakat/actions/workflows/ci.yml/badge.svg"></a>
   <a href="CLAIMS.md"><img alt="Check our claims" src="https://github.com/jeranaias/harakat/actions/workflows/claims.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-0ea5e9"></a>
   <a href="#in-node"><img alt="Tested with Node 22" src="https://img.shields.io/badge/tested%20with-Node%2022-10b981"></a>
-  <a href="engine/"><img alt="Model: 1.15 MB" src="https://img.shields.io/badge/model-1.15%20MB-38bdf8"></a>
+  <a href="engine/"><img alt="Models: 2.52 MB and 1.15 MB" src="https://img.shields.io/badge/models-2.52%20MB%20%2F%201.15%20MB-38bdf8"></a>
   <a href="#quran-quotations-and-the-tanzil-text"><img alt="Quran text: Tanzil" src="https://img.shields.io/badge/Quran%20text-Tanzil-fbbf24"></a>
 </p>
 
@@ -32,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/demo-dark.svg">
-    <img alt="Animation: three Arabic sentences, each shown without vowel marks and then as Harakat marks it, with the marks it adds in green" src="docs/readme/demo-light.svg" width="880">
+    <img alt="Animation: three Arabic sentences, each shown without vowel marks and then as Harakat mini marks it, with the marks it adds in green" src="docs/readme/demo-light.svg" width="880">
   </picture>
 </p>
 
@@ -52,7 +54,7 @@ Harakat writes the short-vowel marks (ḥarakāt) on plain Arabic text, case end
 |--:|--:|
 | ذهب الولد إلى المدرسة | ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ |
 
-A small network does the work. It runs on the processor, in a web page or in Node, from one JavaScript file with no dependencies and one model file. A few rules after the network write the vowels where words meet. Quotations from the Quran are never left to the network: they are written from the Tanzil Project's verified text, as the last section explains.
+A small network does the work. It runs on the processor, in a web page or in Node, from one JavaScript file with no dependencies and one model file, Harakat or Harakat mini. A few rules after the network write the vowels where words meet. Quotations from the Quran are never left to the network: they are written from the Tanzil Project's verified text, as the last section explains.
 
 Harakat is a prototype. Every number in the tables is worked out from the counts in [bench/scores/](bench/scores/), and you can [make them again yourself](#check-it-yourself).
 
@@ -60,45 +62,46 @@ Harakat is a prototype. Every number in the tables is worked out from the counts
 
 ## Results
 
-The share of words with at least one wrong mark, the ending included. Lower is better. **▲** ahead of Harakat, **≈** level with it (the difference may be chance), no sign: behind it.
+The share of words with at least one wrong mark, the ending included. Lower is better. **▲** ahead of Harakat, **≈** level with it (the difference may be chance), no sign: behind it. The signs hold for Harakat mini too, unless the cell says otherwise.
 
 <!-- table: chart -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/size-dark.svg">
-    <img alt="Chart: the size of 25 systems against their mistakes on the 2026 test. Harakat makes the fewest mistakes, 4.1% of the words; Harakat is number 1 in size, from the smallest. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">
+    <img alt="Chart: size against mistakes on the 2026 test, for Harakat, Harakat mini and 24 other systems. Harakat makes the fewest mistakes, 3.8% of the words; Harakat mini, 4.1%, is the smallest of all. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">
   </picture>
 </p>
 <!-- end -->
 
 <!-- table: stand -->
-| Test | Harakat (1.15 MB) | Best other under 10 MB | Best other of any size | Kind of text |
-| --- | --: | --- | --- | --- |
-| **2026 test** | **4.1** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
-| **WikiNews 2024** | **5.0** | BARQ 6.2 | Nutq 5.5 ≈ | news |
-| **WikiNews 2014** | **6.0** | BARQ 8.0 | Nutq 5.6 ≈ | news |
-| **WikiNewsMax** | **6.0** | BARQ 7.5 | Nutq 6.2 ≈ | the news of WikiNews 2014 with a newer key |
-| **Wild2MaxDiacs** | **11.0** | BARQ 16.9 | HAT-803M 13.3 | chatbot text, children's books, news, novels, poetry, UN documents |
-| **PADT** | **6.0** | BARQ 6.3 | BARQ 6.3 | news |
-| **CATT** | **8.6** | BARQ 9.1 | BARQ 9.1 | news |
-| **SadeedDiac-25, modern part** | **6.1** | BARQ 9.2 | HAT-803M 7.1 | web articles |
-| **SadeedDiac-25, classical part** | **5.1** | BARQ 4.4 ▲ | Tashkeel-v3 2.7 ▲ | old books |
-| **Fadel's test** | **5.5** | BARQ 4.7 ▲ | Tashkeel-v3 3.0 ▲ | old books |
+| Test | Harakat (2.52 MB) | Harakat mini (1.15 MB) | Best other under 10 MB | Best other of any size | Kind of text |
+| --- | --: | --: | --- | --- | --- |
+| **2026 test** | **3.8** | **4.1** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
+| **WikiNews 2024** | **5.0** | **5.0** | BARQ 6.2 | Nutq 5.5 ≈ | news |
+| **WikiNews 2014** | **5.7** | **6.0** | BARQ 8.0 | Nutq 5.6 ≈ | news |
+| **WikiNewsMax** | **5.7** | **6.0** | BARQ 7.5 | Nutq 6.2 (Harakat mini: ≈) | the news of WikiNews 2014 with a newer key |
+| **Wild2MaxDiacs** | **10.3** | **11.0** | BARQ 16.9 | HAT-803M 13.3 | chatbot text, children's books, news, novels, poetry, UN documents |
+| **PADT** | **6.0** | **6.0** | BARQ 6.3 | BARQ 6.3 | news |
+| **CATT** | **8.4** | **8.6** | BARQ 9.1 | BARQ 9.1 | news |
+| **SadeedDiac-25, modern part** | **5.8** | **6.1** | BARQ 9.2 | HAT-803M 7.1 | web articles |
+| **SadeedDiac-25, classical part** | **4.7** | **5.1** | BARQ 4.4 ▲ | Tashkeel-v3 2.7 ▲ | old books |
+| **Fadel's test** | **5.1** | **5.5** | BARQ 4.7 ▲ | Tashkeel-v3 3.0 ▲ | old books |
 <!-- end -->
 
 <!-- table: short -->
 - We ran 24 other systems, every open one that we found and could run, on the same tests, and counted them with the same program.
-- **Size:** Harakat is the smallest of the 25. The next is Abdelsattar BiGRU, small, 1.17 MB, with 14.2% of the words of the 2026 test wrong against 4.1%.
-- **Under 10 MB:** 14 systems. Harakat is ahead of all of them on all eight tests that are not old books.
-- **Of any size,** on the same eight tests: none is ahead. Nutq (23.0 MB) has the lower figure on WikiNews 2014, 5.6% against 6.0%, but the difference is within chance.
-- **Old books:** here others do better, five of them on the classical part of SadeedDiac-25 and six of them on Fadel's test.
+- **Size:** Harakat mini is smaller than all of them. The next is Abdelsattar BiGRU, small, 1.17 MB, with 14.2% of the words of the 2026 test wrong against 4.1%. Six of the 24 are smaller than Harakat; not one of them is as accurate on any of the ten tests.
+- **Under 10 MB:** 14 systems. Both sizes are ahead of all of them on all eight tests that are not old books.
+- **Of any size,** on the same eight tests: none is ahead of either. Nutq (23.0 MB) has a lower figure on WikiNews 2014, 5.6% against 5.7% of Harakat and 6.0% of Harakat mini, but that may be chance.
+- **Old books:** here others do better than Harakat, four of them on the classical part of SadeedDiac-25 and five of them on Fadel's test; better than Harakat mini, five and six.
+- **The two sizes:** Harakat makes fewer mistakes than Harakat mini on every test. On three of the ten the difference is more than chance: the 2026 test, the classical part of SadeedDiac-25 and Fadel's test.
 <!-- end -->
 
 - **[SCOREBOARD.md](SCOREBOARD.md)**: every system on every test, who beats Harakat, where, by how much and why, with the figures that others published.
 - **[CLAIMS.md](CLAIMS.md)**: what we claim, how to check each claim, and what we do not claim.
 - **[RESULTS.md](RESULTS.md)**: how each test was made and reviewed, the lab's other measurements, and what the training text shares with the tests.
 
-Harakat ran with its default options (rules and guard on, see below) and the Quran lookup off; the others as their makers publish them, without our rules. Two public tests are left out: ClArTTS, because the book it reads is in the training text, and the news of the Arabic Speech Corpus, because about 5 words in 100 of its key are wrong (RESULTS.md has the numbers). RESULTS.md also compares this model with the one before it.
+Both sizes ran with the default options (rules and guard on, see below) and the Quran lookup off; the others as their makers publish them, without our rules. Two public tests are left out: ClArTTS, because the book it reads is in the training text, and the news of the Arabic Speech Corpus, because about 5 words in 100 of its key are wrong (RESULTS.md has the numbers). RESULTS.md also compares the two sizes with each other, and with the previous Harakat.
 
 ## Using the engine
 
@@ -107,13 +110,16 @@ Everything the engine needs is in [engine/](engine/):
 | File | What it is |
 |---|---|
 | [`harakat.js`](engine/harakat.js) | the engine, an ES module with no dependencies |
-| [`harakat.bin`](engine/harakat.bin) | the model |
+| [`harakat.bin`](engine/harakat.bin) | the model Harakat, 2.52 MB |
+| [`harakat-mini.bin`](engine/harakat-mini.bin) | the model Harakat mini, 1.15 MB |
 | [`quran.js`](engine/quran.js), [`quran-simple.txt`](engine/quran-simple.txt) | the Quran lookup and the Tanzil text it uses (last section) |
 | [`mark.mjs`](engine/mark.mjs) | a command line for Node |
 | [`test_quran.mjs`](engine/test_quran.mjs) | the test of the Quran lookup |
 | [`package.json`](engine/package.json) | tells Node that the folder holds ES modules |
 
-An optional WebAssembly (SIMD128) forward pass is in [wasm/](wasm/), beside engine/. The live page uses it, copied to `docs/`, and falls back to JavaScript; `?engine=js` forces JavaScript.
+**Which size?** In Node, or wherever 1.4 MB more do not matter, take Harakat: it makes fewer mistakes, and it is no slower. For a web page that should start at once, take Harakat mini. Both are used in the same way; only the file is another one. The live page starts with Harakat mini and has a switch.
+
+An optional WebAssembly (SIMD128) forward pass is in [wasm/](wasm/), beside engine/. The live page uses it, copied to `docs/`, and falls back to JavaScript; `?engine=js` forces JavaScript, and `?model=harakat` starts with Harakat.
 
 ### In Node
 
@@ -136,7 +142,7 @@ The files must be served over HTTP; a page opened from disk cannot fetch the mod
 ```html
 <script type="module">
   import { Harakat } from './engine/harakat.js';
-  const h = await Harakat.load('./engine/harakat.bin');
+  const h = await Harakat.load('./engine/harakat-mini.bin');   // or './engine/harakat.bin'
   h.useQuran(await (await fetch('./engine/quran-simple.txt')).text());
   console.log(h.mark('ذهب الولد إلى المدرسة'));
 </script>
@@ -163,7 +169,7 @@ node engine/mark.mjs input.txt > marked.txt
 echo 'ذهب الولد إلى المدرسة' | node engine/mark.mjs
 ```
 
-The options are `--no-rules`, `--no-guard`, `--no-quran`, `--quotes` (list the quotations found, on standard error) and `--model=FILE`.
+It uses Harakat; `--mini` takes Harakat mini. The other options are `--no-rules`, `--no-guard`, `--no-quran`, `--quotes` (list the quotations found, on standard error) and `--model=FILE`.
 
 ## How the tests were run
 
@@ -173,7 +179,7 @@ In short; the details are in [RESULTS.md](RESULTS.md).
 - A word counts as wrong if any of its marks is wrong, the ending included. Where a key allows two writings, either counts.
 - Letters a key leaves bare are not judged. Where the public keys disagree with one another (the sukun or the connecting vowel before a joining alef, and where the article's helping kasra is written), both writings count, for every system.
 - The 2026 test was made for this project from text published in 2026. Its key was marked by an AI and locked with SHA-256 before any system ran. A person checked a random sample of 100 of its words: the author, who taught Arabic at the Defense Language Institute (DLI), found 99 right. Key v1.1 came later, from a blind review of every word where the systems and the key disagreed. Both keys are reported.
-- The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out. The lab knew how its earlier models did on all of these tests when it planned this one ([CLAIMS.md](CLAIMS.md#what-a-sceptic-should-ask) says more).
+- The public tests were reviewed before use, Wild2MaxDiacs and WikiNewsMax only for availability and licence. RESULTS.md gives every verdict and the reason ClArTTS is left out. The lab knew how its earlier models did on all of these tests when it planned these two ([CLAIMS.md](CLAIMS.md#what-a-sceptic-should-ask) says more).
 - A system that has seen the text of a test has no place on it: libtashkeel on WikiNews 2014, for example. SCOREBOARD.md names them all.
 - Where others published figures for a test, every system is also counted with the program that made them. That is every test made by others but PADT. Our copies of those programs are compared with the originals on every change.
 
@@ -184,11 +190,11 @@ With Python 3.10 and numpy, and Node 18 or later:
 ```sh
 python bench/check.py                # marks the 2026 test and WikiNews 2024 and counts them, a few minutes
 python bench/check.py --all --wasm   # every public test with the demo page's WebAssembly copy, a few minutes
-python bench/check.py --all          # every public test with engine/harakat.js, half an hour or more
+python bench/check.py --all          # every public test with engine/harakat.js, an hour or more
 python bench/scoreboard.py --check   # the tables on these pages, from the counts, a few seconds
 ```
 
-`check.py` fetches the public tests from their publishers (most of their licences do not allow copying them here), refuses a file that has changed, and ends with an error if one count differs from the published one by a single word. The workflow [Check our claims](https://github.com/jeranaias/harakat/actions/workflows/claims.yml) does all of this on GitHub's machines on every change and every Friday, and "Run the other systems" does it for the others. In a fork, anyone can start them.
+`check.py` fetches the public tests from their publishers (most of their licences do not allow copying them here), refuses a file that has changed, and ends with an error if one count differs from the published one by a single word. It does so for both sizes; `--model harakat-mini` takes only one. The workflow [Check our claims](https://github.com/jeranaias/harakat/actions/workflows/claims.yml) does all of this on GitHub's machines on every change and every Friday, and "Run the other systems" does it for the others. In a fork, anyone can start them.
 
 To score a text of your own against a key: `python bench/score.py KEY PRED`; see [bench/README.md](bench/README.md).
 
@@ -197,10 +203,10 @@ The training itself cannot be repeated from this repository: the training code a
 ## Licences and training text
 
 - **Code**: the Apache License 2.0, see [LICENSE](LICENSE). Whoever passes Harakat on, changed or not, passes on the credit in [NOTICE](NOTICE) with it.
-- **Model** (`engine/harakat.bin`): under the same Apache 2.0 licence.
+- **Models** (`engine/harakat.bin` and `engine/harakat-mini.bin`): under the same Apache 2.0 licence.
 - **The earlier Python package** (version 3.5.1 and before, in [legacy/](legacy/) and [examples/](examples/)): MIT, see [legacy/LICENSE](legacy/LICENSE). Until 30 December 2026 the whole repository was under MIT.
-- **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0); lines from Arabic Wikipedia, Wiktionary and Wikisource (CC BY-SA 4.0; text by the contributors of each); and the grammar of Sibawayh, in the edition of the [Kitab project](https://github.com/sibawayhi/kitab) (CC0). The model learned from marks that larger models of the lab, built on CAMeLBERT-Mix (Apache-2.0), wrote on them, and in earlier stages also from the marks that fully marked lines carry themselves. No Tashkeela, which is GPL, was used, either in the model or in its teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
-- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. [RESULTS.md](RESULTS.md#training-text-and-the-tests) counts, test by test, the lines that stand in the training text of this model and of those that it grew from.
+- **Training text**: Arabic web text from FineWeb-2 (ODC-By 1.0); lines from Arabic Wikipedia, Wiktionary and Wikisource (CC BY-SA 4.0; text by the contributors of each); and the grammar of Sibawayh, in the edition of the [Kitab project](https://github.com/sibawayhi/kitab) (CC0). Both sizes learned from marks that larger models of the lab, built on CAMeLBERT-Mix (Apache-2.0), wrote on them, and in earlier stages also from the marks that fully marked lines carry themselves. No Tashkeela, which is GPL, was used, either in the two models or in their teachers, and no text under a non-commercial or research-only licence. Tashkeela collects public-domain classical books that many websites and Wikisource also carry, so some of these lines share runs of words with it; RESULTS.md gives the shares.
+- **Tests**: test sets under CC BY-SA, non-commercial or research-only licences are used only to measure, never to train. [RESULTS.md](RESULTS.md#training-text-and-the-tests) counts, test by test, the lines that stand in the training text of the two models and of those that they grew from.
 - **The 2026 test**: CC BY-SA 4.0, with the source of every line; see [bench/fresh-2026/README.md](bench/fresh-2026/README.md).
 - **Quran text**: the Tanzil Project, CC BY 3.0; see the last section.
 

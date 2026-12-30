@@ -5,7 +5,8 @@ import { Harakat, letters, windows } from '../engine/harakat.js';
 import { createWasmNet, loadWasmNet } from './harakat-wasm.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const modelPath = `${root}/engine/harakat.bin`;
+const model = process.argv[2] ?? 'harakat-mini.bin';   // node wasm/bench.mjs harakat.bin: the larger model
+const modelPath = `${root}/engine/${model}`;
 const wasmPath = `${root}/wasm/harakat.wasm`;
 const quranPath = `${root}/engine/quran-simple.txt`;
 
@@ -123,6 +124,7 @@ const jsCps = corpusChars / (jsMs / 1000);
 const wasmCps = corpusChars / (wasmMs / 1000);
 const speedup = wasmCps / jsCps;
 
+console.log(`model: ${model}, ${modelBytes.length} bytes`);
 console.log(`wasm size: ${wasmSize} bytes (${(wasmSize / 1024).toFixed(1)} KB), simd128: ${wasmNet.simd}`);
 console.log(`load time (from bytes): JS ${jsLoadMs.toFixed(1)} ms | WASM sync ${wasmSyncLoadMs.toFixed(1)} ms | WASM async ${wasmAsyncLoadMs.toFixed(1)} ms`);
 console.log(`corpus: ${corpus.length} non-Quran lines, ${corpusChars} chars`);

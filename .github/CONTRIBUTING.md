@@ -84,7 +84,7 @@ The earlier Python version is in `legacy/`; see [Testing](#testing) for its test
 
 - `engine/quran-simple.txt`, and its copy `docs/quran-simple.txt`, is the Tanzil Project's text. Its licence allows verbatim copies only, so the file must not be edited; updates are listed at <http://tanzil.net/updates/>.
 - `bench/fresh-2026/`: the 2026 test and its keys, checked by the SHA-256 hashes in `exam/FREEZE.sha256` and `exam-v1.1/FREEZE-v1.1.sha256`.
-- `docs/` holds copies of `harakat.js`, `harakat.bin`, `quran.js` and `quran-simple.txt` for the site. Make changes in `engine/`, then copy the files over.
+- `docs/` holds copies of `harakat.js`, `harakat.bin`, `harakat-mini.bin`, `quran.js` and `quran-simple.txt` for the site. Make changes in `engine/`, then copy the files over.
 - Files about the Quran open and close with the formulas (see `engine/quran.js`). Keep them when you edit those files.
 
 ## Pull Request Process
@@ -164,7 +164,7 @@ python bench/score.py bench/fresh-2026/exam/fresh-2026.txt pred.txt
 cd legacy && python -m pytest tests -v
 ```
 
-CI runs the Quran lookup test, a short marking test and the earlier version's tests on every push and pull request to `main`. The workflow "Check our claims" marks and counts every public test again and compares every number on our pages with the counts. To add another system to the comparison, see [SCOREBOARD.md](../SCOREBOARD.md#check-it-or-add-a-system).
+CI runs the Quran lookup test, a short marking test, the examples shown on the pages and the earlier version's tests on every push and pull request to `main`. The workflow "Check our claims" marks and counts every public test again and compares every number on our pages with the counts. To add another system to the comparison, see [SCOREBOARD.md](../SCOREBOARD.md#check-it-or-add-a-system).
 
 ### Writing Tests
 

@@ -6,10 +6,11 @@
 
 # Is what we say about Harakat true? This runs on every change and every Friday, on GitHub's machines, without a secret:
 #
-#   counts   marks every public test with the engine in this repository and counts it. Every count must be the one published
-#            in bench/scores/harakat.json. Then every scorer we took from somebody else is compared, line by line, with its
-#            authors' own program.
+#   counts   marks every public test with the engine in this repository and with both models, Harakat and Harakat mini, and
+#            counts it. Every count must be the one published in bench/scores/harakat.json and harakat-mini.json. Then every
+#            scorer we took from somebody else is compared, line by line, with its authors' own program.
 #   page     counts every test once more with the WebAssembly network that the demo page runs: the same counts must come out.
+#            Then it runs the page's worker: both models, the switch between them, and browsers without WebAssembly.
 #   source   builds that network's program again from wasm/src/lib.rs: the same bytes must come out.
 #   pages    makes the tables of SCOREBOARD.md, README.md, CLAIMS.md and RESULTS.md, the picture and the numbers of the demo
 #            page again from the counts, and works out every claim.
@@ -69,6 +70,8 @@ jobs:
         python bench/check.py --all --wasm | tee counts.txt || bad=1
         { echo '```'; cat counts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
         exit ${bad:-0}
+    - name: The page's worker, with both models and the switch
+      run: node wasm/test_page.mjs 60
 
   source:
     name: The demo page's program, built from its source
@@ -96,12 +99,13 @@ jobs:
     - run: python bench/overlap.py
 
   counts:
-    name: ${{ matrix.tests }}
+    name: ${{ matrix.model }}, ${{ matrix.tests }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
+        model: [harakat, harakat-mini]
         tests:
         - 2026 2026-v1.1 wikinews-2024
         - wikinews-2014 wikinews-2014-one
@@ -121,7 +125,7 @@ jobs:
     - run: pip install --quiet numpy==2.3.5
     - name: Mark the tests and count them
       run: |
-        python bench/check.py ${{ matrix.tests }} --keep marked | tee counts.txt || bad=1
+        python bench/check.py ${{ matrix.tests }} --model ${{ matrix.model }} --keep marked | tee counts.txt || bad=1
         { echo '```'; cat counts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
         exit ${bad:-0}
     - name: Install what the other people's scorers need
@@ -129,7 +133,7 @@ jobs:
         pip install --quiet kaldialign==0.12.0 pyarabic==0.6.15 rapidfuzz==4.0.1 emoji==2.16.0
         pip install --quiet --no-deps camel-tools==1.6.0
     - name: Compare our copies of their scorers with their own programs
-      run: python bench/check_scorers.py ${{ matrix.tests }} --marked marked
+      run: python bench/check_scorers.py ${{ matrix.tests }} --marked marked/${{ matrix.model }}
 
 # سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
 # Glory be to your Lord, the Lord of might, above all that they ascribe to Him. Peace be upon the messengers. And praise be to Allah, Lord of all worlds. (Quran 37:180-182)
