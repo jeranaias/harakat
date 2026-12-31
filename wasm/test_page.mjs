@@ -116,7 +116,7 @@ for (const [model, file] of Object.entries(MODELS)) {
   check(`${model}: and so does one where harakat.wasm does not come`, lost.ready.engine === 'js' && same(lost.marked, js[model].marked.slice(0, samples.length)));
 }
 check('the two models do not write the same marks everywhere (else the switch would change nothing)', !same(js.harakat.marked, js['harakat-mini'].marked));
-check('an address without a model, or with an unknown one, gives Harakat mini', (await worker('x=1', samples)).ready.model === 'harakat-mini' && (await worker('model=harakat-mini&y=1', samples)).ready.model === 'harakat-mini');
+check('an address without a model, or with an unknown one, gives Harakat Mini', (await worker('x=1', samples)).ready.model === 'harakat-mini' && (await worker('model=harakat-mini&y=1', samples)).ready.model === 'harakat-mini');
 
 // The switch, in a page that runs the engine itself: serve() is what the worker runs, too
 globalThis.document = {};                          // so that the module does not take itself for a worker
@@ -126,7 +126,7 @@ const p = page({ missing: ['harakat.bin'] });
 globalThis.fetch = p.fetch;
 let r = ready(p, 'harakat-mini'); const answer = serve(p.post, 'harakat-mini', false); r = await r;
 const text = lines.slice(0, 60), want = (model) => js[model].marked.slice(0, 60);
-check('it starts with Harakat mini', r.type === 'ready' && same(await mark(p, answer, text, 1), want('harakat-mini')));
+check('it starts with Harakat Mini', r.type === 'ready' && same(await mark(p, answer, text, 1), want('harakat-mini')));
 r = ready(p, 'harakat'); answer({ type: 'model', model: 'harakat' }); r = await r;
 check('a model that does not come is reported, and the one before goes on', r.type === 'error' && r.model === 'harakat' && same(await mark(p, answer, text, 2), want('harakat-mini')));
 p.gone.clear(); const from = p.said.length;
@@ -136,7 +136,7 @@ const steps = p.said.slice(from).filter((m) => m.type === 'progress');
 check('asked for again, it comes; only its own bytes are counted', r.type === 'ready' && steps.length > 0 && steps.every((m) => m.model === 'harakat' && !m.rest) && steps.at(-1).got === r.bytes);
 check('then Harakat marks', same(await mark(p, answer, text, 4), want('harakat')));
 r = ready(p, 'harakat-mini'); answer({ type: 'model', model: 'harakat-mini' }); r = await r;
-check('and back: Harakat mini marks again', r.type === 'ready' && same(await mark(p, answer, text, 5), want('harakat-mini')));
+check('and back: Harakat Mini marks again', r.type === 'ready' && same(await mark(p, answer, text, 5), want('harakat-mini')));
 answer({ type: 'model', model: 'harakat' }); r = ready(p, 'harakat-mini'); answer({ type: 'model', model: 'harakat-mini' }); await r;
 check('two quick clicks: the last one counts', same(await mark(p, answer, text, 6), want('harakat-mini')));
 check('no file is fetched twice', p.fetched.filter((f) => f !== 'harakat.bin').length === 3 && p.fetched.filter((f) => f === 'harakat.bin').length === 2);

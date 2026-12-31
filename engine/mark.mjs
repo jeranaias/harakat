@@ -11,7 +11,7 @@
 //   --no-guard     let the network write marks Arabic never writes (see allowed() in harakat.js)
 //   --no-quran     no Quran lookup; quotations are marked by the network like any other text
 //   --quotes       list every Quran quotation found on standard error: line, words, sura:verse
-//   --mini         Harakat mini (harakat-mini.bin) instead of Harakat (harakat.bin)
+//   --mini         Harakat Mini (harakat-mini.bin) instead of Harakat (harakat.bin)
 //   --model=FILE   any other model file
 // Marks already in the text are taken off first. The scores in RESULTS.md were made with --no-quran (rules and guard on).
 import { readFileSync } from 'node:fs';

@@ -2,7 +2,7 @@
  "about": "What other people published about their own systems, and why a system does better than Harakat where it does. Every number has its source. bench/scoreboard.py puts it beside our counts.",
  "systems": {
   "harakat": {"name": "Harakat", "learned": "web text, Arabic Wikipedia, Wiktionary and Wikisource, marked by people or by larger models of our own; no Tashkeela"},
-  "harakat-mini": {"name": "Harakat mini", "learned": "the same text as Harakat"},
+  "harakat-mini": {"name": "Harakat Mini", "learned": "the same text as Harakat"},
   "barq": {"name": "BARQ", "learned": "not stated", "source": "https://github.com/PlanetBlindTech/barq", "why": "a list of 372,859 marked words, grammar rules and a small network; what it learned from is not stated"},
   "nutq": {"name": "Nutq", "learned": "Tashkeela, the Quran and hadith, and 5 million words of Wikipedia that QCRI's 2025 model marked", "source": "https://github.com/gomoodh-droid/nutq", "why": "half of its training text is 5 million words of Wikipedia marked by QCRI's 2025 model, and QCRI also wrote the WikiNews keys; 9 times the size of Harakat"},
   "ichkil": {"name": "ichkil", "learned": "830 million characters: Tashkeela, Shamela, hadith, Wikipedia, news", "source": "https://huggingface.co/ichkil/ichkil", "why": "learned from Tashkeela, Shamela and hadith, the same books as these tests, without the test lines; 9 times the size of Harakat"},

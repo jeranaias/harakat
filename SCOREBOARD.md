@@ -6,12 +6,12 @@
 
 # Scoreboard
 
-Harakat and Harakat mini against every other system that we found, on every public test that we could get: who is ahead, where, by how much, and why. The numbers are the share of words with at least one wrong mark, the ending included. Lower is better.
+Harakat and Harakat Mini against every other system that we found, on every public test that we could get: who is ahead, where, by how much, and why. The numbers are the share of words with at least one wrong mark, the ending included. Lower is better.
 
 [In short](#in-short) · [Every system that we ran](#every-system-that-we-ran) · [Who beats Harakat](#who-beats-harakat) · [Counted with other people's programs](#counted-with-other-peoples-programs) · [Did we run them right?](#did-we-run-them-right) · [Tests that some systems have seen](#tests-that-some-systems-have-seen) · [Not here](#not-here) · [Check it, or add a system](#check-it-or-add-a-system)
 
-- **Harakat** is the 2.52 MB model, `engine/harakat.bin`. **Harakat mini** is the 1.15 MB model, `engine/harakat-mini.bin`.
-- **▲** ahead of Harakat. **≈** level with it. No sign: behind it. In the first table the signs hold for Harakat mini too, unless the cell says otherwise. We say "ahead" or "behind" only where the difference is not chance: the lines of a test are drawn 2,000 times with replacement, and 95% of the differences must lie on one side of zero.
+- **Harakat** is the 2.52 MB model, `engine/harakat.bin`. **Harakat Mini** is the 1.15 MB model, `engine/harakat-mini.bin`. **HarakatLab** is the lab's large model, 975 MB, from which both learned. It is not released, and it stands [outside the rankings](#the-labs-models-that-are-not-released).
+- **▲** ahead of Harakat. **≈** level with it. No sign: behind it. In the first table the signs hold for Harakat Mini too, unless the cell says otherwise. We say "ahead" or "behind" only where the difference is not chance: the lines of a test are drawn 2,000 times with replacement, and 95% of the differences must lie on one side of zero.
 - **(in brackets)**: the system has seen this text, so it has no place there.
 - **MB**: the model, 1 MB = 1,000,000 bytes. BARQ's 4.08 are its model (2.86) and the library that reads it (1.22); Harakat's program is another 0.03. Harakat's Quran lookup and the Tanzil text that it copies from (another 1.35) are off in every count here.
 - **SadeedDiac-25** has three parts: 600 lines from old books, 454 of web articles and 146 of news. The tables give the first two as tests of their own. Counted with Sadeed's program, as its makers count it, it is the whole test, and claim 5 in [CLAIMS.md](CLAIMS.md) counts the web articles and the news together.
@@ -19,27 +19,28 @@ Harakat and Harakat mini against every other system that we found, on every publ
 ## In short
 
 <!-- table: stand -->
-| Test | Harakat (2.52 MB) | Harakat mini (1.15 MB) | Best other under 10 MB | Best other of any size | Kind of text |
-| --- | --: | --: | --- | --- | --- |
-| **2026 test** | **3.8** | **4.1** | BARQ 6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
-| **WikiNews 2024** | **5.0** | **5.0** | BARQ 6.2 | Nutq 5.5 ≈ | news |
-| **WikiNews 2014** | **5.7** | **6.0** | BARQ 8.0 | Nutq 5.6 ≈ | news |
-| **WikiNewsMax** | **5.7** | **6.0** | BARQ 7.5 | Nutq 6.2 (Harakat mini: ≈) | the news of WikiNews 2014 with a newer key |
-| **Wild2MaxDiacs** | **10.3** | **11.0** | BARQ 16.9 | HAT-803M 13.3 | chatbot text, children's books, news, novels, poetry, UN documents |
-| **PADT** | **6.0** | **6.0** | BARQ 6.3 | BARQ 6.3 | news |
-| **CATT** | **8.4** | **8.6** | BARQ 9.1 | BARQ 9.1 | news |
-| **SadeedDiac-25, modern part** | **5.8** | **6.1** | BARQ 9.2 | HAT-803M 7.1 | web articles |
-| **SadeedDiac-25, classical part** | **4.7** | **5.1** | BARQ 4.4 ▲ | Tashkeel-v3 2.7 ▲ | old books |
-| **Fadel's test** | **5.1** | **5.5** | BARQ 4.7 ▲ | Tashkeel-v3 3.0 ▲ | old books |
+| Test | Harakat (2.52&nbsp;MB) | Harakat Mini (1.15&nbsp;MB) | HarakatLab (975&nbsp;MB, not&nbsp;released) | Best other under 10&nbsp;MB | Best other of any size | Kind of text |
+| --- | --: | --: | --: | --- | --- | --- |
+| **2026 test** | **3.8** | **4.1** | 3.8 | BARQ&nbsp;6.0 | HAT-803M 5.6 | news, official statements and encyclopedia articles published in 2026 |
+| **WikiNews 2024** | **5.0** | **5.0** | 4.6 | BARQ&nbsp;6.2 | Nutq&nbsp;5.5&nbsp;≈ | news |
+| **WikiNews 2014** | **5.7** | **6.0** | 5.7 | BARQ&nbsp;8.0 | Nutq&nbsp;5.6&nbsp;≈ | news |
+| **WikiNewsMax** | **5.7** | **6.0** | 5.7 | BARQ&nbsp;7.5 | Nutq&nbsp;6.2 (Harakat Mini: ≈) | the news of WikiNews 2014 with a newer key |
+| **Wild2MaxDiacs** | **10.3** | **11.0** | 9.9 | BARQ&nbsp;16.9 | HAT-803M 13.3 | chatbot text, children's books, news, novels, poetry, UN documents |
+| **PADT** | **6.0** | **6.0** | 5.7 | BARQ&nbsp;6.3 | BARQ&nbsp;6.3 | news |
+| **CATT** | **8.4** | **8.6** | 8.2 | BARQ&nbsp;9.1 | BARQ&nbsp;9.1 | news |
+| **SadeedDiac-25, modern part** | **5.8** | **6.1** | 5.4 | BARQ&nbsp;9.2 | HAT-803M 7.1 | web articles |
+| **SadeedDiac-25, classical part** | **4.7** | **5.1** | 3.8 | BARQ&nbsp;4.4&nbsp;▲ | Tashkeel-v3 2.7&nbsp;▲ | old books |
+| **Fadel's test** | **5.1** | **5.5** | 4.0 | BARQ&nbsp;4.7&nbsp;▲ | Tashkeel-v3 3.0&nbsp;▲ | old books |
 <!-- end -->
 
 <!-- table: short -->
 - We ran 24 other systems, every open one that we found and could run, on the same tests, and counted them with the same program.
-- **Size:** Harakat mini is smaller than all of them. The next is Abdelsattar BiGRU, small, 1.17 MB, with 14.2% of the words of the 2026 test wrong against 4.1%. Six of the 24 are smaller than Harakat; not one of them is as accurate on any of the ten tests.
+- **Size:** Harakat Mini is smaller than all of them. The next is Abdelsattar BiGRU, small, 1.17 MB, with 14.2% of the words of the 2026 test wrong against 4.1%. Six of the 24 are smaller than Harakat; not one of them is as accurate on any of the ten tests.
 - **Under 10 MB:** 14 systems. Both sizes are ahead of all of them on all eight tests that are not old books.
-- **Of any size,** on the same eight tests: none is ahead of either. Nutq (23.0 MB) has a lower figure on WikiNews 2014, 5.6% against 5.7% of Harakat and 6.0% of Harakat mini, but that may be chance.
-- **Old books:** here others do better than Harakat, four of them on the classical part of SadeedDiac-25 and five of them on Fadel's test; better than Harakat mini, five and six.
-- **The two sizes:** Harakat makes fewer mistakes than Harakat mini on every test. On three of the ten the difference is more than chance: the 2026 test, the classical part of SadeedDiac-25 and Fadel's test.
+- **Of any size,** on the same eight tests: none is ahead of either. Nutq (23.0 MB) has a lower figure on WikiNews 2014, 5.6% against 5.7% of Harakat and 6.0% of Harakat Mini, but that may be chance.
+- **Old books:** here others do better than Harakat, four of them on the classical part of SadeedDiac-25 and five of them on Fadel's test; better than Harakat Mini, five and six.
+- **The two sizes:** Harakat makes fewer mistakes than Harakat Mini on every test. On three of the ten the difference is more than chance: the 2026 test, the classical part of SadeedDiac-25 and Fadel's test.
+- **HarakatLab**, 975 MB, is the lab's large model; both sizes learned from it. On the 2026 test Harakat matches it, 3.8% each. On old books HarakatLab makes fewer mistakes: 3.8% against 4.7% on the classical part of SadeedDiac-25 and 4.0% against 5.1% on Fadel's test. It is not released, so nobody can check its figures from outside.
 <!-- end -->
 
 ## Every system that we ran
@@ -50,7 +51,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 | System | MB | 2026 | Wiki News 2024 | Wiki News 2014 | Wiki News Max | Wild2 Max | PADT | CATT | Sadeed modern | Sadeed old | Fadel |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
 | **Harakat** | 2.52 | **3.76** | **5.00** | **5.74** | **5.72** | **10.30** | **5.96** | **8.35** | **5.84** | **4.72** | **5.10** |
-| **Harakat mini** | 1.15 | **4.13** | **5.03** ≈ | **5.98** ≈ | **5.98** ≈ | **11.00** ≈ | **5.99** ≈ | **8.59** ≈ | **6.05** ≈ | **5.13** | **5.54** |
+| **Harakat Mini** | 1.15 | **4.13** | **5.03** ≈ | **5.98** ≈ | **5.98** ≈ | **11.00** ≈ | **5.99** ≈ | **8.59** ≈ | **6.05** ≈ | **5.13** | **5.54** |
 | [HAT-803M](https://huggingface.co/nizarun/HAT-Tashkeel-803M) | 1,607 | 5.56 | 7.00 | 7.94 | 7.43 | 13.30 | 7.31 | 10.54 | 7.06 | 3.32 ▲ | (3.05) |
 | [Nutq](https://github.com/gomoodh-droid/nutq) | 23.0 | 5.74 | 5.52 ≈ | 5.63 ≈ | 6.19 | 20.11 | 7.46 | 10.77 | 11.77 | 8.75 | 6.93 |
 | [BARQ](https://github.com/PlanetBlindTech/barq) | 4.08 | 5.98 | 6.18 | 8.00 | 7.48 | 16.94 | 6.34 | 9.13 | 9.16 | 4.39 ▲ | 4.74 ▲ |
@@ -84,7 +85,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 | System | MB | 2026 | Wiki News 2024 | Wiki News 2014 | Wiki News Max | Wild2 Max | PADT | CATT | Sadeed modern | Sadeed old | Fadel |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
 | **Harakat** | 2.52 | **1.21** | **1.46** | **1.86** | **1.83** | **4.00** | **2.06** | **2.83** | **1.97** | **1.85** | **2.01** |
-| **Harakat mini** | 1.15 | **1.31** | **1.47** | **1.95** | **1.93** | **4.28** | **2.08** | **2.89** | **2.07** | **2.04** | **2.21** |
+| **Harakat Mini** | 1.15 | **1.31** | **1.47** | **1.95** | **1.93** | **4.28** | **2.08** | **2.89** | **2.07** | **2.04** | **2.21** |
 | [HAT-803M](https://huggingface.co/nizarun/HAT-Tashkeel-803M) | 1,607 | 1.76 | 2.10 | 2.51 | 2.32 | 5.37 | 2.53 | 3.48 | 2.40 | 1.22 | (1.13) |
 | [Nutq](https://github.com/gomoodh-droid/nutq) | 23.0 | 1.89 | 1.65 | 1.87 | 2.03 | 8.52 | 2.63 | 3.64 | 4.27 | 3.37 | 2.75 |
 | [BARQ](https://github.com/PlanetBlindTech/barq) | 4.08 | 2.01 | 1.82 | 2.75 | 2.54 | 7.51 | 2.30 | 3.16 | 3.36 | 1.81 | 1.95 |
@@ -120,7 +121,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 | System | Licence | Learned from |
 | --- | --- | --- |
 | **Harakat** | Apache-2.0 | web text, Arabic Wikipedia, Wiktionary and Wikisource, marked by people or by larger models of our own; no Tashkeela |
-| **Harakat mini** | Apache-2.0 | the same text as Harakat |
+| **Harakat Mini** | Apache-2.0 | the same text as Harakat |
 | [HAT-803M](https://huggingface.co/nizarun/HAT-Tashkeel-803M) | CC BY-NC-SA 4.0 | classical text, Tashkeela among it, and the author's own text |
 | [Nutq](https://github.com/gomoodh-droid/nutq) | MIT | Tashkeela, the Quran and hadith, and 5 million words of Wikipedia that QCRI's 2025 model marked |
 | [BARQ](https://github.com/PlanetBlindTech/barq) | GPL-3.0 | not stated |
@@ -166,7 +167,7 @@ In our own count ([bench/score.py](bench/score.py)): a word is wrong if any of i
 | Fadel's test | BARQ | 4.08 | 4.74 | 5.10 | −0.36 | −0.51 to −0.21 |
 | Fadel's test | Abdelsattar BiLSTM, large | 15.9 | 4.76 | 5.10 | −0.34 | −0.49 to −0.18 |
 
-The same systems are ahead of Harakat mini on the same tests, and also CATT, encoder only, on the classical part of SadeedDiac-25 (4.58 against 5.13) and arabic-diacritizer, on Fadel's test (4.83 against 5.54).
+The same systems are ahead of Harakat Mini on the same tests, and also CATT, encoder only, on the classical part of SadeedDiac-25 (4.58 against 5.13) and arabic-diacritizer, on Fadel's test (4.83 against 5.54).
 
 **Why they are ahead**
 
@@ -183,7 +184,7 @@ The same systems are ahead of Harakat mini on the same tests, and also CATT, enc
 We could not run these systems, so these are their makers' figures, or those of other researchers, and not checked by us. Harakat is counted here on the same test with the same program. Published figures that Harakat beats are in the tables further down.
 
 <!-- table: others -->
-| System | Test | Counted with | Its words / letters wrong, % | Harakat's | Harakat mini's | From |
+| System | Test | Counted with | Its words / letters wrong, % | Harakat's | Harakat Mini's | From |
 | --- | --- | --- | --: | --: | --: | --- |
 | QCRI 2025 | WikiNews 2014, one writing | QCRI's program | 3.61 / 0.93 | 4.19 / 1.05 | 4.35 / 1.10 | [Table 6](https://aclanthology.org/2025.emnlp-main.846) |
 | QCRI 2025 | WikiNews 2014 | QCRI's program | 3.12 / 0.90 | 3.82 / 1.05 | 3.99 / 1.09 | [Table 7](https://aclanthology.org/2025.emnlp-main.846) |
@@ -217,30 +218,30 @@ We could not run these systems, so these are their makers' figures, or those of 
 
 ### The lab's models that are not released
 
-Harakat and Harakat mini learned to write what larger networks of the lab, their teachers, write. Here are two teachers and two other small networks that learned from them, counted with the same programs. They stay in the lab, so nobody can check these rows from outside, and they stand outside every ranking on this page.
+Harakat and Harakat Mini learned to write what HarakatLab writes, the lab's large model. HarakatLab is two networks that answer together. Here it stands with one of its networks alone and with two other small networks that learned from it, counted with the same programs. They stay in the lab, so nobody can check these rows from outside, and they stand outside every ranking on this page.
 
 <!-- table: lab -->
 | Model | MB | 2026 | Wiki News 2024 | Wiki News 2014 | Wiki News Max | Wild2 Max | PADT | CATT | Sadeed modern | Sadeed old | Fadel |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
 | **Harakat** | 2.52 | **3.76** | **5.00** | **5.74** | **5.72** | **10.30** | **5.96** | **8.35** | **5.84** | **4.72** | **5.10** |
-| **Harakat mini** | 1.15 | **4.13** | **5.03** | **5.98** | **5.98** | **11.00** | **5.99** | **8.59** | **6.05** | **5.13** | **5.54** |
-| A smaller student | 0.92 | 5.54 | 6.87 | 8.04 | 8.05 | 14.57 | 7.67 | 10.52 | 8.34 | 6.53 | 6.78 |
+| **Harakat Mini** | 1.15 | **4.13** | **5.03** | **5.98** | **5.98** | **11.00** | **5.99** | **8.59** | **6.05** | **5.13** | **5.54** |
+| HarakatLab | 975 | 3.77 | 4.64 | 5.72 | 5.65 | 9.90 | 5.69 | 8.19 | 5.41 | 3.81 | 4.04 |
+| One of its two networks alone | 487 | 3.85 | 4.73 | 5.78 | 5.65 | 9.77 | 5.68 | 8.31 | 5.29 | 3.82 | 4.10 |
 | A student in between | 1.91 | 3.89 | 4.98 | 5.91 | 5.90 | 10.20 | 6.15 | 8.39 | 5.84 | 4.97 | 5.27 |
-| The teacher | 487 | 3.85 | 4.73 | 5.78 | 5.65 | 9.77 | 5.68 | 8.31 | 5.29 | 3.82 | 4.10 |
-| Two teachers together | 975 | 3.77 | 4.64 | 5.72 | 5.65 | 9.90 | 5.69 | 8.19 | 5.41 | 3.81 | 4.04 |
+| A smaller student | 0.92 | 5.54 | 6.87 | 8.04 | 8.05 | 14.57 | 7.67 | 10.52 | 8.34 | 6.53 | 6.78 |
 
 Counted with other people's programs, beside the best figure of anybody else, published or run by us (% of words wrong):
 
-| Test | Counted with | Harakat | Harakat mini | The teacher | Two teachers | Best of the others |
+| Test | Counted with | Harakat | Harakat Mini | HarakatLab | One of its networks | Best of the others |
 | --- | --- | --: | --: | --: | --: | --- |
-| WikiNews 2024 | QCRI's program | 3.21 | 3.30 | 2.97 | 2.98 | 2.70, QCRI 2025 |
-| WikiNews 2014 | QCRI's program | 3.82 | 3.99 | 3.48 | 3.52 | 3.12, QCRI 2025 |
-| WikiNews 2014, one writing | QCRI's program | 4.19 | 4.35 | 3.86 | 3.93 | 3.61, QCRI 2025 |
-| WikiNewsMax | CAMeL Lab's program | 7.26 | 7.49 | 7.28 | 7.26 | 8.72, BARQ |
-| Wild2MaxDiacs | CAMeL Lab's program | 12.07 | 12.63 | 11.60 | 11.70 | 11.10, CAMeL Lab CT++ |
-| CATT | Sadeed's program | 10.94 | 11.09 | 10.90 | 10.81 | 10.37, Tashkeel-v4 |
-| SadeedDiac-25 | Sadeed's program | 6.12 | 6.43 | 5.50 | 5.54 | 4.67, Claude 3.7 Sonnet |
-| Fadel's test | Fadel's program | 9.83 | 10.26 | 8.85 | 8.80 | 3.34, SUKOUN |
+| WikiNews 2024 | QCRI's program | 3.21 | 3.30 | 2.98 | 2.97 | 2.70, QCRI 2025 |
+| WikiNews 2014 | QCRI's program | 3.82 | 3.99 | 3.52 | 3.48 | 3.12, QCRI 2025 |
+| WikiNews 2014, one writing | QCRI's program | 4.19 | 4.35 | 3.93 | 3.86 | 3.61, QCRI 2025 |
+| WikiNewsMax | CAMeL Lab's program | 7.26 | 7.49 | 7.26 | 7.28 | 8.72, BARQ |
+| Wild2MaxDiacs | CAMeL Lab's program | 12.07 | 12.63 | 11.70 | 11.60 | 11.10, CAMeL Lab CT++ |
+| CATT | Sadeed's program | 10.94 | 11.09 | 10.81 | 10.90 | 10.37, Tashkeel-v4 |
+| SadeedDiac-25 | Sadeed's program | 6.12 | 6.43 | 5.54 | 5.50 | 4.67, Claude 3.7 Sonnet |
+| Fadel's test | Fadel's program | 9.83 | 10.26 | 8.80 | 8.85 | 3.34, SUKOUN |
 <!-- end -->
 
 ## Counted with other people's programs
@@ -249,7 +250,7 @@ Every group counts mistakes in its own way, so figures from two papers can be co
 
 <!-- table: leagues -->
 <details>
-<summary><b>WikiNews 2024, counted with QCRI's program</b>: of 26, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>WikiNews 2024, counted with QCRI's program</b>: of 26, Harakat is number 2 and Harakat Mini number 3</summary>
 
 QCRI's program: knows every accepted writing where its key gives them, and also counts numbers and punctuation as words.
 
@@ -257,7 +258,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 | --: | --- | --: | --: | --: | --- |
 | 1 | QCRI 2025 |  | 2.70 | 0.94 | [Table 7](https://aclanthology.org/2025.emnlp-main.846) |
 | 2 | **Harakat** | 2.52 | 3.21 | 1.16 | our run |
-| 3 | **Harakat mini** | 1.15 | 3.30 | 1.15 | our run |
+| 3 | **Harakat Mini** | 1.15 | 3.30 | 1.15 | our run |
 | 4 | BARQ | 4.08 | 4.16 | 1.45 | our run |
 | 5 | Nutq | 23.0 | 4.31 | 1.44 | our run |
 | 6 | HAT-803M | 1,607 | 4.88 | 1.74 | our run |
@@ -286,7 +287,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 </details>
 
 <details>
-<summary><b>WikiNews 2014, counted with QCRI's program</b>: of 35, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>WikiNews 2014, counted with QCRI's program</b>: of 35, Harakat is number 2 and Harakat Mini number 3</summary>
 
 QCRI's program: knows every accepted writing where its key gives them, and also counts numbers and punctuation as words.
 
@@ -295,7 +296,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 | – | GPT-4 Turbo |  | 0.62 | 0.19 | its output, published by the CATT authors, has seen this text |
 | 1 | QCRI 2025 |  | 3.12 | 0.90 | [Table 7](https://aclanthology.org/2025.emnlp-main.846) |
 | 2 | **Harakat** | 2.52 | 3.82 | 1.05 | our run |
-| 3 | **Harakat mini** | 1.15 | 3.99 | 1.09 | our run |
+| 3 | **Harakat Mini** | 1.15 | 3.99 | 1.09 | our run |
 | 4 | Nutq | 23.0 | 4.50 | 1.27 | our run |
 | 5 | BARQ | 4.08 | 5.16 | 1.40 | our run |
 | – | libtashkeel | 4.79 | 5.58 | 1.46 | our run, has seen this text |
@@ -333,7 +334,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 </details>
 
 <details>
-<summary><b>WikiNews 2014, one writing, counted with QCRI's program</b>: of 39, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>WikiNews 2014, one writing, counted with QCRI's program</b>: of 39, Harakat is number 2 and Harakat Mini number 3</summary>
 
 QCRI's program: knows every accepted writing where its key gives them, and also counts numbers and punctuation as words.
 
@@ -342,7 +343,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 | – | GPT-4 Turbo |  | 0.47 | 0.14 | its output, published by the CATT authors, has seen this text |
 | 1 | QCRI 2025 |  | 3.61 | 0.93 | [Table 6](https://aclanthology.org/2025.emnlp-main.846) |
 | 2 | **Harakat** | 2.52 | 4.19 | 1.05 | our run |
-| 3 | **Harakat mini** | 1.15 | 4.35 | 1.10 | our run |
+| 3 | **Harakat Mini** | 1.15 | 4.35 | 1.10 | our run |
 | 4 | Mubarak and others 2019 |  | 4.49 | 1.21 | [Table 6 of the QCRI 2025 paper](https://aclanthology.org/2025.emnlp-main.846) |
 | 5 | Nutq | 23.0 | 5.02 | 1.30 | our run |
 | 6 | BARQ | 4.08 | 5.44 | 1.40 | our run |
@@ -384,7 +385,7 @@ QCRI's program: knows every accepted writing where its key gives them, and also 
 </details>
 
 <details>
-<summary><b>WikiNews 2014, one writing, counted with the CATT authors' program</b>: of 34, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>WikiNews 2014, one writing, counted with the CATT authors' program</b>: of 34, Harakat is number 2 and Harakat Mini number 3</summary>
 
 The CATT authors' program: one accepted writing, and every letter is judged, also those that the key leaves bare.
 
@@ -393,7 +394,7 @@ The CATT authors' program: one accepted writing, and every letter is judged, als
 | – | GPT-4 Turbo |  | 2.18 | 0.50 | its output, published by the CATT authors, has seen this text |
 | 1 | Nutq | 23.0 | 7.43 | 1.58 | our run |
 | 2 | **Harakat** | 2.52 | 8.21 | 1.71 | our run |
-| 3 | **Harakat mini** | 1.15 | 8.44 | 1.77 | our run |
+| 3 | **Harakat Mini** | 1.15 | 8.44 | 1.77 | our run |
 | – | libtashkeel | 4.79 | 8.90 | 1.74 | our run, has seen this text |
 | 4 | BARQ | 4.08 | 10.49 | 2.31 | our run |
 | 5 | HAT-803M | 1,607 | 12.54 | 2.67 | our run |
@@ -430,14 +431,14 @@ The CATT authors' program: one accepted writing, and every letter is judged, als
 </details>
 
 <details>
-<summary><b>WikiNewsMax, counted with CAMeL Lab's program</b>: of 26, Harakat is number 1 and Harakat mini number 2</summary>
+<summary><b>WikiNewsMax, counted with CAMeL Lab's program</b>: of 26, Harakat is number 1 and Harakat Mini number 2</summary>
 
 CAMeL Lab's program: a word is right only if every mark is as in the key; it does not count letters.
 
 |  | System | MB | Words wrong, % | Letters wrong, % | From |
 | --: | --- | --: | --: | --: | --- |
 | 1 | **Harakat** | 2.52 | 7.26 |  | our run |
-| 2 | **Harakat mini** | 1.15 | 7.49 |  | our run |
+| 2 | **Harakat Mini** | 1.15 | 7.49 |  | our run |
 | – | libtashkeel | 4.79 | 8.33 |  | our run, has seen this text |
 | 3 | BARQ | 4.08 | 8.72 |  | our run |
 | 4 | Nutq | 23.0 | 9.72 |  | our run |
@@ -467,7 +468,7 @@ CAMeL Lab's program: a word is right only if every mark is as in the key; it doe
 </details>
 
 <details>
-<summary><b>Wild2MaxDiacs, counted with CAMeL Lab's program</b>: of 27, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>Wild2MaxDiacs, counted with CAMeL Lab's program</b>: of 27, Harakat is number 2 and Harakat Mini number 3</summary>
 
 CAMeL Lab's program: a word is right only if every mark is as in the key; it does not count letters.
 
@@ -475,7 +476,7 @@ CAMeL Lab's program: a word is right only if every mark is as in the key; it doe
 | --: | --- | --: | --: | --: | --- |
 | 1 | CAMeL Lab CT++ |  | 11.10 |  | [Table 3(b): 88.9% right](https://aclanthology.org/2024.acl-long.792) |
 | 2 | **Harakat** | 2.52 | 12.07 |  | our run |
-| 3 | **Harakat mini** | 1.15 | 12.63 |  | our run |
+| 3 | **Harakat Mini** | 1.15 | 12.63 |  | our run |
 | 4 | HAT-803M | 1,607 | 15.13 |  | our run |
 | 5 | Tashkeel-v3 | 686 | 16.67 |  | our run |
 | 6 | BARQ | 4.08 | 18.57 |  | our run |
@@ -504,14 +505,14 @@ CAMeL Lab's program: a word is right only if every mark is as in the key; it doe
 </details>
 
 <details>
-<summary><b>CATT, counted with the CATT authors' program</b>: of 36, Harakat is number 1 and Harakat mini number 2</summary>
+<summary><b>CATT, counted with the CATT authors' program</b>: of 36, Harakat is number 1 and Harakat Mini number 2</summary>
 
 The CATT authors' program: one accepted writing, and every letter is judged, also those that the key leaves bare.
 
 |  | System | MB | Words wrong, % | Letters wrong, % | From |
 | --: | --- | --: | --: | --: | --- |
 | 1 | **Harakat** | 2.52 | 27.52 | 6.60 | our run |
-| 2 | **Harakat mini** | 1.15 | 27.67 | 6.63 | our run |
+| 2 | **Harakat Mini** | 1.15 | 27.67 | 6.63 | our run |
 | 3 | BARQ | 4.08 | 28.28 | 6.81 | our run |
 | 4 | ichkil | 22.3 | 29.49 | 6.92 | our run |
 | 5 | HAT-803M | 1,607 | 30.38 | 7.20 | our run |
@@ -550,7 +551,7 @@ The CATT authors' program: one accepted writing, and every letter is judged, als
 </details>
 
 <details>
-<summary><b>CATT, counted with Sadeed's program</b>: of 38, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>CATT, counted with Sadeed's program</b>: of 38, Harakat is number 2 and Harakat Mini number 3</summary>
 
 Sadeed's program: one accepted writing; it leaves out the letters that the key leaves bare.
 
@@ -558,7 +559,7 @@ Sadeed's program: one accepted writing; it leaves out the letters that the key l
 | --: | --- | --: | --: | --: | --- |
 | 1 | Tashkeel-v4 |  | 10.37 | 2.95 | [its card](https://huggingface.co/ahmedsamirtarjama/Tashkeel-v4) |
 | 2 | **Harakat** | 2.52 | 10.94 | 3.00 | our run |
-| 3 | **Harakat mini** | 1.15 | 11.09 | 3.03 | our run |
+| 3 | **Harakat Mini** | 1.15 | 11.09 | 3.03 | our run |
 | 4 | BARQ | 4.08 | 11.68 | 3.26 | our run |
 | 5 | ichkil | 22.3 | 12.73 | 3.37 | our run |
 | 6 | Tashkeel-v3, later weights |  | 14.04 | 4.98 | [its card](https://huggingface.co/ahmedsamirtarjama/Tashkeel-v3) |
@@ -598,7 +599,7 @@ Sadeed's program: one accepted writing; it leaves out the letters that the key l
 </details>
 
 <details>
-<summary><b>SadeedDiac-25, counted with Sadeed's program</b>: of 33, Harakat is number 4 and Harakat mini number 5</summary>
+<summary><b>SadeedDiac-25, counted with Sadeed's program</b>: of 33, Harakat is number 4 and Harakat Mini number 5</summary>
 
 Sadeed's program: one accepted writing; it leaves out the letters that the key leaves bare.
 
@@ -608,7 +609,7 @@ Sadeed's program: one accepted writing; it leaves out the letters that the key l
 | 2 | Tashkeel-v4 |  | 5.15 | 1.40 | [its card](https://huggingface.co/ahmedsamirtarjama/Tashkeel-v4) |
 | 3 | GPT-4 |  | 5.27 | 3.86 | [Table 8](https://arxiv.org/abs/2504.21635) |
 | 4 | **Harakat** | 2.52 | 6.12 | 1.74 | our run |
-| 5 | **Harakat mini** | 1.15 | 6.43 | 1.87 | our run |
+| 5 | **Harakat Mini** | 1.15 | 6.43 | 1.87 | our run |
 | 6 | Tashkeel-v3, later weights |  | 6.63 | 2.26 | [its card](https://huggingface.co/ahmedsamirtarjama/Tashkeel-v3) |
 | 7 | HAT-803M | 1,607 | 6.82 | 1.89 | our run |
 | 8 | BARQ | 4.08 | 7.58 | 2.29 | our run |
@@ -641,7 +642,7 @@ Sadeed's program: one accepted writing; it leaves out the letters that the key l
 </details>
 
 <details>
-<summary><b>Fadel's test, counted with Fadel's program</b>: of 31, Harakat is number 22 and Harakat mini number 23</summary>
+<summary><b>Fadel's test, counted with Fadel's program</b>: of 31, Harakat is number 22 and Harakat Mini number 23</summary>
 
 Fadel's program: one accepted writing, and every letter is judged, also those that the key leaves bare.
 
@@ -670,7 +671,7 @@ Fadel's program: one accepted writing, and every letter is judged, also those th
 | 20 | Fasih, 8-bit | 2.48 | 9.12 | 2.91 | our run |
 | 21 | BARQ | 4.08 | 9.52 | 2.92 | our run |
 | 22 | **Harakat** | 2.52 | 9.83 | 2.95 | our run |
-| 23 | **Harakat mini** | 1.15 | 10.26 | 3.12 | our run |
+| 23 | **Harakat Mini** | 1.15 | 10.26 | 3.12 | our run |
 | 24 | Mishkala | 160 | 12.65 | 5.59 | our run |
 | 25 | libtashkeel | 4.79 | 20.94 | 7.06 | our run |
 | 26 | Abdelsattar BiLSTM, large | 15.9 | 23.85 | 6.85 | our run |
@@ -683,7 +684,7 @@ Fadel's program: one accepted writing, and every letter is judged, also those th
 </details>
 
 <details>
-<summary><b>WikiNews 2024, counted with text2tashkeel's program</b>: of 25, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>WikiNews 2024, counted with text2tashkeel's program</b>: of 25, Harakat is number 2 and Harakat Mini number 3</summary>
 
 Text2tashkeel's program: every letter is judged, also those that the key leaves bare.
 
@@ -691,7 +692,7 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 | --: | --- | --: | --: | --: | --- |
 | 1 | Nutq | 23.0 | 31.66 | 6.98 | our run |
 | 2 | **Harakat** | 2.52 | 32.36 | 7.07 | our run |
-| 3 | **Harakat mini** | 1.15 | 32.45 | 7.08 | our run |
+| 3 | **Harakat Mini** | 1.15 | 32.45 | 7.08 | our run |
 | 4 | BARQ | 4.08 | 33.42 | 7.40 | our run |
 | 5 | ichkil | 22.3 | 34.74 | 7.87 | our run |
 | 6 | HAT-803M | 1,607 | 34.96 | 8.01 | our run |
@@ -719,7 +720,7 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 </details>
 
 <details>
-<summary><b>WikiNews 2014, one writing, counted with text2tashkeel's program</b>: of 34, Harakat is number 2 and Harakat mini number 3</summary>
+<summary><b>WikiNews 2014, one writing, counted with text2tashkeel's program</b>: of 34, Harakat is number 2 and Harakat Mini number 3</summary>
 
 Text2tashkeel's program: every letter is judged, also those that the key leaves bare.
 
@@ -728,7 +729,7 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 | – | GPT-4 Turbo |  | 2.19 | 0.61 | its output, published by the CATT authors, has seen this text |
 | 1 | Nutq | 23.0 | 7.43 | 1.92 | our run |
 | 2 | **Harakat** | 2.52 | 8.21 | 2.07 | our run |
-| 3 | **Harakat mini** | 1.15 | 8.44 | 2.14 | our run |
+| 3 | **Harakat Mini** | 1.15 | 8.44 | 2.14 | our run |
 | – | libtashkeel | 4.79 | 8.90 | 2.11 | our run, has seen this text |
 | 4 | BARQ | 4.08 | 10.49 | 2.81 | our run |
 | 5 | HAT-803M | 1,607 | 12.54 | 3.23 | our run |
@@ -765,14 +766,14 @@ Text2tashkeel's program: every letter is judged, also those that the key leaves 
 </details>
 
 <details>
-<summary><b>CATT, counted with text2tashkeel's program</b>: of 36, Harakat is number 1 and Harakat mini number 2</summary>
+<summary><b>CATT, counted with text2tashkeel's program</b>: of 36, Harakat is number 1 and Harakat Mini number 2</summary>
 
 Text2tashkeel's program: every letter is judged, also those that the key leaves bare.
 
 |  | System | MB | Words wrong, % | Letters wrong, % | From |
 | --: | --- | --: | --: | --: | --- |
 | 1 | **Harakat** | 2.52 | 27.50 | 8.00 | our run |
-| 2 | **Harakat mini** | 1.15 | 27.65 | 8.03 | our run |
+| 2 | **Harakat Mini** | 1.15 | 27.65 | 8.03 | our run |
 | 3 | BARQ | 4.08 | 28.26 | 8.25 | our run |
 | 4 | ichkil | 22.3 | 29.48 | 8.38 | our run |
 | 5 | HAT-803M | 1,607 | 30.37 | 8.72 | our run |
@@ -874,7 +875,7 @@ Of 33 such figures, for 15 systems, 26 are within 0.2 points of ours. The larges
 - **The tests that are not old books:** 30 of the 3,000 sentences of Wild2MaxDiacs and 17 of the 454 lines of the modern part of SadeedDiac-25 share such a run with that training text, and no line of the others.
 <!-- end -->
 
-What the training text of Harakat and Harakat mini shares with the tests is in [RESULTS.md](RESULTS.md#training-text-and-the-tests). It was not compared with Fadel's test, nor with the 262 classical lines of SadeedDiac-25 that share a run of 8 words with Tashkeela when punctuation counts (344 when only letters count, as above).
+What the training text of Harakat and Harakat Mini shares with the tests is in [RESULTS.md](RESULTS.md#training-text-and-the-tests). It was not compared with Fadel's test, nor with the 262 classical lines of SadeedDiac-25 that share a run of 8 words with Tashkeela when punctuation counts (344 when only letters count, as above).
 
 ## Not here
 
@@ -893,7 +894,7 @@ What the training text of Harakat and Harakat mini shares with the tests is in [
 - **Al-Sila/Rawi; the CNN by mohamed300atef**: not open: the first behind a form, the second without weights or program.
 <!-- end -->
 
-Two public tests are missing: ClArTTS, because the book that it reads is in Harakat's training text, and in that of every other system the lab looked at; and the news of the Arabic Speech Corpus, because its key is a transcript with about 5 wrong words in 100. The lab counted 11.1% there for Harakat, 11.4% for Harakat mini and 16.7% for Rawi ([RESULTS.md](RESULTS.md)).
+Two public tests are missing: ClArTTS, because the book that it reads is in Harakat's training text, and in that of every other system the lab looked at; and the news of the Arabic Speech Corpus, because its key is a transcript with about 5 wrong words in 100. The lab counted 11.1% there for Harakat, 11.4% for Harakat Mini and 16.7% for Rawi ([RESULTS.md](RESULTS.md)).
 
 ## Check it, or add a system
 

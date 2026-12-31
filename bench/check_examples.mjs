@@ -5,7 +5,7 @@
 // Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophet Muhammad and upon his family and all his companions.
 
 // Is every marked example on our pages what the models write? The README and the code on the demo page: both models. The
-// animation at the top of the README: Harakat mini, whose name it bears.
+// animation at the top of the README: Harakat Mini, whose name it bears.
 //   node bench/check_examples.mjs
 import { readFileSync } from 'node:fs';
 import { Harakat } from '../engine/harakat.js';
@@ -13,7 +13,7 @@ import { Harakat } from '../engine/harakat.js';
 const file = (f, how) => readFileSync(new URL(`../${f}`, import.meta.url), how);
 const quran = file('engine/quran-simple.txt', 'utf8');
 const model = (f) => Harakat.from(file(`engine/${f}`)).useQuran(quran);
-const mini = { 'Harakat mini': model('harakat-mini.bin') }, both = { Harakat: model('harakat.bin'), ...mini };
+const mini = { 'Harakat Mini': model('harakat-mini.bin') }, both = { Harakat: model('harakat.bin'), ...mini };
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const AR = '[\\u0600-\\u06ff]';
 

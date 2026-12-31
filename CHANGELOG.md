@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 A new engine and model replace the Python package of version 3.5.1. [README.md](README.md) describes them, and [RESULTS.md](RESULTS.md) gives every test.
 
 ### Added
-- `engine/harakat.js`, an ES module with no dependencies, and two models: Harakat, `engine/harakat.bin` (2.52 MB), and Harakat mini, `engine/harakat-mini.bin` (1.15 MB). They run in a web page or in Node. No Tashkeela was used, either in the models or in their teachers.
+- `engine/harakat.js`, an ES module with no dependencies, and two models: Harakat, `engine/harakat.bin` (2.52 MB), and Harakat Mini, `engine/harakat-mini.bin` (1.15 MB). They run in a web page or in Node. No Tashkeela was used, either in the models or in their teachers.
 - The Quran lookup, `engine/quran.js`. Four or more words in a row that stand in the Quran, and a text that is a whole short verse (the first verse of a sura also without its basmala), are written from the Tanzil Project's verified text, `engine/quran-simple.txt` (CC BY 3.0), not by the network.
 - `engine/mark.mjs`, a command line for Node, and `engine/test_quran.mjs`, the test of the Quran lookup.
 - Optional WebAssembly (SIMD128) forward pass in `wasm/`, copied to `docs/harakat-wasm.js` and `docs/harakat.wasm`. The site loads it in parallel and falls back silently to the JavaScript engine when WebAssembly SIMD is unavailable or loading fails, or when `?engine=js` is in the URL.
@@ -32,8 +32,9 @@ A new engine and model replace the Python package of version 3.5.1. [README.md](
 - CI tests the new engine: the Quran lookup on the whole Tanzil text, and a short marking test. The tests of version 3.5.1 run from `legacy/`.
 - The files of version 3.5.1 moved to `legacy/`; tag `v3.5.1` has them in their original places. Its examples stay in `examples/`, and its image `docs/demo.gif` stays where it is, because pages outside this repository link to them.
 - CONTRIBUTING.md moved to `.github/`.
-- Harakat now comes in two sizes. `engine/harakat.bin`, Harakat, is the lab's run `v11_champ_q4g`: 2,516,161 bytes. It makes fewer mistakes than the previous Harakat (2,494,460 bytes) on six of the ten tests, and is level with it on the others. `engine/harakat-mini.bin`, Harakat mini, is the run `v11_micro_q7`: 1,146,933 bytes, smaller than the 24 other systems on the scoreboard ([RESULTS.md](RESULTS.md#against-the-previous-harakat)). For a few hours on 30 December 2026 the smaller model stood here alone, under the name `harakat.bin`.
-- `engine/mark.mjs --mini` marks with Harakat mini. The site starts with Harakat mini and has a switch to Harakat; `?model=harakat` in the address starts with Harakat.
+- Harakat now comes in two sizes. `engine/harakat.bin`, Harakat, is the lab's run `v11_champ_q4g`: 2,516,161 bytes. It makes fewer mistakes than the previous Harakat (2,494,460 bytes) on six of the ten tests, and is level with it on the others. `engine/harakat-mini.bin`, Harakat Mini, is the run `v11_micro_q7`: 1,146,933 bytes, smaller than the 24 other systems on the scoreboard ([RESULTS.md](RESULTS.md#against-the-previous-harakat)). For a few hours on 30 December 2026 the smaller model stood here alone, under the name `harakat.bin`.
+- The lab's large model, from which both sizes learned, has a name: HarakatLab, 975 MB. It is not released. Its figures stand beside those of the two sizes in README.md, SCOREBOARD.md, RESULTS.md and on the site.
+- `engine/mark.mjs --mini` marks with Harakat Mini. The site starts with Harakat Mini and has a switch to Harakat; `?model=harakat` in the address starts with Harakat.
 - The site fetches the model while the page is still being read, and fonts no longer hold it up, so the first text is marked sooner.
 - `wasm/harakat.wasm` is built with relative paths, so that it comes out the same everywhere. The workflow builds it from its source and compares the bytes.
 - `engine/harakat.js` puts one empty sign in front of every line before the network reads it, as in most of its training. The first word of a line comes out better.

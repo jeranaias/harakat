@@ -1,6 +1,6 @@
 # Harakat WebAssembly (SIMD128) Forward Pass
 
-A dependency-free Rust crate compiled to `wasm32-unknown-unknown` with 128-bit WebAssembly SIMD (`+simd128`) that runs the same forward pass (`Net.probs(X)`) as `engine/harakat.js` on the same model files, `harakat.bin` (Harakat) and `harakat-mini.bin` (Harakat mini). Nothing is retrained or requantized.
+A dependency-free Rust crate compiled to `wasm32-unknown-unknown` with 128-bit WebAssembly SIMD (`+simd128`) that runs the same forward pass (`Net.probs(X)`) as `engine/harakat.js` on the same model files, `harakat.bin` (Harakat) and `harakat-mini.bin` (Harakat Mini). Nothing is retrained or requantized.
 
 ## Files
 
@@ -64,19 +64,19 @@ node wasm/bench.mjs harakat-mini.bin
 
 - Sources: `bench/fresh-2026/exam/fresh-2026.txt` (verified identical to `exam-v1.1/fresh-2026.txt` after stripping combining marks; `fresh-2026-any.txt` holds `form1/form2` answer alternatives so it is not fed as input) and all non-Quran sample texts extracted from `docs/index.html` (`religious-input` excluded). Lines where `mark(text, { details: true }).quran` is non-empty are skipped.
 - Result with Harakat (SHA-256 `e3a298943a7c8300…`), Node v25.1.0: 338 lines compared (3 skipped for Quran quotations), 80,166 characters, **0 differing characters**, largest difference of a probability `2.325e-6`. **PASS**.
-- Result with Harakat mini (SHA-256 `50943062b2d82357…`): the same lines, **0 differing characters**, largest difference `2.384e-6`. **PASS**.
+- Result with Harakat Mini (SHA-256 `50943062b2d82357…`): the same lines, **0 differing characters**, largest difference `2.384e-6`. **PASS**.
 
 ### Speed and Size (`node wasm/bench.mjs`)
 
 One core of an AMD Ryzen 9 9950X, Node v25.1.0, two runs each on a quiet machine, 49 lines (10,203 characters):
 
-| | Harakat, JavaScript | Harakat, WebAssembly | Harakat mini, JavaScript | Harakat mini, WebAssembly |
+| | Harakat, JavaScript | Harakat, WebAssembly | Harakat Mini, JavaScript | Harakat Mini, WebAssembly |
 |---|---|---|---|---|
 | characters a second | 517 | 5,175 to 5,199 | 424 to 427 | 4,189 to 4,203 |
 | a sentence of 148 characters (median) | 249 to 250 ms | 25.0 to 25.5 ms | 299 to 303 ms | 30.3 to 30.5 ms |
 | unpacking the model | 20 to 26 ms | 11 to 13 ms | 22 to 25 ms | 17 to 18 ms |
 
-WebAssembly is about ten times as fast. Harakat is the faster of the two although its file is larger; Harakat mini is for a small download. `harakat.wasm` has 71,508 bytes and serves both.
+WebAssembly is about ten times as fast. Harakat is the faster of the two although its file is larger; Harakat Mini is for a small download. `harakat.wasm` has 71,508 bytes and serves both.
 
 ## Floating-Point Differences vs `engine/harakat.js`
 

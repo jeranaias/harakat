@@ -62,6 +62,7 @@ OURS = list(check.MODELS)                                             # our two 
 US, MINI = (S[s] for s in OURS)
 RESULT = lambda f: json.loads((HERE / 'results' / f).read_text('utf-8'))
 LAB, LAB_MODELS, BEFORE = RESULT('lab.json'), RESULT('lab-models.json'), RESULT('harakat-c7nbq.json')   # what only the lab can count; its models that stay there; the previous Harakat
+BIG = LAB_MODELS['t4_super_ensemble']                                 # HarakatLab, the lab's large model, from which both sizes learned; it is not released
 times = lambda s: f"{float(f'{S[s]['bytes'] / US['bytes']:.2g}'):,.0f}"   # how many times the size of Harakat, to two digits
 P = json.loads(re.sub(r'\{times ([\w-]+)\}', lambda m: times(m[1]), (HERE / 'published.json').read_text('utf-8')))
 RUN = [s for s in S if s not in OURS and not S[s].get('stored')]      # the systems that we ran; of the others somebody published the output
@@ -107,7 +108,7 @@ def compare(row, new=False):
 
 
 BOTH = {row: compare(row) for row in ROWS}
-C, M = ({row: BOTH[row][own] for row in ROWS} for own in OURS)          # every system against Harakat; against Harakat mini
+C, M = ({row: BOTH[row][own] for row in ROWS} for own in OURS)          # every system against Harakat; against Harakat Mini
 AGAINST = dict(zip(OURS, (C, M)))
 NEW = {row: compare(row, new=True)['harakat'] for row in OLD}
 fair = lambda row, systems: [s for s in C[row] if s in systems and (s, ROWS[row][0]) not in SEEN]   # best first
@@ -125,12 +126,12 @@ def table(head, rows, right=''):
 
 
 def stand():
-    """the table for the README: every test, our two sizes, the best of the others"""
+    """the table for the README: every test, our two sizes and the lab's large model, the best of the others"""
     def best(row, systems):
         s = fair(row, systems)[0]; one, two = C[row][s][4], M[row][s][4]
-        return f'{name(s)} {C[row][s][0]:.1f}{MARK[one]}' + ('' if one == two else f' (Harakat mini:{MARK[two] or " behind"})')
-    rows = [[f'**{ROWS[r][3]}**', *(f'**{C[r][s][0]:.1f}**' for s in OURS), best(r, LITTLE), best(r, RUN), ROWS[r][4]] for r in ROWS]
-    return table(['Test', *(f'{name(s)} ({mb(s)} MB)' for s in OURS), 'Best other under 10 MB', 'Best other of any size', 'Kind of text'], rows, 'lrr')
+        return f'{name(s)}{" " if "-" in name(s) else "&nbsp;"}{C[row][s][0]:.1f}{MARK[one].replace(" ", "&nbsp;")}' + ('' if one == two else f' (Harakat Mini:{MARK[two] or " behind"})')
+    rows = [[f'**{ROWS[r][3]}**', *(f'**{C[r][s][0]:.1f}**' for s in OURS), f'{rate_of(BIG, r):.1f}', best(r, LITTLE), best(r, RUN), ROWS[r][4]] for r in ROWS]
+    return table(['Test', *(f'{name(s)} ({mb(s)}&nbsp;MB)' for s in OURS), f"{BIG['name']} ({size(BIG['bytes'])}&nbsp;MB, not&nbsp;released)", 'Best other under 10&nbsp;MB', 'Best other of any size', 'Kind of text'], rows, 'lrrr')
 
 
 def where(systems, rows, how=('ahead',)):
@@ -147,9 +148,9 @@ def short():
     say = lambda found: '; '.join(f'{name(s)} ({mb(s)} MB) is ahead of {name(own)} on {listed(tests_)}' for own in OURS for s, tests_ in found[own].items()) + '.'
     out = [f'- We ran {len(RUN)} other systems, every open one that we found and could run, on the same tests, and counted them with the same program.']
     near = min(RUN, key=lambda s: S[s]['bytes']); less = smaller('harakat')
-    if smaller('harakat-mini') or not less: raise SystemExit('one of the others is smaller than Harakat mini, or none is smaller than Harakat: write the line on size in short() again')
+    if smaller('harakat-mini') or not less: raise SystemExit('one of the others is smaller than Harakat Mini, or none is smaller than Harakat: write the line on size in short() again')
     good = not any(where(less, ROWS, ('ahead', 'level'))['harakat'])
-    out.append(f"- **Size:** Harakat mini is smaller than all of them. The next is {name(near)}, {mb(near)} MB, with {C['2026'][near][0]:.1f}% of the words of the 2026 test wrong against {C['2026']['harakat-mini'][0]:.1f}%. "
+    out.append(f"- **Size:** Harakat Mini is smaller than all of them. The next is {name(near)}, {mb(near)} MB, with {C['2026'][near][0]:.1f}% of the words of the 2026 test wrong against {C['2026']['harakat-mini'][0]:.1f}%. "
                f"{number(len(less)).capitalize()} of the {len(RUN)} are smaller than Harakat; " + ('not one of them is as accurate on any of the ten tests.' if good else say(where(less, ROWS, ('ahead', 'level')))))
     found, eight = where(LITTLE, MODERN, ('ahead', 'level')), number(len(MODERN))
     out.append(f'- **Under 10 MB:** {number(len(LITTLE))} systems. ' + (f'Both sizes are ahead of all of them on all {eight} tests that are not old books.' if not any(found.values()) else f'On the {eight} tests that are not old books: ' + say(found)))
@@ -157,10 +158,14 @@ def short():
     out.append(f'- **Of any size,** on the same {eight} tests: ' + ('none is ahead of either.' if not any(found.values()) else say(found))
                + ''.join(f" {name(s)} ({mb(s)} MB) has a lower figure on {said(r)}, {C[r][s][0]:.1f}% against {' and '.join(f'{C[r][own][0]:.1f}% of {name(own)}' for own, q, x in lower if (q, x) == (r, s))}, but that may be chance." for r, s in dict.fromkeys((r, s) for _, r, s in lower)))
     n = {own: [number(len(ahead(r, RUN, own=own))) for r in OLD] for own in OURS}
-    out.append('- **Old books:** here others do better than Harakat, ' + listed([f'{k} of them on {said(r)}' for k, r in zip(n['harakat'], OLD)]) + ('.' if n['harakat'] == n['harakat-mini'] else f"; better than Harakat mini, {listed(n['harakat-mini'])}."))
+    out.append('- **Old books:** here others do better than Harakat, ' + listed([f'{k} of them on {said(r)}' for k, r in zip(n['harakat'], OLD)]) + ('.' if n['harakat'] == n['harakat-mini'] else f"; better than Harakat Mini, {listed(n['harakat-mini'])}."))
     better = [r for r in ROWS if M[r]['harakat'][4] == 'ahead']
-    out.append(f'- **The two sizes:** Harakat makes fewer mistakes than Harakat mini on every test. On {number(len(better))} of the ten the difference is more than chance: {listed([said(r) for r in better])}.' if all(C[r]['harakat'][0] < C[r]['harakat-mini'][0] for r in ROWS) else
-               f'- **The two sizes:** Harakat makes fewer mistakes than Harakat mini on {listed([said(r) for r in better])}; on the others the difference may be chance.')
+    out.append(f'- **The two sizes:** Harakat makes fewer mistakes than Harakat Mini on every test. On {number(len(better))} of the ten the difference is more than chance: {listed([said(r) for r in better])}.' if all(C[r]['harakat'][0] < C[r]['harakat-mini'][0] for r in ROWS) else
+               f'- **The two sizes:** Harakat makes fewer mistakes than Harakat Mini on {listed([said(r) for r in better])}; on the others the difference may be chance.')
+    big = lambda r: f'{rate_of(BIG, r):.1f}%'
+    if big('2026') != f"{C['2026']['harakat'][0]:.1f}%" or any(rate_of(BIG, r) >= C[r]['harakat'][0] for r in OLD): raise SystemExit('the line on HarakatLab is no longer true: write it in short() again')
+    out.append(f"- **{BIG['name']}**, {size(BIG['bytes'])} MB, is the lab's large model; both sizes learned from it. On the 2026 test Harakat matches it, {big('2026')} each. On old books {BIG['name']} makes fewer mistakes: "
+               + ' and '.join(f"{big(r)} against {C[r]['harakat'][0]:.1f}% on {said(r)}" for r in OLD) + '. It is not released, so nobody can check its figures from outside.')
     return '\n'.join(out)
 
 
@@ -191,8 +196,8 @@ def who():
     names = list(dict.fromkeys(s for r in ROWS for s in ahead(r, RUN)))
     more = [(r, s) for r in ROWS for s in ahead(r, RUN, own='harakat-mini') if s not in ahead(r, RUN)]
     less = [(r, s) for r in ROWS for s in ahead(r, RUN) if s not in ahead(r, RUN, own='harakat-mini')]
-    if less: raise SystemExit(f'{less}: ahead of Harakat, but not of Harakat mini: write the last line of who() again')
-    mini = 'The same systems are ahead of Harakat mini on the same tests' + ('.' if not more else ', and also ' + listed([f'{name(s)}, on {said(r)} ({C[r][s][0]:.2f} against {C[r]["harakat-mini"][0]:.2f})' for r, s in more]) + '.')
+    if less: raise SystemExit(f'{less}: ahead of Harakat, but not of Harakat Mini: write the last line of who() again')
+    mini = 'The same systems are ahead of Harakat Mini on the same tests' + ('.' if not more else ', and also ' + listed([f'{name(s)}, on {said(r)} ({C[r][s][0]:.2f} against {C[r]["harakat-mini"][0]:.2f})' for r, s in more]) + '.')
     return (table(['Test', 'Ahead of Harakat', 'MB', 'Its words wrong, %', "Harakat's", 'Difference', '95% range'], rows, 'llrrrr') + '\n\n' + mini + '\n\n**Why they are ahead**\n\n'
             + '\n'.join(f"- **{name(s)}**: {P['systems'][s]['why']}. ([source]({P['systems'][s]['source']}))" for s in names))
 
@@ -213,7 +218,7 @@ def others():
         if x['words'] < two[0][0]:
             rows.append([x['name'], NAMES[x['test']], COUNTERS[x['count']][0], both(x['words'], x.get('letters')), *(both(w, l if x.get('letters') else None) for w, l in two), f"[{x['where']}]({x['source']})"])
             if x.get('why'): why[x['name']] = x['why']
-    return table(['System', 'Test', 'Counted with', 'Its words / letters wrong, %', "Harakat's", "Harakat mini's", 'From'], rows, 'lllrrr') + '\n\n**Why they are ahead**\n\n' + '\n'.join(f'- **{n}**: {w}.' for n, w in why.items())
+    return table(['System', 'Test', 'Counted with', 'Its words / letters wrong, %', "Harakat's", "Harakat Mini's", 'From'], rows, 'lllrrr') + '\n\n**Why they are ahead**\n\n' + '\n'.join(f'- **{n}**: {w}.' for n, w in why.items())
 
 
 def leagues():
@@ -230,7 +235,7 @@ def leagues():
             lines.append(['–' if seen else place, f'**{who}**' if s in OURS else who, size(S[s]['bytes']) if s and 'bytes' in S[s] else '', f'{w:.2f}', f'{l:.2f}' if l else '', source + (', has seen this text' if seen else '')])
             if s in OURS: at[s] = place
         program, what = COUNTERS[count]
-        out.append(f"<details>\n<summary><b>{NAMES[test]}, counted with {program}</b>: of {place}, Harakat is number {at['harakat']} and Harakat mini number {at['harakat-mini']}</summary>\n\n{program[0].upper() + program[1:]}: {what}.\n\n" + table(['', 'System', 'MB', 'Words wrong, %', 'Letters wrong, %', 'From'], lines, 'rlrrr') + '\n\n</details>')
+        out.append(f"<details>\n<summary><b>{NAMES[test]}, counted with {program}</b>: of {place}, Harakat is number {at['harakat']} and Harakat Mini number {at['harakat-mini']}</summary>\n\n{program[0].upper() + program[1:]}: {what}.\n\n" + table(['', 'System', 'MB', 'Words wrong, %', 'Letters wrong, %', 'From'], lines, 'rlrrr') + '\n\n</details>')
     return '\n\n'.join(out)
 
 
@@ -280,7 +285,7 @@ def against(new, old):
 def before():
     """our two models against the previous Harakat, on the same lines"""
     one, two = (against(S[s], BEFORE) for s in OURS); of = lambda rows, v: listed([r[1] for r in rows if r[5] == v]) or 'none'
-    return (table(['Test', f"Previous Harakat ({size(BEFORE['bytes'])} MB)", f"Harakat ({mb('harakat')} MB)", 'Difference (95% range)', '', f"Harakat mini ({mb('harakat-mini')} MB)", 'Difference (95% range)', ''],
+    return (table(['Test', f"Previous Harakat ({size(BEFORE['bytes'])} MB)", f"Harakat ({mb('harakat')} MB)", 'Difference (95% range)', '', f"Harakat Mini ({mb('harakat-mini')} MB)", 'Difference (95% range)', ''],
                   [[a[0], f'{a[2]:.2f}', f'{a[3]:.2f}', a[4], a[5], f'{b[3]:.2f}', b[4], b[5]] for a, b in zip(one, two)], 'lrrrlrr')
             + ''.join(f"\n\n{name(s)} is better on {of(rows, 'better')}; worse on {of(rows, 'worse')}. On the others the difference may be chance." for s, rows in zip(OURS, (one, two))))
 
@@ -288,26 +293,26 @@ def before():
 def sizes():
     """our two models against each other"""
     rows = against(US, MINI)
-    return table(['Test', f"Harakat mini ({mb('harakat-mini')} MB)", f"Harakat ({mb('harakat')} MB)", 'Difference (95% range)', ''], [[r[0], f'{r[2]:.2f}', f'{r[3]:.2f}', r[4], r[5]] for r in rows], 'lrrr')
+    return table(['Test', f"Harakat Mini ({mb('harakat-mini')} MB)", f"Harakat ({mb('harakat')} MB)", 'Difference (95% range)', ''], [[r[0], f'{r[2]:.2f}', f'{r[3]:.2f}', r[4], r[5]] for r in rows], 'lrrr')
 
 
 def kinds():
     """Wild2MaxDiacs by kind of writing"""
     K = {'Chatbot': 'Chatbot', 'Children': "Children's books", 'News': 'News', 'Novels': 'Novels', 'Poetry': 'Poetry', 'UN': 'UN'}
-    rows = [(who, counts['tests']['wild2max']) for who, counts in (*((f'**{name(s)}**', S[s]) for s in OURS), ("Harakat's teacher (not released)", LAB_MODELS['t4nb_soup']), (name('rawi-ensemble'), S['rawi-ensemble']))]
+    rows = [(who, counts['tests']['wild2max']) for who, counts in (*((f'**{name(s)}**', S[s]) for s in OURS), (f"{BIG['name']} (not released)", BIG), (name('rawi-ensemble'), S['rawi-ensemble']))]
     return table(['% of words wrong', *K.values(), 'All'], [[who, *(f"{check.rate(r['kinds'][k]['reader']):.1f}" for k in K), f"{check.rate(r['reader']):.1f}"] for who, r in rows], 'l' + 'r' * 7)
 
 
 def lab():
     """the lab's models that are not released: their counts, for reference"""
-    rows = [[f'**{name(s)}**', mb(s), *(f'**{rate_of(S[s], r):.2f}**' for r in ROWS)] for s in OURS] + [[x['name'], size(x['bytes']), *(f'{rate_of(x, r):.2f}' for r in ROWS)] for x in LAB_MODELS.values()]
-    one, two = LAB_MODELS['t4nb_soup'], LAB_MODELS['t4_super_ensemble']; more = []
+    rows = [[f'**{name(s)}**', mb(s), *(f'**{rate_of(S[s], r):.2f}**' for r in ROWS)] for s in OURS] + [[x['name'], size(x['bytes']), *(f'{rate_of(x, r):.2f}' for r in ROWS)] for x in (BIG, *(LAB_MODELS[m] for m in ('t4nb_soup', 'v11_full_q7', 'v10_sub1mb_q7')))]
+    more = []
     for test, count in LEAGUES:
         if count not in ('qcri', 'camel', 'sadeed', 'fadel'): continue
         best = min([(check.rate(S[s]['tests'][test][count]), name(s)) for s in RUN if (s, test) not in SEEN] + [(x['words'], x['name']) for x in P['published'] if (x['test'], x['count']) == (test, count)])
-        more.append([NAMES[test], COUNTERS[count][0], *(f"{check.rate(m['tests'][test][count]):.2f}" for m in (US, MINI, one, two)), f'{best[0]:.2f}, {best[1]}'])
+        more.append([NAMES[test], COUNTERS[count][0], *(f"{check.rate(m['tests'][test][count]):.2f}" for m in (US, MINI, BIG, LAB_MODELS['t4nb_soup'])), f'{best[0]:.2f}, {best[1]}'])
     return (table(['Model', 'MB', *(x[2] for x in ROWS.values())], rows, 'l' + 'r' * 11) + "\n\nCounted with other people's programs, beside the best figure of anybody else, published or run by us (% of words wrong):\n\n"
-            + table(['Test', 'Counted with', 'Harakat', 'Harakat mini', 'The teacher', 'Two teachers', 'Best of the others'], more, 'llrrrr'))
+            + table(['Test', 'Counted with', 'Harakat', 'Harakat Mini', BIG['name'], 'One of its networks', 'Best of the others'], more, 'llrrrr'))
 
 
 def without(row, own='harakat'):
@@ -365,9 +370,9 @@ def claims():
     return [
         ('The two models are one file each: ' + '; '.join(f"{name(s)}, `{x['file']}`, {x['bytes']:,} bytes, SHA-256 `{x['sha256']}`" for s, x in zip(OURS, f)) + '. Every count here was made with them.', [check.files(s)[0] for s in OURS] == f),
         ('The engine has no dependencies: it imports nothing but its own files.', not foreign()),
-        (f"Harakat mini is smaller than every one of the {len(RUN)} other systems. (The next, {name(near)}, has {S[near]['bytes']:,} bytes.)", not smaller('harakat-mini')),
+        (f"Harakat Mini is smaller than every one of the {len(RUN)} other systems. (The next, {name(near)}, has {S[near]['bytes']:,} bytes.)", not smaller('harakat-mini')),
         (f'No system that is smaller than Harakat is as accurate, on any of the ten tests. ({number(len(less)).capitalize()} are smaller.)', not any(ahead(r, less, ('ahead', 'level')) for r in ROWS)),
-        (f'No system under 10 MB is ahead of Harakat, or of Harakat mini, on any of the eight tests that are not old books. ({len(LITTLE)} are under 10 MB.)', either(MODERN, LITTLE, ('ahead',))),
+        (f'No system under 10 MB is ahead of Harakat, or of Harakat Mini, on any of the eight tests that are not old books. ({len(LITTLE)} are under 10 MB.)', either(MODERN, LITTLE, ('ahead',))),
         (f"Counted with other people's programs, on every test that is not old books, both get fewer words wrong than every other system under 10 MB. ({len(leads) // 2} counts, with the programs of QCRI, CAMeL Lab, Sadeed, CATT and text2tashkeel; on SadeedDiac-25 the count is of its modern part and its {OVERLAP['sadeed-25']['lines'] - ROWS['sadeed-modern'][1][1]} lines of news. The smallest lead is {lead:.2f} points, of {name(own)} over {name(close)} on {NAMES[where_]}; so small a lead may be chance.)", lead > 0),
         (f'On the 2026 test both are ahead of every system that we ran, of any size. ({len(RUN)} systems, the largest {max(S[s]["bytes"] for s in RUN) / 1e9:.1f} GB.)', either(['2026'], RUN, ('ahead', 'level'))),
         ('So they are on Wild2MaxDiacs, with its six kinds of writing.', either(['wild2max'], RUN, ('ahead', 'level'))),
@@ -386,41 +391,44 @@ def foreign():
 
 
 LABELS = {   # system: (what the picture calls it, its place beside the dot: x, y, anchor)
-    'harakat': ('Harakat', 12, 8, 'start'), 'harakat-mini': ('mini', 0, -13, 'middle'), 'barq': ('BARQ', 11, 4, 'start'), 'nutq': ('Nutq', 11, 9, 'start'), 'ichkil': ('ichkil', 11, 0, 'start'), 'hat-803m': ('HAT-803M', 0, -13, 'middle'),
-    'rawi-fasih-int8': ('Fasih', -11, 0, 'end'), 'rawi-ensemble': ('Rawi', 11, 1, 'start'), 'tashkeel-v3': ('Tashkeel-v3', 0, -13, 'middle'), 'catt-ed': ('CATT', 11, 6, 'start'), 'mishkala': ('Mishkala', 11, 4, 'start'),
+    'harakat': ('Harakat', 12, 8, 'start'), 'harakat-mini': ('Harakat Mini', -8, -14, 'middle'), 'barq': ('BARQ', 11, 4, 'start'), 'nutq': ('Nutq', 11, 9, 'start'), 'ichkil': ('ichkil', 11, 0, 'start'), 'hat-803m': ('HAT-803M', 0, -13, 'middle'),
+    'rawi-fasih-int8': ('Fasih', 11, 1, 'start'), 'rawi-ensemble': ('Rawi', 11, 1, 'start'), 'tashkeel-v3': ('Tashkeel-v3', 0, -13, 'middle'), 'catt-ed': ('CATT', 11, 6, 'start'), 'mishkala': ('Mishkala', 11, 4, 'start'),
     'libtashkeel': ('libtashkeel', 11, 4, 'start'), 'tashkeel-nano-1p1m': ('Nano', 11, 1, 'start'), 'tashkeel-kitab': ('Tashkeel Kitab', 0, -13, 'middle'), 'abdelsattar-bigru-small': ('Abdelsattar', 0, 22, 'middle'),
     'arabic-diacritizer': ('arabic-diacritizer', 11, 4, 'start'), 'horse-tashkeel': ('Horse', 11, 4, 'start'), 'shakkala-int8': ('Shakkala', 11, 4, 'start'),
 }
 
 
 def picture(dark):
-    """size against mistakes on the 2026 test, one dot a system"""
+    """size against mistakes on the 2026 test, one dot a system; an open ring for the model that is not released"""
     text, soft, line, dot, own, ground = ('#f1f5f9', '#94a3b8', '#334155', '#94a3b8', '#38bdf8', '#0f172a') if dark else ('#0f172a', '#475569', '#e2e8f0', '#64748b', '#0284c7', '#ffffff')
-    x = lambda b: 64 + (np.log10(b / 1e6) + 0.1) * 230
-    y = lambda rate: 442 - rate * 7.2
+    x = lambda b: 64 + (np.log10(b / 1e6) + 0.2) * 222
+    y = lambda rate: 502 - rate * 8.4
     points = RUN + OURS
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="Size against mistakes, for Harakat, Harakat mini and {len(RUN)} other systems: Harakat makes the fewest mistakes, Harakat mini is the smallest" font-family="system-ui, -apple-system, \'Segoe UI\', sans-serif" font-size="13">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" role="img" aria-label="Size against mistakes, for Harakat, Harakat Mini, {BIG['name']} and {len(RUN)} other systems: Harakat makes the fewest mistakes, Harakat Mini is the smallest" font-family="system-ui, -apple-system, \'Segoe UI\', sans-serif" font-size="13">',
            '<title>Size against mistakes on the 2026 test</title>',
-           '<desc>' + '; '.join(f"{name(s).replace('&', 'and')}: {size(S[s]['bytes'])} MB, {C['2026'][s][0]:.1f}%" for s in sorted(points, key=lambda s: C['2026'][s][0])) + '</desc>',
-           f'<rect x="0.5" y="0.5" width="879" height="499" rx="12" fill="{ground}" stroke="{line}"/>',
+           '<desc>' + '; '.join(f"{name(s).replace('&', 'and')}: {size(S[s]['bytes'])} MB, {C['2026'][s][0]:.1f}%" for s in sorted(points, key=lambda s: C['2026'][s][0])) + f"; {BIG['name']}, not released: {size(BIG['bytes'])} MB, {rate_of(BIG, '2026'):.1f}%</desc>",
+           f'<rect x="0.5" y="0.5" width="879" height="559" rx="12" fill="{ground}" stroke="{line}"/>',
            f'<text x="24" y="34" fill="{text}" font-size="16" font-weight="600">Words with a wrong mark, %, on the 2026 test</text>', f'<text x="24" y="54" fill="{soft}">Lower is better. Smaller is further left.</text>']
     for r in range(0, 51, 10): out.append(f'<line x1="64" x2="856" y1="{y(r):.1f}" y2="{y(r):.1f}" stroke="{line}"/><text x="54" y="{y(r) + 4:.1f}" fill="{soft}" text-anchor="end">{r}</text>')
-    for b, word in ((1e6, '1 MB'), (1e7, '10 MB'), (1e8, '100 MB'), (1e9, '1 GB')): out.append(f'<text x="{x(b):.1f}" y="464" fill="{soft}" text-anchor="middle">{word}</text>')
-    out.append(f'<text x="460" y="486" fill="{soft}" text-anchor="middle">Size of all the files a system needs (each step is ten times larger)</text>')
+    for b, word in ((1e6, '1 MB'), (1e7, '10 MB'), (1e8, '100 MB'), (1e9, '1 GB')): out.append(f'<text x="{x(b):.1f}" y="524" fill="{soft}" text-anchor="middle">{word}</text>')
+    out.append(f'<text x="460" y="546" fill="{soft}" text-anchor="middle">Size of all the files a system needs (each step is ten times larger)</text>')
     for s in points:
         ours = s in OURS; px, py = x(S[s]['bytes']), y(C['2026'][s][0])
         out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{8 if ours else 5}" fill="{own if ours else dot}" stroke="{ground}" stroke-width="2"/>')
         if s in LABELS:
             word, dx, dy, anchor = LABELS[s]
             out.append(f'<text x="{px + dx:.1f}" y="{py + dy:.1f}" text-anchor="{anchor}" fill="{text if ours else soft}" stroke="{ground}" stroke-width="4" paint-order="stroke"' + (' font-size="15" font-weight="700"' if ours else '') + f'>{word}' + (f" {C['2026'][s][0]:.1f}%" if ours else '') + '</text>')
+    px, py = x(BIG['bytes']), y(rate_of(BIG, '2026'))
+    out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" fill="{ground}" stroke="{own}" stroke-width="3"/><text x="{px - 15:.1f}" y="{py + 3:.1f}" text-anchor="end" fill="{text}" font-size="15" font-weight="700">{BIG["name"]} {rate_of(BIG, "2026"):.1f}%</text>'
+               f'<text x="{px - 15:.1f}" y="{py + 20:.1f}" text-anchor="end" fill="{soft}">{size(BIG["bytes"])} MB, not released</text>')
     return '\n'.join(out) + '\n</svg>\n'
 
 
 def chart():
     """the picture on the README"""
     if min(OURS + RUN, key=lambda s: C['2026'][s][0]) != 'harakat' or smaller('harakat-mini'): raise SystemExit('the words under the picture are no longer true: write chart() again')
-    return (f'<p align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/size-dark.svg">\n    <img alt="Chart: size against mistakes on the 2026 test, for Harakat, Harakat mini and {len(RUN)} other systems. Harakat makes the fewest mistakes, '
-            f'{C["2026"]["harakat"][0]:.1f}% of the words; Harakat mini, {C["2026"]["harakat-mini"][0]:.1f}%, is the smallest of all. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">\n  </picture>\n</p>')
+    return (f'<p align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/size-dark.svg">\n    <img alt="Chart: size against mistakes on the 2026 test, for Harakat, Harakat Mini, {BIG['name']} and {len(RUN)} other systems. Harakat makes the fewest mistakes, '
+            f'{C["2026"]["harakat"][0]:.1f}% of the words; Harakat Mini, {C["2026"]["harakat-mini"][0]:.1f}%, is the smallest of all. {BIG["name"]}, the lab\'s large model, {size(BIG["bytes"])} MB and not released, gets {rate_of(BIG, "2026"):.1f}% wrong. The numbers are in SCOREBOARD.md." src="docs/readme/size-light.svg" width="880">\n  </picture>\n</p>')
 
 
 RIVAL = 'barq'                                                        # the other system on the demo page
@@ -440,10 +448,10 @@ def values(own):
 
 def site(html):
     """the demo page with the numbers that the counts give, in every element with data-is="TEST SYSTEM\""""
-    rate = lambda test, s: f"{C[test][s][0] if test in C else check.rate(S[s]['tests'][test]['reader']):.1f}%"
+    rate = lambda test, s: f"{rate_of(BIG, test) if s == 'harakat-lab' else C[test][s][0] if test in C else check.rate(S[s]['tests'][test]['reader']):.1f}%"
     best = fair('2026', RUN)[0]
     other = {'others': str(len(RUN)), 'beaten': f"{min(len(ahead('2026', RUN, ('behind',), s)) for s in OURS)} / {len(RUN)}", 'next': rate('2026', best), 'next name': name(best), 'next size': f"{S[best]['bytes'] / 1e9:.1f}",
-             **{f'bytes {s}': f"{S[s]['bytes']:,}" for s in (*OURS, RIVAL)}, **{f'mb {s}': mb(s) for s in (*OURS, RIVAL)}, **{f'times {s}': times(s) for s in RUN},
+             **{f'bytes {s}': f"{S[s]['bytes']:,}" for s in (*OURS, RIVAL)}, **{f'mb {s}': mb(s) for s in (*OURS, RIVAL)}, 'mb harakat-lab': size(BIG['bytes']), **{f'times {s}': times(s) for s in RUN},
              **{f'read {r}': f'{touched_lines(r):,}' for r in APART}, 'read others': str(sum(touched_lines(r) for r in APART if r not in ('2026', 'wild2max', 'fadel'))), **{f'without {r} {s}': f'{without(r, s)[1]:.1f}%' for r in APART for s in OURS},
              'bytes wasm': f"{len(raw('docs/harakat.wasm')):,}", **{f'values {s}': f'{values(s) / 1e6:.2f}' for s in OURS}, **{f'bits {s}': f"{8 * S[s]['bytes'] / values(s):.0f}" for s in OURS}}
     def put(m):
@@ -458,10 +466,10 @@ def facts():
     sha = {s: S[s]['files'][0]['sha256'] for s in OURS}; n = {s: S[s]['bytes'] for s in OURS}; wasm, quran = (len(raw(f)) for f in ('wasm/harakat.wasm', 'docs/quran-simple.txt'))
     big, mini = mb('harakat'), mb('harakat-mini')
     return {
-        'README.md': [('<b>Harakat</b>, ', big, '&nbsp;MB'), ('<b>Harakat mini</b>, ', mini, '&nbsp;MB'), ('than all ', len(RUN), ' other systems'), ('| the model Harakat, ', big, ' MB'), ('| the model Harakat mini, ', mini, ' MB'), ('alt="Models: ', big, ' MB and'), (f'alt="Models: {big} MB and ', mini, ' MB"'), ('badge/models-', big, '%20MB'), (f'badge/models-{big}%20MB%20%2F%20', mini, '%20MB')],
-        'CLAIMS.md': [('Harakat mini is smaller than the ', len(RUN), ' other systems on the scoreboard')],
+        'README.md': [('<b>Harakat</b>, ', big, '&nbsp;MB'), ('<b>Harakat Mini</b>, ', mini, '&nbsp;MB'), ('than all ', len(RUN), ' other systems'), ('| the model Harakat, ', big, ' MB'), ('| the model Harakat Mini, ', mini, ' MB'), ('alt="Models: ', big, ' MB and'), (f'alt="Models: {big} MB and ', mini, ' MB"'), ('badge/models-', big, '%20MB'), (f'badge/models-{big}%20MB%20%2F%20', mini, '%20MB')],
+        'CLAIMS.md': [('Harakat Mini is smaller than the ', len(RUN), ' other systems on the scoreboard')],
         'RESULTS.md': [('`engine/harakat.bin` (', f"{n['harakat']:,}", ' bytes'), ('SHA-256 `', sha['harakat'], '`; the lab\'s run `v11_champ_q4g`'), ('`engine/harakat-mini.bin` (', f"{n['harakat-mini']:,}", ' bytes'), ('SHA-256 `', sha['harakat-mini'], '`; the lab\'s run `v11_micro_q7`')],
-        'wasm/README.md': [('`harakat.wasm`: the program (', f'{wasm:,}', ' bytes'), ('Harakat (SHA-256 `', sha['harakat'][:16], '…`)'), ('Harakat mini (SHA-256 `', sha['harakat-mini'][:16], '…`)')],
+        'wasm/README.md': [('`harakat.wasm`: the program (', f'{wasm:,}', ' bytes'), ('Harakat (SHA-256 `', sha['harakat'][:16], '…`)'), ('Harakat Mini (SHA-256 `', sha['harakat-mini'][:16], '…`)')],
         'docs/index.html': [('Two sizes, ', big, ' MB and'), (f'Two sizes, {big} MB and ', mini, ' MB.'), ("{ 'harakat-mini': ", n['harakat-mini'], ', harakat: '), (f"{{ 'harakat-mini': {n['harakat-mini']}, harakat: ", n['harakat'], ' };'), ('const REST = ', quran, ' + (forceJs'), ('(forceJs ? 0 : ', wasm, ');')],
     }
 

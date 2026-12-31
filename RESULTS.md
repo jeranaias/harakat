@@ -8,20 +8,20 @@ Praise be to Allah, Lord of all worlds, and prayers and peace be upon our Prophe
 
 # Results and method
 
-Harakat is a prototype, in two sizes: Harakat (2.52 MB) and Harakat mini (1.15 MB). How they stand against every other system is in [SCOREBOARD.md](SCOREBOARD.md), and how to check that is in [CLAIMS.md](CLAIMS.md). This file holds the lab's own measurements: for every test, what kind of text it is, its licence and whether it may be republished, what the lab's review of it found, and the numbers. Every number comes from a file in [bench/results/](bench/results/) or [bench/scores/](bench/scores/), named beside it. The two models were measured on 30 December 2026; the logs of the earlier models are a day older.
+Harakat is a prototype, in two sizes: Harakat (2.52 MB) and Harakat Mini (1.15 MB). How they stand against every other system is in [SCOREBOARD.md](SCOREBOARD.md), and how to check that is in [CLAIMS.md](CLAIMS.md). This file holds the lab's own measurements: for every test, what kind of text it is, its licence and whether it may be republished, what the lab's review of it found, and the numbers. Every number comes from a file in [bench/results/](bench/results/) or [bench/scores/](bench/scores/), named beside it. The two models were measured on 30 December 2026; the logs of the earlier models are a day older.
 
-Anyone can mark and count the public tests again: [bench/check.py](bench/check.py) does it for Harakat and Harakat mini, [bench/rivals.py](bench/rivals.py) for the others. `python bench/scoreboard.py --check` compares the tables on this page with those counts.
+Anyone can mark and count the public tests again: [bench/check.py](bench/check.py) does it for Harakat and Harakat Mini, [bench/rivals.py](bench/rivals.py) for the others. `python bench/scoreboard.py --check` compares the tables on this page with those counts.
 
 ## What was measured
 
-**The two models.** Harakat is `engine/harakat.bin` (2,516,161 bytes, SHA-256 `e3a298943a7c8300d9f8c27adbc535155c47f31323dc48df426f7c10268d843f`; the lab's run `v11_champ_q4g`). Harakat mini is `engine/harakat-mini.bin` (1,146,933 bytes, SHA-256 `50943062b2d823571bf14176a66d18e16b12a177dbe7e0d767acf16cbb9ac508`; the lab's run `v11_micro_q7`). `engine/harakat.js` (and `wasm/harakat.wasm`) ran both with the default options: the rules where words meet and the guard against marks Arabic never writes. The Quran lookup was off; no test here measures it (last section). The JavaScript engine and the WebAssembly one were both run on every public test and give the same counts (`python bench/check.py --all`, and the same with `--wasm`).
+**The two models.** Harakat is `engine/harakat.bin` (2,516,161 bytes, SHA-256 `e3a298943a7c8300d9f8c27adbc535155c47f31323dc48df426f7c10268d843f`; the lab's run `v11_champ_q4g`). Harakat Mini is `engine/harakat-mini.bin` (1,146,933 bytes, SHA-256 `50943062b2d823571bf14176a66d18e16b12a177dbe7e0d767acf16cbb9ac508`; the lab's run `v11_micro_q7`). `engine/harakat.js` (and `wasm/harakat.wasm`) ran both with the default options: the rules where words meet and the guard against marks Arabic never writes. The Quran lookup was off; no test here measures it (last section). The JavaScript engine and the WebAssembly one were both run on every public test and give the same counts (`python bench/check.py --all`, and the same with `--wasm`).
 
 **The networks.** Both read a line letter by letter, 256 numbers wide, with four attention heads in each layer and a small table that looks at 7 neighbouring letters.
 
 - **Harakat** has six layers and 4.86 million stored values. Each is one of 15 levels and takes half a byte.
-- **Harakat mini** has eight layers, but the large tables of the first four are used a second time by the last four; only small tables are a layer's own. That makes 2.86 million stored values. Each is one of seven levels, and 14 of them fit in 5 bytes.
+- **Harakat Mini** has eight layers, but the large tables of the first four are used a second time by the last four; only small tables are a layer's own. That makes 2.86 million stored values. Each is one of seven levels, and 14 of them fit in 5 bytes.
 
-**How they were trained.** They learned to write what larger networks, their teachers, write. The teachers are two networks of the lab, 487 MB each, built on CAMeLBERT-Mix (Apache-2.0), and they marked 13.3 million pieces of text, 312 million words (*Training text and the tests*, below). Both models read this same text. Training started from the full-precision weights behind the previous Harakat and read 1.6 billion letters in that network's shape. From there Harakat read another 0.7 billion letters with its values held to the 15 levels. For Harakat mini the network was cut down to the smaller shape, read 3 billion letters, and then 1.1 billion with its values held to the seven levels. The lab also made a line begin in training as it does in the engine. The first word of a line gained most: on the 2026 test the previous Harakat got 9.7% of the first words wrong, Harakat gets 5.8% and Harakat mini 3.3%; on WikiNews 2024 the three get 9.7%, 5.2% and 4.0% (every writing).
+**How they were trained.** They learned to write what HarakatLab writes, the lab's large model, which is not released. HarakatLab is two networks of 487 MB each, built on CAMeLBERT-Mix (Apache-2.0), that answer together. It marked 13.3 million pieces of text, 312 million words (*Training text and the tests*, below). Both models read this same text. Training started from the full-precision weights behind the previous Harakat and read 1.6 billion letters in that network's shape. From there Harakat read another 0.7 billion letters with its values held to the 15 levels. For Harakat Mini the network was cut down to the smaller shape, read 3 billion letters, and then 1.1 billion with its values held to the seven levels. The lab also made a line begin in training as it does in the engine. The first word of a line gained most: on the 2026 test the previous Harakat got 9.7% of the first words wrong, Harakat gets 5.8% and Harakat Mini 3.3%; on WikiNews 2024 the three get 9.7%, 5.2% and 4.0% (every writing).
 
 **The empty sign before a line.** (Measured on the previous Harakat, `c7nbq`.) In training, a line's first word mostly comes after the empty sign that separates one piece of text from the next. The engine now puts that sign in front of every line it marks, and drops it from the output. The change was chosen on the development tests alone, by a rule written before any of its results were seen: fewer words wrong over all of them, with the 95% range of the difference below zero; no test worse by more than 0.1 point; better first words on PADT, CATT, SadeedDiac-25 modern and WikiNews 2024; and the engine with the change writing what the lab's Python code writes with the same change. All four held (`first-word-c7nbq.txt`). Over the development tests, 6.694% of words were wrong without the sign and 6.612% with it: a difference of −0.081 points, 95% range −0.115 to −0.049. (The rule also counted ClArTTS; with it, −0.082 and −0.115 to −0.048.) First words went from 9.6% wrong to 8.8% on PADT, from 8.9% to 8.1% on CATT, from 12.8% to 11.7% on SadeedDiac-25 modern and from 13.8% to 11.5% on WikiNews 2024. On 600 random lines, the engine and the Python code differed in 0 words. The 2026 test was then run once with the change. The same model without it is `js-c7nbq+j` in the logs.
 
@@ -44,10 +44,10 @@ Other systems appear in some logs; see *Names in the logs* at the end.
 
 ## All numbers
 
-Harakat, Harakat mini and rawi-ensemble, % wrong. "No endings" is the share of words wrong when the last letter of every word is left out. The table is made from [lab.json](bench/results/lab.json), and what bench/scores/ also holds is checked against it. The last four rows and the numbers without endings are the lab's own counts; rawi's are from the logs `exam-c7nbq.txt`, `exam-fresh-2026v11-c7nbq.txt` and `varied-c7nbq.txt`.
+Harakat, Harakat Mini and rawi-ensemble, % wrong. "No endings" is the share of words wrong when the last letter of every word is left out. The table is made from [lab.json](bench/results/lab.json), and what bench/scores/ also holds is checked against it. The last four rows and the numbers without endings are the lab's own counts; rawi's are from the logs `exam-c7nbq.txt`, `exam-fresh-2026v11-c7nbq.txt` and `varied-c7nbq.txt`.
 
 <!-- table: numbers -->
-| Test | Words, Harakat | Words, Harakat mini | Words, Rawi ensemble | No endings, Harakat | No endings, Harakat mini | No endings, Rawi ensemble | Letters, Harakat | Letters, Harakat mini | Letters, Rawi ensemble |
+| Test | Words, Harakat | Words, Harakat Mini | Words, Rawi ensemble | No endings, Harakat | No endings, Harakat Mini | No endings, Rawi ensemble | Letters, Harakat | Letters, Harakat Mini | Letters, Rawi ensemble |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: |
 | 2026 test, key v1.0, every writing | 3.8 | 4.1 | 9.0 | 2.6 | 2.7 | 5.0 | 1.21 | 1.31 | 2.82 |
 | 2026 test, key v1.0, first writing | 6.1 | 6.4 | 10.7 | 3.2 | 3.2 | 5.8 | 1.92 | 2.00 | 3.37 |
@@ -70,12 +70,12 @@ Harakat, Harakat mini and rawi-ensemble, % wrong. "No endings" is the share of w
 
 Leaving out the endings narrows the gap to rawi-ensemble on every test, but closes it on none.
 
-## Harakat against Harakat mini
+## Harakat against Harakat Mini
 
 What the 1.4 MB between them buy. Every accepted writing counts. The ranges come from drawing the lines of a test 2,000 times with replacement; "level" means that the difference may be chance.
 
 <!-- table: sizes -->
-| Test | Harakat mini (1.15 MB) | Harakat (2.52 MB) | Difference (95% range) |  |
+| Test | Harakat Mini (1.15 MB) | Harakat (2.52 MB) | Difference (95% range) |  |
 | --- | --: | --: | --: | --- |
 | 2026 test | 4.13 | 3.76 | −0.38 (−0.67 to −0.08) | better |
 | 2026 test, key v1.1 | 3.72 | 3.32 | −0.40 (−0.70 to −0.11) | better |
@@ -95,7 +95,7 @@ What the 1.4 MB between them buy. Every accepted writing counts. The ranges come
 The same comparison with `c7nbq`, the 2.49 MB model that stood here until 30 December 2026.
 
 <!-- table: before -->
-| Test | Previous Harakat (2.49 MB) | Harakat (2.52 MB) | Difference (95% range) |  | Harakat mini (1.15 MB) | Difference (95% range) |  |
+| Test | Previous Harakat (2.49 MB) | Harakat (2.52 MB) | Difference (95% range) |  | Harakat Mini (1.15 MB) | Difference (95% range) |  |
 | --- | --: | --: | --: | --- | --: | --: | --- |
 | 2026 test | 4.30 | 3.76 | −0.54 (−0.84 to −0.27) | better | 4.13 | −0.17 (−0.49 to +0.15) | level |
 | 2026 test, key v1.1 | 3.85 | 3.32 | −0.53 (−0.82 to −0.27) | better | 3.72 | −0.14 (−0.45 to +0.19) | level |
@@ -111,10 +111,10 @@ The same comparison with `c7nbq`, the 2.49 MB model that stood here until 30 Dec
 
 Harakat is better on the 2026 test, the 2026 test with key v1.1, WikiNews 2024, WikiNews 2014, WikiNewsMax, PADT and the modern part of SadeedDiac-25; worse on none. On the others the difference may be chance.
 
-Harakat mini is better on WikiNews 2024, PADT and the modern part of SadeedDiac-25; worse on the classical part of SadeedDiac-25 and Fadel's test. On the others the difference may be chance.
+Harakat Mini is better on WikiNews 2024, PADT and the modern part of SadeedDiac-25; worse on the classical part of SadeedDiac-25 and Fadel's test. On the others the difference may be chance.
 <!-- end -->
 
-The lab's larger networks, the teachers among them, stand in [SCOREBOARD.md](SCOREBOARD.md#the-labs-models-that-are-not-released).
+HarakatLab and the lab's other models that are not released stand in [SCOREBOARD.md](SCOREBOARD.md#the-labs-models-that-are-not-released).
 
 ## The 2026 test
 
@@ -130,7 +130,7 @@ The lab's larger networks, the teachers among them, stand in [SCOREBOARD.md](SCO
 
 Both keys are reported. The review covered only the places where those three systems differed from the key, so a system that writes like them gains more from v1.1 than one that does not. The two models in `engine/` came after the review and were not part of it.
 
-**How often the lab has looked at it.** On 29 December 2026 the lab ran its earlier models on this test, and on the 30th eight more: three small networks and two teachers at 11:36 UTC, then three small networks from 13:39 on, Harakat and Harakat mini among them. The second round was planned after the results of the first were known, on this test as on the others. No test decided when the training stopped or which weights were kept. Of the three, the smallest became Harakat mini and the largest Harakat, when the counts of all three were known; the one in between stands in [SCOREBOARD.md](SCOREBOARD.md#the-labs-models-that-are-not-released). So the two models have never read this test, but their makers had seen how their predecessors did on it.
+**How often the lab has looked at it.** On 29 December 2026 the lab ran its earlier models on this test, and on the 30th eight more: three small networks, HarakatLab and one of its two networks alone at 11:36 UTC, then three small networks from 13:39 on, Harakat and Harakat Mini among them. The second round was planned after the results of the first were known, on this test as on the others. No test decided when the training stopped or which weights were kept. Of the three, the smallest became Harakat Mini and the largest Harakat, when the counts of all three were known; the one in between stands in [SCOREBOARD.md](SCOREBOARD.md#the-labs-models-that-are-not-released). So the two models have never read this test, but their makers had seen how their predecessors did on it.
 
 **Review verdict.** None: the review that made key v1.1 takes its place.
 
@@ -158,8 +158,8 @@ Both keys are reported. The review covered only the places where those three sys
 | % of words wrong | Chatbot | Children's books | News | Novels | Poetry | UN | All |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | **Harakat** | 7.0 | 4.6 | 8.4 | 10.8 | 18.0 | 13.0 | 10.3 |
-| **Harakat mini** | 8.6 | 5.8 | 10.0 | 10.0 | 19.0 | 12.6 | 11.0 |
-| Harakat's teacher (not released) | 4.8 | 4.2 | 11.0 | 7.6 | 18.4 | 12.6 | 9.8 |
+| **Harakat Mini** | 8.6 | 5.8 | 10.0 | 10.0 | 19.0 | 12.6 | 11.0 |
+| HarakatLab (not released) | 5.4 | 3.8 | 10.0 | 8.2 | 18.8 | 13.2 | 9.9 |
 | Rawi ensemble | 16.0 | 16.8 | 17.8 | 27.6 | 35.6 | 31.8 | 24.3 |
 <!-- end -->
 
@@ -175,7 +175,7 @@ Both keys are reported. The review covered only the places where those three sys
 
 **SadeedDiac-25** (Misraj AI; arXiv 2504.21635; Hugging Face `Misraj/SadeedDiac-25`). The modern part is 454 paragraphs of web articles, first marked by a language model and then corrected by two experts; about 2% of its words are noise. The classical part is 600 paragraphs from the Fadel test set of Tashkeela, with its marks almost unchanged, so it inherits that test's errors and its overlap with Tashkeela. Only its lines that share no run of 8 words with Tashkeela's training file are reported here, since Tashkeela is in the training text of many systems. Which lines those are cannot be checked from this repository, so SCOREBOARD.md counts all 600. Its third part, 146 lines of news (`WikiNewsTruth.txt` in the published file), is not reported here; SCOREBOARD.md says how it counts it.
 
-On classical text, other systems still do better than Harakat. On those clean lines (`exam-sadeed-classic-clean.txt`, `exam-c7nbq.txt`, % of words wrong): Tashkeel-v3 2.9, CATT 4.1 (encoder only) and 4.6 (encoder-decoder), the lab's earlier model trained with Tashkeela (b8q, not released) 4.7, the same design trained without it (b8nbq) 7.6, Harakat 5.2, Harakat mini 5.7, the previous Harakat 5.2 and the one before that 7.4, rawi-ensemble 8.7, libtashkeel 20.9. Part of the gain from 7.4 may come from the training text: Arabic Wikisource and the web carry the same classical books as this test, though none of these lines shares a run of 8 words with the text of any stage of the training.
+On classical text, other systems still do better than Harakat. On those clean lines (`exam-sadeed-classic-clean.txt`, `exam-c7nbq.txt`, % of words wrong): Tashkeel-v3 2.9, CATT 4.1 (encoder only) and 4.6 (encoder-decoder), the lab's earlier model trained with Tashkeela (b8q, not released) 4.7, the same design trained without it (b8nbq) 7.6, Harakat 5.2, Harakat Mini 5.7, the previous Harakat 5.2 and the one before that 7.4, rawi-ensemble 8.7, libtashkeel 20.9. Part of the gain from 7.4 may come from the training text: Arabic Wikisource and the web carry the same classical books as this test, though none of these lines shares a run of 8 words with the text of any stage of the training.
 
 **Everyday web text** (the lab's test). 227 everyday modern sentences from web pages, in 25 kinds. It is counted with the lab's own program for this test, which also accepts a shadda whose vowel the key leaves open. Its key was written in the lab by an AI, without looking at any system's output; where a word can be read more than one way, the key lists every reading. The review, also by an AI, found no key error in its samples and recommends a person's check. The sentences belong to third-party sites, so the test is not published. The words that the previous Harakat gets wrong, by kind, are in `varied-c7nbq.txt`.
 
@@ -187,7 +187,7 @@ On classical text, other systems still do better than Harakat. On those clean li
 
 ## Training text and the tests
 
-Harakat and Harakat mini were trained in three stages, each starting from the weights of the one before, and read the same text in all three. The second table counts the test lines that stand in the text of each stage: a line counts if it shares a run of 8 words with the text or, when it has only 4 to 7 words, stands in it whole. Letters only, hamza forms alike.
+Harakat and Harakat Mini were trained in three stages, each starting from the weights of the one before, and read the same text in all three. The second table counts the test lines that stand in the text of each stage: a line counts if it shares a run of 8 words with the text or, when it has only 4 to 7 words, stands in it whole. Letters only, hamza forms alike.
 
 <!-- table: touched -->
 | Stage | What it read | Pieces of text | Words |
@@ -196,7 +196,7 @@ Harakat and Harakat mini were trained in three stages, each starting from the we
 | 2 | more of FineWeb-2, modern and classical, and lines from Arabic Wikisource | 11,149,199 | 261,719,331 |
 | 3 | text of the second stage, more of FineWeb-2, Wikisource and Wikipedia, and the grammar of Sibawayh | 13,295,271 | 311,849,217 |
 
-| Test | Lines | in stage 1 | in stage 2 | in stage 3 | Harakat, words wrong, % | without those lines, % | Harakat mini, words wrong, % | without those lines, % |
+| Test | Lines | in stage 1 | in stage 2 | in stage 3 | Harakat, words wrong, % | without those lines, % | Harakat Mini, words wrong, % | without those lines, % |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
 | 2026 test | 332 | 4 | 0 | 0 | 3.76 | 3.77 | 4.13 | 4.12 |
 | WikiNews 2024 | 356 | 1 | 0 | 0 | 5.00 | 5.00 | 5.03 | 5.03 |
@@ -221,7 +221,7 @@ WikiNewsMax has the text of WikiNews 2014. Test lines of one to three words are 
 
 - `js-c7nbq-lead+j`: the previous Harakat, as it shipped (the network with the empty sign before a line and the guard, then the rules). `js-c7nbq+j`: the same without the empty sign before a line.
 - `js-b9h+j`: the model before that (run b9nbq), as it shipped. `js-b9h`: without the rules. `js-b9g+j`: an earlier form of the guard. `b9nbq-packed`, `b9nbq-packed+j`: the same model run by the lab's Python code, without the guard.
-- `b8nbq-packed`: an earlier model, also trained without Tashkeela. `b8q-packed`, `b8sq-packed`, `b7q`, `b6q`, `b5q`: earlier lab models, some of them trained with Tashkeela. `t1`, `t2`, `t1nb` to `t4nb`: the lab's teacher models (`nb`: without Tashkeela). None of these is released.
+- `b8nbq-packed`: an earlier model, also trained without Tashkeela. `b8q-packed`, `b8sq-packed`, `b7q`, `b6q`, `b5q`: earlier lab models, some of them trained with Tashkeela. `t1`, `t2`, `t1nb` to `t4nb`: the lab's large models (`nb`: without Tashkeela). HarakatLab is `t3nb` and `t4nb` together. None of these is released.
 - `rawi-ensemble`, `rawi-v3-int8`: models of text2tashkeel. A `+j` after a rival's name means our rules were added to it; those rows are for reference only.
 - `libtashkeel`, `bilstm`, `v3` (Tashkeel-v3), `catt-eo` and `catt-ed` (CATT's encoder-only and encoder-decoder models): other public systems, each run as its authors publish it.
 - `old-harakat`: version 3.5.1 of this repository.

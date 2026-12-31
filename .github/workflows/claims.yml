@@ -6,7 +6,7 @@
 
 # Is what we say about Harakat true? This runs on every change and every Friday, on GitHub's machines, without a secret:
 #
-#   counts   marks every public test with the engine in this repository and with both models, Harakat and Harakat mini, and
+#   counts   marks every public test with the engine in this repository and with both models, Harakat and Harakat Mini, and
 #            counts it. Every count must be the one published in bench/scores/harakat.json and harakat-mini.json. Then every
 #            scorer we took from somebody else is compared, line by line, with its authors' own program.
 #   page     counts every test once more with the WebAssembly network that the demo page runs: the same counts must come out.

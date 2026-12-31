@@ -4,7 +4,7 @@ How the numbers on our pages are made, and how to make them again. Everything ne
 
 | Program | What it does |
 |---|---|
-| [`check.py`](check.py) | marks the public tests with the engine in this repository and both models, Harakat and Harakat mini, counts the mistakes and compares every count with the published one; `--model` takes only one of them; `--wasm` does it with the WebAssembly network of the demo page ([`mark_page.mjs`](mark_page.mjs)), about ten times as fast; `--write` publishes new ones |
+| [`check.py`](check.py) | marks the public tests with the engine in this repository and both models, Harakat and Harakat Mini, counts the mistakes and compares every count with the published one; `--model` takes only one of them; `--wasm` does it with the WebAssembly network of the demo page ([`mark_page.mjs`](mark_page.mjs)), about ten times as fast; `--write` publishes new ones |
 | [`scoreboard.py`](scoreboard.py) | makes the tables of [SCOREBOARD.md](../SCOREBOARD.md), [README.md](../README.md), [CLAIMS.md](../CLAIMS.md) and [RESULTS.md](../RESULTS.md) and the numbers on the demo page from the counts, and works out every claim; `--check` only compares |
 | [`rivals.py`](rivals.py) | runs the other systems, each as its makers publish it, and counts them the same way. These are other people's programs: read them first, or let the workflow "Run the other systems" do it on GitHub's machines |
 | [`check_scorers.py`](check_scorers.py) | compares our copies of other people's scorers with their own programs, line by line |
@@ -35,8 +35,8 @@ The lab's own counts and logs, behind the numbers in RESULTS.md that `check.py` 
 
 | File | What it holds |
 |---|---|
-| `lab.json` | for Harakat, Harakat mini and Rawi ensemble: the rows of the big table in RESULTS.md, some of which only the lab can count; and the test lines that stand in the text of each stage of the training of our two models |
-| `lab-models.json` | the counts of the lab's models that are not released |
+| `lab.json` | for Harakat, Harakat Mini and Rawi ensemble: the rows of the big table in RESULTS.md, some of which only the lab can count; and the test lines that stand in the text of each stage of the training of our two models |
+| `lab-models.json` | the counts of HarakatLab and of the lab's other models that are not released |
 | `harakat-c7nbq.json` | the counts of the previous Harakat, in the form of `scores/` |
 | `exam-c7nbq.txt` | the previous Harakat (`js-c7nbq-lead+j`), the same without the empty sign before a line (`js-c7nbq+j`), the one before that (`js-b9h+j`) and rawi-ensemble, on every test (Wild2MaxDiacs as a whole, the everyday web text with the key's first writing only) |
 | `exam-fresh-2026v11-c7nbq.txt` | the same four on the 2026 test, key v1.1 |
